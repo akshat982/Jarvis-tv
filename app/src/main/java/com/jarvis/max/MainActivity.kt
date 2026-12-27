@@ -95,7 +95,7 @@ class MainActivity:Activity(){
   val stats=GridLayout(this).apply{columnCount=3}
   fun metric(value:String,caption:String):LinearLayout=LinearLayout(this).apply{orientation=1;setPadding(14,11,10,11);background=box(Color.rgb(15,29,46));addView(label(value,20f,cyan,true));addView(label(caption,10f,muted,true))}
   stats.addView(metric(entries.size.toString(),"DIRECTORY ITEMS"),GridLayout.LayoutParams().apply{width=0;height=-2;columnSpec=GridLayout.spec(GridLayout.UNDEFINED,1f);setMargins(0,0,9,0)})
-  stats.addView(metric(entries.count{it.category=="Games"}.toString(),"GAME LISTINGS"),GridLayout.LayoutParams().apply{width=0;height=-2;columnSpec=GridLayout.spec(GridLayout.UNDEFINED,1f);setMargins(0,0,9,0)})
+  stats.addView(metric(entries.count{it.category in listOf("Games","Puzzle & Logic","Board & Strategy","Geography & Trivia","Word & Quiz","Casual & Arcade","Learning Games","Game Platforms")}.toString(),"GAME LISTINGS"),GridLayout.LayoutParams().apply{width=0;height=-2;columnSpec=GridLayout.spec(GridLayout.UNDEFINED,1f);setMargins(0,0,9,0)})
   stats.addView(metric(if(server!=null)"ONLINE" else "READY","TABLET LINK"),GridLayout.LayoutParams().apply{width=0;height=-2;columnSpec=GridLayout.spec(GridLayout.UNDEFINED,1f)})
   content.addView(stats)
   section("TRANSPARENT FEATURE STATUS")
@@ -111,7 +111,7 @@ class MainActivity:Activity(){
   val sideScroll=ScrollView(this);sideScroll.addView(sideItems);body.addView(sideScroll,LinearLayout.LayoutParams(182,-1))
   val results=scrollList(body)
   val categoryMap=mapOf("Mathematics" to listOf("Maths"),"Science" to listOf("Science"),"English" to listOf("English"),"Social Studies" to listOf("History","Civics","Social Studies"),"Computer Science" to listOf("Coding"),"Geography" to listOf("Geography"),"Books & Reading" to listOf("Books"),"Design & Making" to listOf("Design"))
-  fun render(q:String){results.removeAllViews();val found=entries.filter{it.category!="Games"&&(group=="All Subjects"||it.category in (categoryMap[group]?: emptyList()))&&(it.name.contains(q,true)||it.description.contains(q,true)||it.category.contains(q,true))};results.addView(label(group+"  •  "+found.size+" RESOURCES",12f,cyan,true));if(found.isEmpty())results.addView(label("No resources found yet. Try another subject or search.",14f,muted));found.forEach{entryCard(results,it)}}
+  fun render(q:String){results.removeAllViews();val found=entries.filter{it.category !in listOf("Games","Puzzle & Logic","Board & Strategy","Geography & Trivia","Word & Quiz","Casual & Arcade","Learning Games","Game Platforms")&&(group=="All Subjects"||it.category in (categoryMap[group]?: emptyList()))&&(it.name.contains(q,true)||it.description.contains(q,true)||it.category.contains(q,true))};results.addView(label(group+"  •  "+found.size+" RESOURCES",12f,cyan,true));if(found.isEmpty())results.addView(label("No resources found yet. Try another subject or search.",14f,muted));found.forEach{entryCard(results,it)}}
   search.addTextChangedListener(object:TextWatcher{override fun beforeTextChanged(s:CharSequence?,st:Int,c:Int,a:Int){};override fun onTextChanged(s:CharSequence?,st:Int,b:Int,c:Int){render(s.toString())};override fun afterTextChanged(e:Editable?){}});render("")
  }
  private fun games(){
