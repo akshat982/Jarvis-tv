@@ -1,19 +1,20 @@
-# J.A.R.V.I.S. MAX 2.0 — Implementation Status
+# J.A.R.V.I.S. MAX — Phase 9 upgrade status
 
-This is a major interface redesign candidate. A successful CI build is required before calling the APK buildable; TV and tablet device testing is still required.
+This branch contains a UI and directory expansion. Build and physical-device testing are still required.
 
 | Area | Status |
 |---|---|
-| TV-first shell and focusable navigation | Implemented in source; device test pending |
-| Overview dashboard | Redesigned in source |
-| Study Centre subject sidebar and search | Implemented; resource coverage remains starter-sized |
-| Games Library search and category controls | Implemented as a directory UI; game count remains limited |
-| WEBVERSE search and category filters | Implemented; current catalogue is not 2,000+ |
-| Tablet remote | Existing LAN section-navigation remote retained; security/device test pending |
-| Voice | Push-to-talk navigation retained; device support varies |
+| TV-first shell and focusable navigation | Existing implementation retained; target TV test pending |
+| Overview dashboard | Existing implementation retained |
+| Study Centre | Visible subject sidebar and search retained; resource categories remain limited by the catalogue |
+| Games Library | Search plus game-type sidebar added; catalogue remains a web directory, not a native game collection |
+| WEBVERSE | Search plus persistent category sidebar added |
+| Bundled directory | Expanded from 20 to 124 entries; not 2,000+ |
+| Tablet remote | Existing local-network app-section navigation only; security and device test pending |
+| Voice | Push-to-talk section navigation retained; device support varies |
 | AI assistant | Not implemented |
 | Gesture recognition | Not implemented |
 | Full Sony TV-wide control | Not implemented |
-| APK | Must be rebuilt by GitHub Actions and tested on the target TV |
+| APK | CI build pending; target TV and tablet testing pending |
 
-Do not treat a visible screen or menu as proof that an underlying feature is implemented.
+Do not treat a visible menu as proof that an underlying feature is implemented. Check destination terms and age guidance before opening third-party sites.
