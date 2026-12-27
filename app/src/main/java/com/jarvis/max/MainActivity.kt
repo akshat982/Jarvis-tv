@@ -60,7 +60,7 @@ class MainActivity:Activity(){
   body.addView(navPanel,LinearLayout.LayoutParams(220,-1))
   content=LinearLayout(this).apply{orientation=1;setPadding(24,22,24,24);background=box(Color.rgb(10,20,34))}
   contentScroll=ScrollView(this).apply{isFillViewport=true;clipToPadding=false;overScrollMode=ScrollView.OVER_SCROLL_IF_CONTENT_SCROLLS}
-  contentScroll.addView(content,ScrollView.LayoutParams(-1,-1))
+  contentScroll.addView(content,FrameLayout.LayoutParams(-1,-1))
   body.addView(contentScroll,LinearLayout.LayoutParams(0,-1,1f))
   root.addView(body,LinearLayout.LayoutParams(-1,0,1f))
   val footer=LinearLayout(this).apply{orientation=0;gravity=Gravity.CENTER_VERTICAL;setPadding(4,11,4,0)}
