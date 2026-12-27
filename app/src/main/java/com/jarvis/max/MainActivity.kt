@@ -83,7 +83,7 @@ class MainActivity:Activity(){
   section("QUICK LAUNCH")
   val grid=GridLayout(this).apply{columnCount=2}
   listOf("STUDY CENTRE" to "STUDY","GAMES LIBRARY" to "GAMES","WEBVERSE DIRECTORY" to "WEBVERSE","TABLET REMOTE" to "REMOTE").forEachIndexed{index,p->
-   val tile=LinearLayout(this).apply{orientation=1;gravity=Gravity.CENTER_VERTICAL;setPadding(17,10,13,10);background=box(Color.rgb(16,37,56));isFocusable=true;isClickable=true;setOnClickListener{open(p.second)};setOnFocusChangeListener{v,f->v.background=box(if(f)Color.rgb(17,75,100) else Color.rgb(16,37,56));v.setElevation(if(f)5f else 1f)}}
+   val tile=LinearLayout(this).apply{orientation=1;gravity=Gravity.CENTER_VERTICAL;setPadding(17,10,13,10);background=box(Color.rgb(16,37,56));isFocusable=true;isClickable=true;setOnClickListener{open(p.second)};setOnFocusChangeListener{v,f->v.background=box(if(f)Color.rgb(17,75,100) else Color.rgb(16,37,56));v.setElevation(if(f)5f else 1f)}
     addView(label(listOf("01","02","03","04")[index],10f,cyan,true))
     addView(label(p.first,15f,Color.WHITE,true))
     addView(label("OPEN MODULE   ↗",9f,muted,true))
