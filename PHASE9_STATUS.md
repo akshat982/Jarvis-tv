@@ -1,20 +1,22 @@
-# J.A.R.V.I.S. MAX — Phase 9 upgrade status
+# J.A.R.V.I.S. MAX — Phase 9 implementation status
 
-This branch contains a UI and directory expansion. Build and physical-device testing are still required.
+Scope for this update: premium interface, Games Library expansion, Realme Pad browser remote, and reliability/quality checks.
 
-| Area | Status |
+| Area | Implementation status |
 |---|---|
-| TV-first shell and focusable navigation | Existing implementation retained; target TV test pending |
-| Overview dashboard | Existing implementation retained |
-| Study Centre | Visible subject sidebar and search retained; resource categories remain limited by the catalogue |
-| Games Library | Search plus game-type sidebar added; catalogue remains a web directory, not a native game collection |
-| WEBVERSE | Search plus persistent category sidebar added |
-| Bundled directory | Expanded from 20 to 124 entries; not 2,000+ |
-| Tablet remote | Existing local-network app-section navigation only; security and device test pending |
-| Voice | Push-to-talk section navigation retained; device support varies |
-| AI assistant | Not implemented |
-| Gesture recognition | Not implemented |
-| Full Sony TV-wide control | Not implemented |
-| APK | CI build pending; target TV and tablet testing pending |
+| Premium command-deck interface | Updated dark navy/cyan styling, command-deck navigation, active-section state, focus feedback and quick-launch/dashboard panels. BRAVIA readability and D-pad behavior still need physical testing. |
+| Study Centre | Existing subject sidebar and search retained; not expanded in today's scope. |
+| Games Library | Search, genre sidebar and 174-entry overall directory. Game entries include curated external web games/platforms; these are not native installed games. |
+| WEBVERSE | Existing search and category sidebar retained; added game categories to the filter list. |
+| Realme Pad remote | Responsive browser control page, same-LAN pairing code, fixed in-app section commands, request bounds, limited failed-pairing attempts, bounded worker pool and shutdown. Tablet/device testing pending. |
+| Remote security boundary | HTTP local-network prototype. Do not expose port 8765 outside trusted home Wi-Fi. It cannot control TV-wide functions. |
+| Catalogue validation | Malformed entries are skipped; only HTTPS destinations are allowed from the catalogue. |
+| External launch | URL scheme/host checked and missing-browser failures reported. |
+| CI quality gate | Gradle debug build, JSON catalog check, APK file existence and ZIP integrity checks. |
+| AI assistant | Not implemented. |
+| Hand-gesture control | Not implemented. |
+| Camera/microphone relay | Not implemented. |
+| Full Sony TV-wide control | Not implemented. |
+| Physical-device QA | Still required on Sony BRAVIA and Realme Pad. |
 
-Do not treat a visible menu as proof that an underlying feature is implemented. Check destination terms and age guidance before opening third-party sites.
+Do not describe third-party web destinations as native games or imply that a successful build is equivalent to device testing. Third-party age suitability, pricing, ads and availability can change.
