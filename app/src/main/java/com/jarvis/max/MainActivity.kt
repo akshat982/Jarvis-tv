@@ -72,7 +72,7 @@ class MainActivity:Activity(){
  private fun scrollList(parent:LinearLayout):LinearLayout{val l=LinearLayout(this).apply{orientation=1};val sc=ScrollView(this);sc.addView(l);parent.addView(sc,LinearLayout.LayoutParams(-1,0,1f));return l}
  private fun home(){
   clear("COMMAND OVERVIEW","A focused launch point for learning, discovery and entertainment.")
-  val hero=LinearLayout(this).apply{orientation=0;gravity=Gravity.CENTER_VERTICAL;setPadding(24,22,24,22);background=GradientDrawable(GradientDrawable.Orientation.LEFT_RIGHT,intArrayOf(Color.rgb(7,56,78),Color.rgb(10,28,49))).apply{cornerRadius=22f;setStroke(1,Color.rgb(36,118,147)}}
+  val hero=LinearLayout(this).apply{orientation=0;gravity=Gravity.CENTER_VERTICAL;setPadding(24,22,24,22);background=GradientDrawable(GradientDrawable.Orientation.LEFT_RIGHT,intArrayOf(Color.rgb(7,56,78),Color.rgb(10,28,49))).apply{cornerRadius=22f;setStroke(1,Color.rgb(36,118,147))}
   val left=LinearLayout(this).apply{orientation=1}
   left.addView(label("INTELLIGENCE. AT YOUR COMMAND.",22f,Color.WHITE,true))
   left.addView(label("One destination for your games, learning and connected experience.",13f,Color.rgb(185,220,235)))
@@ -83,7 +83,7 @@ class MainActivity:Activity(){
   section("QUICK LAUNCH")
   val grid=GridLayout(this).apply{columnCount=2}
   listOf("STUDY CENTRE" to "STUDY","GAMES LIBRARY" to "GAMES","WEBVERSE DIRECTORY" to "WEBVERSE","TABLET REMOTE" to "REMOTE").forEachIndexed{index,p->
-   val tile=LinearLayout(this).apply{orientation=1;gravity=Gravity.CENTER_VERTICAL;setPadding(17,10,13,10);background=box(Color.rgb(16,37,56));isFocusable=true;isClickable=true;setOnClickListener{open(p.second)};setOnFocusChangeListener{v,f->v.background=box(if(f)Color.rgb(17,75,100) else Color.rgb(16,37,56));v.setElevation(if(f)5f else 1f)}
+   val tile=LinearLayout(this).apply{orientation=1;gravity=Gravity.CENTER_VERTICAL;setPadding(17,10,13,10);background=box(Color.rgb(16,37,56));isFocusable=true;isClickable=true;setOnClickListener{open(p.second)};setOnFocusChangeListener{v,f->v.background=box(if(f)Color.rgb(17,75,100) else Color.rgb(16,37,56));v.setElevation(if(f)5f else 1f)}}
     addView(label(listOf("01","02","03","04")[index],10f,cyan,true))
     addView(label(p.first,15f,Color.WHITE,true))
     addView(label("OPEN MODULE   ↗",9f,muted,true))
