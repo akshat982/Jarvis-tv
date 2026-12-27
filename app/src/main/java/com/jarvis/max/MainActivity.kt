@@ -77,13 +77,28 @@ class MainActivity:Activity(){
   render("")
  }
  private fun webverse(){
-  clear("WEBVERSE DIRECTORY","Search the directory and filter by category. Pricing labels are shown on each listing.")
-  val search=searchField("Search by website, category or purpose");content.addView(search,LinearLayout.LayoutParams(-1,48).apply{bottomMargin=8})
-  val chips=LinearLayout(this).apply{orientation=0};val chipScroll=HorizontalScrollView(this);chipScroll.addView(chips);content.addView(chipScroll,LinearLayout.LayoutParams(-1,45).apply{bottomMargin=8})
-  val results=scrollList(content);var selected="All"
-  fun render(q:String){results.removeAllViews();val found=entries.filter{(selected=="All"||it.category.equals(selected,true))&&(it.name.contains(q,true)||it.category.contains(q,true)||it.description.contains(q,true))};results.addView(label(found.size.toString()+" RESULTS  •  "+selected.uppercase(),11f,cyan,true));if(found.isEmpty())results.addView(label("No matching websites. Try another category or search.",14f,muted));found.forEach{entryCard(results,it)}}
-  listOf("All","Study","Science","Maths","Coding","Design","Books","Geography","Games","Video Editing","AI").forEach{c->chips.addView(button(c,c==selected){selected=c;render(search.text.toString())},LinearLayout.LayoutParams(-2,40).apply{rightMargin=5})}
-  search.addTextChangedListener(object:TextWatcher{override fun beforeTextChanged(s:CharSequence?,st:Int,c:Int,a:Int){};override fun onTextChanged(s:CharSequence?,st:Int,b:Int,c:Int){render(s.toString())};override fun afterTextChanged(e:Editable?){}});render("")
+  clear("WEBVERSE DIRECTORY","A searchable library of learning, creative and entertainment websites.")
+  val search=searchField("Search by website, category or purpose")
+  content.addView(search,LinearLayout.LayoutParams(-1,48).apply{bottomMargin=10})
+  val body=LinearLayout(this).apply{orientation=0}
+  content.addView(body,LinearLayout.LayoutParams(-1,0,1f))
+  val categories=listOf("All Categories","Study","Science","Maths","English","Books","Coding","Design","Geography","History","Social Studies","Games")
+  var selected="All Categories"
+  val side=LinearLayout(this).apply{orientation=1}
+  side.addView(label("CATEGORIES",10f,cyan,true),LinearLayout.LayoutParams(-1,30))
+  categories.forEach{c->side.addView(button(c,c==selected){selected=c;renderDirectory(search.text.toString())},LinearLayout.LayoutParams(166,46).apply{bottomMargin=5})}
+  val sideScroll=ScrollView(this);sideScroll.addView(side)
+  body.addView(sideScroll,LinearLayout.LayoutParams(176,-1))
+  val results=scrollList(body)
+  fun renderDirectory(q:String){
+   results.removeAllViews()
+   val found=entries.filter{(selected=="All Categories"||it.category.equals(selected,true))&&(it.name.contains(q,true)||it.category.contains(q,true)||it.description.contains(q,true))}
+   results.addView(label(found.size.toString()+" VERIFIED-LISTING CANDIDATES  •  "+selected.uppercase(),11f,cyan,true))
+   if(found.isEmpty())results.addView(label("No matching websites. Choose another category or search term.",14f,muted))
+   found.forEach{entryCard(results,it)}
+  }
+  search.addTextChangedListener(object:TextWatcher{override fun beforeTextChanged(s:CharSequence?,st:Int,c:Int,a:Int){};override fun onTextChanged(s:CharSequence?,st:Int,b:Int,c:Int){renderDirectory(s.toString())};override fun afterTextChanged(e:Editable?){}})
+  renderDirectory("")
  }
  private fun entryCard(parent:LinearLayout,e:Entry){
   val v=LinearLayout(this).apply{orientation=1;setPadding(13,10,13,10);background=box()}
