@@ -24,8 +24,9 @@ class RemoteServer(private val pairingCode: String, private val onCommand: (Stri
     private val clients = Executors.newFixedThreadPool(4)
     private val failures = ConcurrentHashMap<String, MutableList<Long>>()
 
-    fun start(): Boolean = try {
+    fun start(): Boolean {
         if (running.get()) return true
+        return try {
         val server = ServerSocket()
         server.reuseAddress = true
         server.bind(java.net.InetSocketAddress("0.0.0.0", 8765), 12)
@@ -45,6 +46,7 @@ class RemoteServer(private val pairingCode: String, private val onCommand: (Stri
     } catch (_: Exception) {
         stopServer()
         false
+        }
     }
 
     private fun serve(client: Socket) {
