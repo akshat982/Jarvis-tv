@@ -68,12 +68,14 @@ class MainActivity:Activity(){
  private fun games(){
   clear("GAMES LIBRARY","Discover browser game platforms and resources. Check individual titles and age ratings.")
   val search=searchField("Search games and platforms");content.addView(search,LinearLayout.LayoutParams(-1,48).apply{bottomMargin=10})
-  val row=LinearLayout(this).apply{orientation=0};listOf("All","Arcade","Puzzle","Strategy","Chess","Casual").forEach{row.addView(button(it){renderGames(search.text.toString(),it)},LinearLayout.LayoutParams(0,42,1f).apply{rightMargin=4})};content.addView(row)
-  val results=scrollList(content)
-  fun update(q:String){results.removeAllViews();val found=entries.filter{it.category=="Games"&&(it.name.contains(q,true)||it.description.contains(q,true))};results.addView(label(found.size.toString()+" GAME PLATFORMS / RESOURCES",11f,cyan,true));found.forEach{entryCard(results,it)}}
-  search.addTextChangedListener(object:TextWatcher{override fun beforeTextChanged(s:CharSequence?,st:Int,c:Int,a:Int){};override fun onTextChanged(s:CharSequence?,st:Int,b:Int,c:Int){update(s.toString())};override fun afterTextChanged(e:Editable?){}});update("")
+  val results=scrollList(content);var selected="All"
+  fun render(q:String){results.removeAllViews();val found=entries.filter{it.category=="Games"&&(selected=="All"||selected=="Casual"||it.name.contains(selected,true)||it.description.contains(selected,true))&&(it.name.contains(q,true)||it.description.contains(q,true))};results.addView(label(found.size.toString()+" LISTINGS  •  "+selected.uppercase(),11f,cyan,true));if(found.isEmpty())results.addView(label("No matching listings. This starter library will be expanded with verified entries.",14f,muted));found.forEach{entryCard(results,it)}}
+  val row=LinearLayout(this).apply{orientation=0}
+  listOf("All","Arcade","Puzzle","Strategy","Chess","Casual").forEach{c->row.addView(button(c,c==selected){selected=c;render(search.text.toString())},LinearLayout.LayoutParams(0,42,1f).apply{rightMargin=4})}
+  content.addView(row,1)
+  search.addTextChangedListener(object:TextWatcher{override fun beforeTextChanged(s:CharSequence?,st:Int,c:Int,a:Int){};override fun onTextChanged(s:CharSequence?,st:Int,b:Int,c:Int){render(s.toString())};override fun afterTextChanged(e:Editable?){}})
+  render("")
  }
- private fun renderGames(q:String,cat:String){}
  private fun webverse(){
   clear("WEBVERSE DIRECTORY","Search the directory and filter by category. Pricing labels are shown on each listing.")
   val search=searchField("Search by website, category or purpose");content.addView(search,LinearLayout.LayoutParams(-1,48).apply{bottomMargin=8})
