@@ -73,6 +73,7 @@ class MainActivity:Activity(){
   content.addView(body,LinearLayout.LayoutParams(-1,0,1f))
   val categories=listOf("All Games","Puzzle & Logic","Chess & Strategy","Geography","Casual Games","Game Platforms")
   var selected="All Games"
+  lateinit var renderGames:(String)->Unit
   val side=LinearLayout(this).apply{orientation=1}
   side.addView(label("GAME TYPES",10f,cyan,true),LinearLayout.LayoutParams(-1,30))
   categories.forEach{c->side.addView(button(c,c==selected){selected=c;renderGames(search.text.toString())},LinearLayout.LayoutParams(166,48).apply{bottomMargin=5})}
@@ -90,7 +91,7 @@ class MainActivity:Activity(){
     else->listOf("itch.io","crazygames","armorgames","kongregate","game platform").any{text.contains(it)}
    }
   }
-  fun renderGames(q:String){
+  renderGames = { q ->
    results.removeAllViews()
    val found=entries.filter{it.category=="Games"&&matches(it)&&(it.name.contains(q,true)||it.description.contains(q,true))}
    results.addView(label(found.size.toString()+" LISTINGS  •  "+selected.uppercase(),11f,cyan,true))
@@ -108,13 +109,14 @@ class MainActivity:Activity(){
   content.addView(body,LinearLayout.LayoutParams(-1,0,1f))
   val categories=listOf("All Categories","Study","Science","Maths","English","Books","Coding","Design","Geography","History","Social Studies","Games")
   var selected="All Categories"
+  lateinit var renderDirectory:(String)->Unit
   val side=LinearLayout(this).apply{orientation=1}
   side.addView(label("CATEGORIES",10f,cyan,true),LinearLayout.LayoutParams(-1,30))
   categories.forEach{c->side.addView(button(c,c==selected){selected=c;renderDirectory(search.text.toString())},LinearLayout.LayoutParams(166,46).apply{bottomMargin=5})}
   val sideScroll=ScrollView(this);sideScroll.addView(side)
   body.addView(sideScroll,LinearLayout.LayoutParams(176,-1))
   val results=scrollList(body)
-  fun renderDirectory(q:String){
+  renderDirectory = { q ->
    results.removeAllViews()
    val found=entries.filter{(selected=="All Categories"||it.category.equals(selected,true))&&(it.name.contains(q,true)||it.category.contains(q,true)||it.description.contains(q,true))}
    results.addView(label(found.size.toString()+" VERIFIED-LISTING CANDIDATES  •  "+selected.uppercase(),11f,cyan,true))
