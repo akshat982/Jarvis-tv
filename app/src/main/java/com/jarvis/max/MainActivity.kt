@@ -17,6 +17,7 @@ private data class Entry(val name:String,val url:String,val category:String,val 
 class MainActivity:Activity(){
  private val bg=Color.rgb(4,9,18); private val cyan=Color.rgb(64,222,255); private val muted=Color.rgb(151,174,197); private val card=Color.rgb(16,30,48)
  private lateinit var content:LinearLayout
+ private lateinit var contentScroll:ScrollView
  private var activeSection="HOME"
  private val navControls=linkedMapOf<String,TextView>()
  private var server:RemoteServer?=null; private var code=""
@@ -57,8 +58,10 @@ class MainActivity:Activity(){
   navPanel.addView(android.view.View(this).apply{setBackgroundColor(Color.rgb(24,61,82))},LinearLayout.LayoutParams(-1,1).apply{topMargin=12;bottomMargin=10})
   navPanel.addView(label("BUILD  •  PHASE 9",9f,muted,true))
   body.addView(navPanel,LinearLayout.LayoutParams(220,-1))
-  content=LinearLayout(this).apply{orientation=1;setPadding(22,20,22,18);background=box(Color.rgb(10,20,34))}
-  body.addView(content,LinearLayout.LayoutParams(0,-1,1f))
+  content=LinearLayout(this).apply{orientation=1;setPadding(24,22,24,24);background=box(Color.rgb(10,20,34))}
+  contentScroll=ScrollView(this).apply{isFillViewport=true;clipToPadding=false;overScrollMode=ScrollView.OVER_SCROLL_IF_CONTENT_SCROLLS}
+  contentScroll.addView(content,ScrollView.LayoutParams(-1,-1))
+  body.addView(contentScroll,LinearLayout.LayoutParams(0,-1,1f))
   root.addView(body,LinearLayout.LayoutParams(-1,0,1f))
   val footer=LinearLayout(this).apply{orientation=0;gravity=Gravity.CENTER_VERTICAL;setPadding(4,11,4,0)}
   footer.addView(label("J.A.R.V.I.S. MAX",9f,muted,true),LinearLayout.LayoutParams(0,-2,1f))
@@ -71,37 +74,91 @@ class MainActivity:Activity(){
  private fun card(t:String,d:String,tag:String=""){val v=LinearLayout(this).apply{orientation=1;setPadding(14,11,14,11);background=box()};val row=LinearLayout(this).apply{orientation=0};row.addView(label(t,16f,cyan,true),LinearLayout.LayoutParams(0,-2,1f));if(tag.isNotEmpty())row.addView(label(tag.uppercase(),9f,Color.rgb(116,226,181),true));v.addView(row);v.addView(label(d,12f,muted));content.addView(v,LinearLayout.LayoutParams(-1,-2).apply{bottomMargin=8})}
  private fun scrollList(parent:LinearLayout):LinearLayout{val l=LinearLayout(this).apply{orientation=1};val sc=ScrollView(this);sc.addView(l);parent.addView(sc,LinearLayout.LayoutParams(-1,0,1f));return l}
  private fun home(){
-  clear("COMMAND OVERVIEW","A focused launch point for learning, discovery and entertainment.")
-  val hero=LinearLayout(this).apply{orientation=0;gravity=Gravity.CENTER_VERTICAL;setPadding(24,22,24,22);background=GradientDrawable(GradientDrawable.Orientation.LEFT_RIGHT,intArrayOf(Color.rgb(7,56,78),Color.rgb(10,28,49))).apply{cornerRadius=22f;setStroke(1,Color.rgb(36,118,147))}}
-  val left=LinearLayout(this).apply{orientation=1}
-  left.addView(label("INTELLIGENCE. AT YOUR COMMAND.",22f,Color.WHITE,true))
-  left.addView(label("One destination for your games, learning and connected experience.",13f,Color.rgb(185,220,235)))
-  left.addView(label("J.A.R.V.I.S. MAX   /   PHASE 9",10f,cyan,true))
-  hero.addView(left,LinearLayout.LayoutParams(0,-2,1f))
-  hero.addView(label("◉",48f,cyan,true))
-  content.addView(hero,LinearLayout.LayoutParams(-1,-2).apply{bottomMargin=16})
-  section("QUICK LAUNCH")
-  val grid=GridLayout(this).apply{columnCount=2}
-  listOf("STUDY CENTRE" to "STUDY","GAMES LIBRARY" to "GAMES","WEBVERSE DIRECTORY" to "WEBVERSE","TABLET REMOTE" to "REMOTE").forEachIndexed{index,p->
-   val tile=LinearLayout(this).apply{orientation=1;gravity=Gravity.CENTER_VERTICAL;setPadding(17,10,13,10);background=box(Color.rgb(16,37,56));isFocusable=true;isClickable=true;setOnClickListener{open(p.second)};setOnFocusChangeListener{v,f->v.background=box(if(f)Color.rgb(17,75,100) else Color.rgb(16,37,56));v.setElevation(if(f)5f else 1f)}
-    addView(label(listOf("01","02","03","04")[index],10f,cyan,true))
-    addView(label(p.first,15f,Color.WHITE,true))
-    addView(label("OPEN MODULE   ↗",9f,muted,true))
+  clear("COMMAND DECK","Your personal launch system for study, games, discovery and connected devices.")
+  val hero=LinearLayout(this).apply{
+   orientation=0;gravity=Gravity.CENTER_VERTICAL;setPadding(24,24,24,24)
+   background=GradientDrawable(GradientDrawable.Orientation.TL_BR,
+    intArrayOf(Color.rgb(5,82,112),Color.rgb(9,39,68),Color.rgb(10,24,43))).apply{
+     cornerRadius=24f;setStroke(2,Color.rgb(35,145,181))
+    }
+  }
+  val heroText=LinearLayout(this).apply{orientation=1}
+  heroText.addView(label("WELCOME BACK",10f,Color.rgb(130,231,255),true))
+  heroText.addView(label("YOUR WORLD.\nYOUR COMMAND.",27f,Color.WHITE,true))
+  heroText.addView(label("Launch a module, continue learning or explore something new.",13f,Color.rgb(205,229,240)))
+  heroText.addView(label("J.A.R.V.I.S. MAX  •  PERSONAL TV EDITION",10f,cyan,true))
+  hero.addView(heroText,LinearLayout.LayoutParams(0,-2,1f))
+  val emblem=TextView(this).apply{
+   text="◉";textSize=54f;gravity=Gravity.CENTER;setTextColor(cyan)
+   background=GradientDrawable(GradientDrawable.Orientation.TL_BR,
+    intArrayOf(Color.rgb(12,75,101),Color.rgb(7,34,55))).apply{
+     shape=GradientDrawable.OVAL;setStroke(2,Color.rgb(57,190,224))
+    }
+  }
+  hero.addView(emblem,LinearLayout.LayoutParams(94,94).apply{leftMargin=16})
+  content.addView(hero,LinearLayout.LayoutParams(-1,-2).apply{bottomMargin=18})
+  section("MISSION CONTROL  /  QUICK LAUNCH")
+  val grid=GridLayout(this).apply{columnCount=2;useDefaultMargins=false}
+  val modules=listOf(
+   Triple("01","STUDY CENTRE","STUDY"),
+   Triple("02","GAMES LIBRARY","GAMES"),
+   Triple("03","WEBVERSE DIRECTORY","WEBVERSE"),
+   Triple("04","REALME PAD REMOTE","REMOTE")
+  )
+  modules.forEachIndexed{index,m->
+   val tile=LinearLayout(this).apply{
+    orientation=1;gravity=Gravity.CENTER_VERTICAL;setPadding(18,16,16,15)
+    background=GradientDrawable(GradientDrawable.Orientation.TL_BR,
+     intArrayOf(Color.rgb(18,48,70),Color.rgb(11,27,45))).apply{
+      cornerRadius=18f;setStroke(1,Color.rgb(39,100,128))
+     }
+    isFocusable=true;isClickable=true;setOnClickListener{open(m.third)}
+    setOnFocusChangeListener{v,focused->
+     v.background=GradientDrawable(GradientDrawable.Orientation.TL_BR,
+      intArrayOf(if(focused)Color.rgb(22,94,122) else Color.rgb(18,48,70),
+       if(focused)Color.rgb(13,51,76) else Color.rgb(11,27,45))).apply{
+        cornerRadius=18f;setStroke(if(focused)2 else 1,if(focused)cyan else Color.rgb(39,100,128))
+       }
+     v.setElevation(if(focused)7f else 1f)
+    }
+    addView(label(m.first,10f,cyan,true))
+    addView(label(m.second,16f,Color.WHITE,true),LinearLayout.LayoutParams(-1,-2).apply{topMargin=5})
+    addView(label("ENTER MODULE   →",9f,muted,true),LinearLayout.LayoutParams(-1,-2).apply{topMargin=8})
    }
-   grid.addView(tile,GridLayout.LayoutParams().apply{width=0;height=94;columnSpec=GridLayout.spec(GridLayout.UNDEFINED,1f);setMargins(0,0,12,12)})
+   val lp=GridLayout.LayoutParams().apply{
+    width=0;height=112;columnSpec=GridLayout.spec(GridLayout.UNDEFINED,1f)
+    setMargins(0,0,if(index%2==0)10 else 0,10)
+   }
+   grid.addView(tile,lp)
   }
   content.addView(grid)
-  section("SYSTEM SNAPSHOT")
+  section("LIVE DIRECTORY")
   val stats=GridLayout(this).apply{columnCount=3}
-  fun metric(value:String,caption:String):LinearLayout=LinearLayout(this).apply{orientation=1;setPadding(14,11,10,11);background=box(Color.rgb(15,29,46));addView(label(value,20f,cyan,true));addView(label(caption,10f,muted,true))}
-  stats.addView(metric(entries.size.toString(),"DIRECTORY ITEMS"),GridLayout.LayoutParams().apply{width=0;height=-2;columnSpec=GridLayout.spec(GridLayout.UNDEFINED,1f);setMargins(0,0,9,0)})
-  stats.addView(metric(entries.count{it.category in listOf("Games","Puzzle & Logic","Board & Strategy","Geography & Trivia","Word & Quiz","Casual & Arcade","Learning Games","Game Platforms")}.toString(),"GAME LISTINGS"),GridLayout.LayoutParams().apply{width=0;height=-2;columnSpec=GridLayout.spec(GridLayout.UNDEFINED,1f);setMargins(0,0,9,0)})
-  stats.addView(metric(if(server!=null)"ONLINE" else "READY","TABLET LINK"),GridLayout.LayoutParams().apply{width=0;height=-2;columnSpec=GridLayout.spec(GridLayout.UNDEFINED,1f)})
+  fun metric(value:String,caption:String):LinearLayout=LinearLayout(this).apply{
+   orientation=1;setPadding(14,14,10,14)
+   background=box(Color.rgb(14,34,53))
+   addView(label(value,22f,cyan,true))
+   addView(label(caption,9f,muted,true))
+  }
+  val gameCount=entries.count{it.category in listOf("Games","Puzzle & Logic","Board & Strategy","Geography & Trivia","Word & Quiz","Casual & Arcade","Learning Games","Game Platforms")}
+  listOf(metric(entries.size.toString(),"WEB RESOURCES"),metric(gameCount.toString(),"GAME LINKS"),metric(if(server!=null)"ON" else "READY","REMOTE STATUS")).forEach{
+   stats.addView(it,GridLayout.LayoutParams().apply{
+    width=0;height=-2;columnSpec=GridLayout.spec(GridLayout.UNDEFINED,1f);setMargins(0,0,8,0)
+   })
+  }
   content.addView(stats)
-  section("TRANSPARENT FEATURE STATUS")
-  card("Games & Web Directory","Curated third-party web resources. Individual sites may contain ads, paid features or age restrictions.","CATALOGUE")
-  card("Tablet remote","Local Wi-Fi navigation of J.A.R.V.I.S. sections. It is not a full Sony TV remote.","LOCAL LINK")
-  card("AI and hand gestures","Not implemented in this build. No hidden camera or microphone monitoring is active.","NOT ENABLED")
+  section("YOUR SYSTEM")
+  card("Study Centre","Subject navigation and searchable learning resources for Mathematics, Science, English, Social Studies, Computing and more.","LEARNING")
+  card("Games Library","Browse the bundled browser-game directory by genre. These are website links, not installed native games.","DISCOVERY")
+  card("Webverse","Search the current bundled directory by website, category or purpose. The current catalogue is a starter collection, not the planned 2,000+ library.","DIRECTORY")
+  card("Realme Pad Remote","Pair your tablet on the same trusted Wi-Fi network to navigate J.A.R.V.I.S. sections.","CONNECTED")
+  card("Voice & automation","Push-to-talk section navigation is available where Android speech recognition is supported. Full AI and hand-gesture control are not included yet.","LIMITED")
+  section("RECENT MODULES")
+  val recent=LinearLayout(this).apply{orientation=0}
+  listOf("VOICE" to "VOICE","COMMAND CENTRE" to "COMMAND","SETTINGS" to "SETTINGS").forEach{item->
+   recent.addView(button(item.first){open(item.second)},LinearLayout.LayoutParams(0,48,1f).apply{rightMargin=7})
+  }
+  content.addView(recent)
  } private fun searchField(h:String)=EditText(this).apply{hint=h;setSingleLine(true);setTextColor(Color.WHITE);setHintTextColor(muted);setPadding(14,0,14,0);background=box(Color.rgb(25,39,56))}
  private fun study(group:String){
   clear("STUDY CENTRE","Choose a clearly labelled subject and explore its learning resources.")
