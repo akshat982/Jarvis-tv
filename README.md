@@ -1,22 +1,19 @@
-# J.A.R.V.I.S. MAX 2.0 — Redesign Candidate
+# J.A.R.V.I.S. MAX — Phase 9 upgrade branch
 
-A TV-first Kotlin Android application with a redesigned dark command interface, visible navigation labels, a subject-based Study Centre, a searchable Games Library, and a searchable/category-filtered WEBVERSE directory.
+A TV-first Kotlin Android application with a dark command interface, visible navigation, a subject-based Study Centre, searchable Games Library and a categorized WEBVERSE directory.
 
-## Included in this revision
-- Redesigned TV-oriented shell with focusable navigation and high-contrast cards.
-- Overview dashboard with quick access and implementation status.
-- Study Centre with a visible subject sidebar and resource search.
-- Games Library with search and category controls.
-- WEBVERSE with search and category filters.
-- Existing local tablet remote retained; it controls app sections only.
-- Push-to-talk navigation retained where Android speech recognition is available.
+## Improvements in this branch
+- Reworked WEBVERSE into a searchable directory with a persistent, clearly labelled category sidebar.
+- Reworked Games Library into a searchable catalogue with game-type navigation for puzzles, chess/strategy, geography, casual titles and game platforms.
+- Expanded the bundled catalogue from 20 to 124 entries across study, science, maths, English, books, coding, design, geography, history, social studies and games.
+- Preserved the existing TV-oriented shell, Study Centre subject navigation, local tablet section remote and push-to-talk section navigation.
 
-## Important limitations
-- The bundled directory is still a starter catalogue, not 2,000+ verified entries.
-- The Games Library is a directory of listed game platforms/resources, not a large collection of native games.
-- AI integration, gesture recognition, camera input, and full Sony TV-wide control are not implemented.
-- The tablet remote uses local-network HTTP and a temporary pairing code. Use only on trusted home Wi-Fi; never expose port 8765 to the public internet.
-- Build success does not prove compatibility with every Android/Google TV. Test the APK on the target television and tablet.
+## Honest scope
+- 124 entries are bundled in this branch. This is an expanded starter directory, **not** the requested 2,000+ directory.
+- The Games Library lists web resources and platforms; it does not contain hundreds of native games.
+- Pricing labels are indicative. Some services have ads, paid tiers, optional paid certificates or changing availability. Check the destination site's current terms.
+- AI integration, gesture recognition, camera input and full Sony TV-wide control are not implemented.
+- The tablet remote currently navigates J.A.R.V.I.S. sections only. It uses local-network HTTP and a temporary six-digit code. Use it only on trusted home Wi-Fi; do not expose port 8765 to the public internet.
 
-## Build
-Open GitHub Actions and run **Build JARVIS MAX Android APK**. Download the `jarvis-max-debug-apk` artifact only after the run succeeds. Install the extracted APK on a compatible Android/Google TV for testing.
+## Build and test
+The pull request runs the GitHub Actions debug APK workflow. A green CI build confirms compilation and packaging only; it does not prove the app works correctly on the target Sony BRAVIA or Realme Pad. Install and test on both devices before treating this as a release.
