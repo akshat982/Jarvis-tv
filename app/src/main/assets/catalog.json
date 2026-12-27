@@ -866,5 +866,355 @@
     "category": "Design",
     "pricing": "Free / varies",
     "description": "Creator music and sound effects; check each track terms."
+  },
+  {
+    "name": "Sporcle",
+    "url": "https://www.sporcle.com/",
+    "category": "Geography & Trivia",
+    "pricing": "Free / ads",
+    "description": "Timed quizzes on geography, history, science and many other topics."
+  },
+  {
+    "name": "JetPunk",
+    "url": "https://www.jetpunk.com/",
+    "category": "Geography & Trivia",
+    "pricing": "Free / ads",
+    "description": "Community quizzes, including maps, flags and general knowledge."
+  },
+  {
+    "name": "Flagle",
+    "url": "https://flagle-game.com/",
+    "category": "Geography & Trivia",
+    "pricing": "Free / ads",
+    "description": "Daily flag identification puzzle."
+  },
+  {
+    "name": "World Geography Games",
+    "url": "https://world-geography-games.com/",
+    "category": "Geography & Trivia",
+    "pricing": "Free",
+    "description": "Interactive geography quizzes on countries, capitals and maps."
+  },
+  {
+    "name": "Geoguessr",
+    "url": "https://www.geoguessr.com/",
+    "category": "Geography & Trivia",
+    "pricing": "Free tier / varies",
+    "description": "Geography exploration and guessing challenges; limits and features vary."
+  },
+  {
+    "name": "Math Playground",
+    "url": "https://www.mathplayground.com/",
+    "category": "Learning Games",
+    "pricing": "Free / ads",
+    "description": "Math-based games and interactive problem-solving activities."
+  },
+  {
+    "name": "Arcademics",
+    "url": "https://www.arcademics.com/",
+    "category": "Learning Games",
+    "pricing": "Free / varies",
+    "description": "Educational multiplayer-style practice games; features vary."
+  },
+  {
+    "name": "Toy Theater",
+    "url": "https://toytheater.com/",
+    "category": "Learning Games",
+    "pricing": "Free / ads",
+    "description": "Interactive learning games, puzzles and classroom tools."
+  },
+  {
+    "name": "ABCya",
+    "url": "https://www.abcya.com/",
+    "category": "Learning Games",
+    "pricing": "Free / varies",
+    "description": "Educational games for school-age learners; access varies by device and plan."
+  },
+  {
+    "name": "Wordwall",
+    "url": "https://wordwall.net/",
+    "category": "Learning Games",
+    "pricing": "Free tier / varies",
+    "description": "Interactive quizzes and classroom learning games."
+  },
+  {
+    "name": "WordGames.com",
+    "url": "https://www.wordgames.com/",
+    "category": "Word & Quiz",
+    "pricing": "Free / ads",
+    "description": "Browser word games and vocabulary challenges."
+  },
+  {
+    "name": "Wordle",
+    "url": "https://www.nytimes.com/games/wordle/index.html",
+    "category": "Word & Quiz",
+    "pricing": "Free",
+    "description": "Daily word guessing puzzle."
+  },
+  {
+    "name": "Quordle",
+    "url": "https://www.merriam-webster.com/games/quordle/",
+    "category": "Word & Quiz",
+    "pricing": "Free / ads",
+    "description": "Multi-word daily guessing challenge."
+  },
+  {
+    "name": "Contexto",
+    "url": "https://contexto.me/",
+    "category": "Word & Quiz",
+    "pricing": "Free / ads",
+    "description": "Word association guessing puzzle."
+  },
+  {
+    "name": "Semantle",
+    "url": "https://semantle.com/",
+    "category": "Word & Quiz",
+    "pricing": "Free / ads",
+    "description": "Daily semantic word guessing game."
+  },
+  {
+    "name": "Nerdle",
+    "url": "https://nerdlegame.com/",
+    "category": "Word & Quiz",
+    "pricing": "Free / ads",
+    "description": "Daily arithmetic expression puzzle."
+  },
+  {
+    "name": "Mathler",
+    "url": "https://www.mathler.com/",
+    "category": "Word & Quiz",
+    "pricing": "Free / ads",
+    "description": "Daily maths equation guessing puzzle."
+  },
+  {
+    "name": "Spellcheck Game",
+    "url": "https://spellcheckgame.com/",
+    "category": "Word & Quiz",
+    "pricing": "Free / ads",
+    "description": "Spelling and word knowledge challenge."
+  },
+  {
+    "name": "Daily Crossword",
+    "url": "https://www.boatloadpuzzles.com/playcrossword",
+    "category": "Word & Quiz",
+    "pricing": "Free / ads",
+    "description": "Browser crossword puzzles."
+  },
+  {
+    "name": "Solitaire.org",
+    "url": "https://www.solitaire.org/",
+    "category": "Casual & Arcade",
+    "pricing": "Free / ads",
+    "description": "Collection of browser card and casual games."
+  },
+  {
+    "name": "CardGames.io",
+    "url": "https://cardgames.io/",
+    "category": "Casual & Arcade",
+    "pricing": "Free / ads",
+    "description": "Simple browser card and board games."
+  },
+  {
+    "name": "Mahjong Solitaire",
+    "url": "https://www.mahjongsolitaire.com/",
+    "category": "Casual & Arcade",
+    "pricing": "Free / ads",
+    "description": "Tile-matching solitaire puzzles."
+  },
+  {
+    "name": "Jigsaw Planet",
+    "url": "https://www.jigsawplanet.com/",
+    "category": "Puzzle & Logic",
+    "pricing": "Free / ads",
+    "description": "Create and solve jigsaw puzzles."
+  },
+  {
+    "name": "Puzzle Baron",
+    "url": "https://www.puzzlebaron.com/",
+    "category": "Puzzle & Logic",
+    "pricing": "Free / ads",
+    "description": "Logic, word and number puzzle collections."
+  },
+  {
+    "name": "BrainBashers",
+    "url": "https://www.brainbashers.com/",
+    "category": "Puzzle & Logic",
+    "pricing": "Free",
+    "description": "Brain teasers, logic puzzles and lateral thinking challenges."
+  },
+  {
+    "name": "Puzzle Playground",
+    "url": "https://www.puzzleplayground.com/",
+    "category": "Puzzle & Logic",
+    "pricing": "Free / ads",
+    "description": "Web puzzles and casual brain games."
+  },
+  {
+    "name": "Daily Kakuro",
+    "url": "https://www.kakuro.com/",
+    "category": "Puzzle & Logic",
+    "pricing": "Free / ads",
+    "description": "Number-crossword logic puzzles."
+  },
+  {
+    "name": "SudokuWiki",
+    "url": "https://www.sudokuwiki.org/",
+    "category": "Puzzle & Logic",
+    "pricing": "Free",
+    "description": "Sudoku puzzles, techniques and solving practice."
+  },
+  {
+    "name": "ChessVariants",
+    "url": "https://www.chessvariants.com/",
+    "category": "Board & Strategy",
+    "pricing": "Free",
+    "description": "Reference and play resources for chess variants."
+  },
+  {
+    "name": "Lichess Studies",
+    "url": "https://lichess.org/study",
+    "category": "Board & Strategy",
+    "pricing": "Free",
+    "description": "Chess studies, analysis and learning resources."
+  },
+  {
+    "name": "PlayOK",
+    "url": "https://www.playok.com/",
+    "category": "Board & Strategy",
+    "pricing": "Free / ads",
+    "description": "Online board and card games; review community features."
+  },
+  {
+    "name": "Board Game Arena",
+    "url": "https://boardgamearena.com/",
+    "category": "Board & Strategy",
+    "pricing": "Free tier / varies",
+    "description": "Digital board-game platform with optional premium features."
+  },
+  {
+    "name": "Othello Quest",
+    "url": "https://www.othello-quest.com/",
+    "category": "Board & Strategy",
+    "pricing": "Free",
+    "description": "Browser-based Reversi/Othello play."
+  },
+  {
+    "name": "Checkers.online",
+    "url": "https://checkers.online/",
+    "category": "Board & Strategy",
+    "pricing": "Free / ads",
+    "description": "Browser checkers game."
+  },
+  {
+    "name": "FreeChess",
+    "url": "https://www.freechess.org/",
+    "category": "Board & Strategy",
+    "pricing": "Free",
+    "description": "Free chess server and chess community resources."
+  },
+  {
+    "name": "2048 Cupcakes",
+    "url": "https://2048cupcakes.com/",
+    "category": "Casual & Arcade",
+    "pricing": "Free",
+    "description": "A themed tile-merging puzzle inspired by 2048."
+  },
+  {
+    "name": "Little Alchemy 2",
+    "url": "https://littlealchemy2.com/",
+    "category": "Casual & Arcade",
+    "pricing": "Free",
+    "description": "Combine elements and discover new items."
+  },
+  {
+    "name": "The Wiki Game",
+    "url": "https://www.thewikigame.com/",
+    "category": "Casual & Arcade",
+    "pricing": "Free",
+    "description": "Navigate between encyclopedia pages in a timed challenge."
+  },
+  {
+    "name": "Quick, Draw!",
+    "url": "https://quickdraw.withgoogle.com/",
+    "category": "Casual & Arcade",
+    "pricing": "Free",
+    "description": "A drawing recognition experiment from Google."
+  },
+  {
+    "name": "Chrome Dino",
+    "url": "https://chromedino.com/",
+    "category": "Casual & Arcade",
+    "pricing": "Free",
+    "description": "Simple endless-runner style browser game."
+  },
+  {
+    "name": "Tetris",
+    "url": "https://tetris.com/play-tetris",
+    "category": "Casual & Arcade",
+    "pricing": "Free / varies",
+    "description": "Official browser Tetris experience; availability may vary."
+  },
+  {
+    "name": "FreeGames.org",
+    "url": "https://www.freegames.org/",
+    "category": "Game Platforms",
+    "pricing": "Free / ads",
+    "description": "Browser game directory; check each title's rating and content."
+  },
+  {
+    "name": "GameMonetize",
+    "url": "https://gamemonetize.com/",
+    "category": "Game Platforms",
+    "pricing": "Free / varies",
+    "description": "HTML5 browser game catalogue for discovery."
+  },
+  {
+    "name": "HTML5Games.com",
+    "url": "https://html5games.com/",
+    "category": "Game Platforms",
+    "pricing": "Free / ads",
+    "description": "Collection of HTML5 browser games."
+  },
+  {
+    "name": "Y8",
+    "url": "https://www.y8.com/",
+    "category": "Game Platforms",
+    "pricing": "Free / ads",
+    "description": "Large browser game platform; check individual game ratings."
+  },
+  {
+    "name": "Kizi",
+    "url": "https://kizi.com/",
+    "category": "Game Platforms",
+    "pricing": "Free / ads",
+    "description": "Browser game platform; check individual game ratings."
+  },
+  {
+    "name": "Friv",
+    "url": "https://www.friv.com/",
+    "category": "Game Platforms",
+    "pricing": "Free / ads",
+    "description": "Browser game collection; check individual game ratings."
+  },
+  {
+    "name": "Yandex Games",
+    "url": "https://yandex.com/games/",
+    "category": "Game Platforms",
+    "pricing": "Free / varies",
+    "description": "Browser game platform; availability and content vary."
+  },
+  {
+    "name": "Puzzel.org",
+    "url": "https://puzzel.org/",
+    "category": "Puzzle & Logic",
+    "pricing": "Free tier / varies",
+    "description": "Create and play word, logic and classroom puzzles."
+  },
+  {
+    "name": "ChessTempo Tactics",
+    "url": "https://chesstempo.com/chess-tactics/",
+    "category": "Board & Strategy",
+    "pricing": "Free / varies",
+    "description": "Chess tactics practice with optional paid features."
   }
 ]
