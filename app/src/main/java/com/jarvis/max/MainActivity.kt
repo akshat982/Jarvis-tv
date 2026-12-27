@@ -66,15 +66,39 @@ class MainActivity:Activity(){
   search.addTextChangedListener(object:TextWatcher{override fun beforeTextChanged(s:CharSequence?,st:Int,c:Int,a:Int){};override fun onTextChanged(s:CharSequence?,st:Int,b:Int,c:Int){render(s.toString())};override fun afterTextChanged(e:Editable?){}});render("")
  }
  private fun games(){
-  clear("GAMES LIBRARY","Discover browser game platforms and resources. Check individual titles and age ratings.")
-  val search=searchField("Search games and platforms");content.addView(search,LinearLayout.LayoutParams(-1,48).apply{bottomMargin=10})
-  val results=scrollList(content);var selected="All"
-  fun render(q:String){results.removeAllViews();val found=entries.filter{it.category=="Games"&&(selected=="All"||selected=="Casual"||it.name.contains(selected,true)||it.description.contains(selected,true))&&(it.name.contains(q,true)||it.description.contains(q,true))};results.addView(label(found.size.toString()+" LISTINGS  •  "+selected.uppercase(),11f,cyan,true));if(found.isEmpty())results.addView(label("No matching listings. This starter library will be expanded with verified entries.",14f,muted));found.forEach{entryCard(results,it)}}
-  val row=LinearLayout(this).apply{orientation=0}
-  listOf("All","Arcade","Puzzle","Strategy","Chess","Casual").forEach{c->row.addView(button(c,c==selected){selected=c;render(search.text.toString())},LinearLayout.LayoutParams(0,42,1f).apply{rightMargin=4})}
-  content.addView(row,1)
-  search.addTextChangedListener(object:TextWatcher{override fun beforeTextChanged(s:CharSequence?,st:Int,c:Int,a:Int){};override fun onTextChanged(s:CharSequence?,st:Int,b:Int,c:Int){render(s.toString())};override fun afterTextChanged(e:Editable?){}})
-  render("")
+  clear("GAMES LIBRARY","A browsable directory of free and free-to-try browser games. Review each site's age guidance and ads.")
+  val search=searchField("Search games, puzzles or platforms")
+  content.addView(search,LinearLayout.LayoutParams(-1,48).apply{bottomMargin=10})
+  val body=LinearLayout(this).apply{orientation=0}
+  content.addView(body,LinearLayout.LayoutParams(-1,0,1f))
+  val categories=listOf("All Games","Puzzle & Logic","Chess & Strategy","Geography","Casual Games","Game Platforms")
+  var selected="All Games"
+  val side=LinearLayout(this).apply{orientation=1}
+  side.addView(label("GAME TYPES",10f,cyan,true),LinearLayout.LayoutParams(-1,30))
+  categories.forEach{c->side.addView(button(c,c==selected){selected=c;renderGames(search.text.toString())},LinearLayout.LayoutParams(166,48).apply{bottomMargin=5})}
+  val sideScroll=ScrollView(this);sideScroll.addView(side)
+  body.addView(sideScroll,LinearLayout.LayoutParams(176,-1))
+  val results=scrollList(body)
+  fun matches(e:Entry):Boolean{
+   val text=(e.name+" "+e.description).lowercase()
+   return when(selected){
+    "All Games"->true
+    "Puzzle & Logic"->listOf("puzzle","sudoku","minesweeper","nonogram","jigsaw","2048","logic").any{text.contains(it)}
+    "Chess & Strategy"->listOf("chess","strategy","tactics").any{text.contains(it)}
+    "Geography"->listOf("geography","map","worldle","globle","seterra").any{text.contains(it)}
+    "Casual Games"->listOf("coolmath","poki","casual","gamepix","miniclip").any{text.contains(it)}
+    else->listOf("itch.io","crazygames","armorgames","kongregate","game platform").any{text.contains(it)}
+   }
+  }
+  fun renderGames(q:String){
+   results.removeAllViews()
+   val found=entries.filter{it.category=="Games"&&matches(it)&&(it.name.contains(q,true)||it.description.contains(q,true))}
+   results.addView(label(found.size.toString()+" LISTINGS  •  "+selected.uppercase(),11f,cyan,true))
+   if(found.isEmpty())results.addView(label("No matching listings yet. Try another game type or search.",14f,muted))
+   found.forEach{entryCard(results,it)}
+  }
+  search.addTextChangedListener(object:TextWatcher{override fun beforeTextChanged(s:CharSequence?,st:Int,c:Int,a:Int){};override fun onTextChanged(s:CharSequence?,st:Int,b:Int,c:Int){renderGames(s.toString())};override fun afterTextChanged(e:Editable?){}})
+  renderGames("")
  }
  private fun webverse(){
   clear("WEBVERSE DIRECTORY","A searchable library of learning, creative and entertainment websites.")
