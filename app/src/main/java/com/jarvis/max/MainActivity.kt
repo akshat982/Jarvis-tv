@@ -73,7 +73,7 @@ class MainActivity:Activity(){
   content.addView(body,LinearLayout.LayoutParams(-1,0,1f))
   val categories=listOf("All Games","Puzzle & Logic","Chess & Strategy","Geography","Casual Games","Game Platforms")
   var selected="All Games"
-  lateinit var renderGames:(String)->Unit
+  var renderGames:(String)->Unit = {}
   val side=LinearLayout(this).apply{orientation=1}
   side.addView(label("GAME TYPES",10f,cyan,true),LinearLayout.LayoutParams(-1,30))
   categories.forEach{c->side.addView(button(c,c==selected){selected=c;renderGames(search.text.toString())},LinearLayout.LayoutParams(166,48).apply{bottomMargin=5})}
@@ -109,7 +109,7 @@ class MainActivity:Activity(){
   content.addView(body,LinearLayout.LayoutParams(-1,0,1f))
   val categories=listOf("All Categories","Study","Science","Maths","English","Books","Coding","Design","Geography","History","Social Studies","Games")
   var selected="All Categories"
-  lateinit var renderDirectory:(String)->Unit
+  var renderDirectory:(String)->Unit = {}
   val side=LinearLayout(this).apply{orientation=1}
   side.addView(label("CATEGORIES",10f,cyan,true),LinearLayout.LayoutParams(-1,30))
   categories.forEach{c->side.addView(button(c,c==selected){selected=c;renderDirectory(search.text.toString())},LinearLayout.LayoutParams(166,46).apply{bottomMargin=5})}
