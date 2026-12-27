@@ -1,22 +1,870 @@
 [
- {"name":"Khan Academy","url":"https://www.khanacademy.org/","category":"Study","pricing":"Free","description":"Lessons and practice across school subjects."},
- {"name":"CK-12","url":"https://www.ck12.org/","category":"Study","pricing":"Free","description":"Digital textbooks and interactive learning."},
- {"name":"PhET Simulations","url":"https://phet.colorado.edu/","category":"Science","pricing":"Free","description":"Interactive science and mathematics simulations."},
- {"name":"NASA STEM","url":"https://www.nasa.gov/learning-resources/","category":"Science","pricing":"Free","description":"Space and STEM learning resources."},
- {"name":"BBC Bitesize","url":"https://www.bbc.co.uk/bitesize","category":"Study","pricing":"Free","description":"School learning guides and revision."},
- {"name":"Desmos","url":"https://www.desmos.com/","category":"Maths","pricing":"Free","description":"Online graphing and mathematics tools."},
- {"name":"GeoGebra","url":"https://www.geogebra.org/","category":"Maths","pricing":"Free","description":"Interactive mathematics tools."},
- {"name":"Project Gutenberg","url":"https://www.gutenberg.org/","category":"Books","pricing":"Free","description":"Public-domain ebooks."},
- {"name":"OpenStax","url":"https://openstax.org/","category":"Books","pricing":"Free","description":"Free, openly licensed textbooks."},
- {"name":"Scratch","url":"https://scratch.mit.edu/","category":"Coding","pricing":"Free","description":"Learn coding by creating projects."},
- {"name":"Code.org","url":"https://code.org/","category":"Coding","pricing":"Free","description":"Computer science lessons and activities."},
- {"name":"Tinkercad","url":"https://www.tinkercad.com/","category":"Design","pricing":"Free","description":"Browser-based 3D design and circuits."},
- {"name":"Wolfram MathWorld","url":"https://mathworld.wolfram.com/","category":"Maths","pricing":"Free","description":"Mathematics reference resource."},
- {"name":"National Geographic Education","url":"https://education.nationalgeographic.org/","category":"Geography","pricing":"Free","description":"Geography and science learning resources."},
- {"name":"itch.io Free Games","url":"https://itch.io/games/free","category":"Games","pricing":"Free / varies","description":"Independent games; check age ratings and requirements."},
- {"name":"Lichess","url":"https://lichess.org/","category":"Games","pricing":"Free","description":"Online chess and puzzles."},
- {"name":"Chess.com Puzzles","url":"https://www.chess.com/puzzles","category":"Games","pricing":"Freemium","description":"Chess puzzles; some features may require membership."},
- {"name":"Coolmath Games","url":"https://www.coolmathgames.com/","category":"Games","pricing":"Free / ads","description":"Browser-based puzzles and casual games."},
- {"name":"Seterra","url":"https://www.geoguessr.com/seterra","category":"Geography","pricing":"Free / varies","description":"Geography quizzes and map practice."},
- {"name":"NASA Eyes","url":"https://eyes.nasa.gov/","category":"Science","pricing":"Free","description":"Explore NASA data visualizations."}
+  {
+    "name": "Khan Academy",
+    "url": "https://www.khanacademy.org/",
+    "category": "Study",
+    "pricing": "Free",
+    "description": "Lessons and practice across school subjects."
+  },
+  {
+    "name": "CK-12",
+    "url": "https://www.ck12.org/",
+    "category": "Study",
+    "pricing": "Free",
+    "description": "Digital textbooks and interactive learning."
+  },
+  {
+    "name": "BBC Bitesize",
+    "url": "https://www.bbc.co.uk/bitesize",
+    "category": "Study",
+    "pricing": "Free",
+    "description": "School learning guides and revision."
+  },
+  {
+    "name": "PhET Simulations",
+    "url": "https://phet.colorado.edu/",
+    "category": "Science",
+    "pricing": "Free",
+    "description": "Interactive science and mathematics simulations."
+  },
+  {
+    "name": "NASA STEM",
+    "url": "https://www.nasa.gov/learning-resources/",
+    "category": "Science",
+    "pricing": "Free",
+    "description": "Space and STEM learning resources."
+  },
+  {
+    "name": "NASA Eyes",
+    "url": "https://eyes.nasa.gov/",
+    "category": "Science",
+    "pricing": "Free",
+    "description": "Explore NASA data visualizations."
+  },
+  {
+    "name": "Science Buddies",
+    "url": "https://www.sciencebuddies.org/",
+    "category": "Science",
+    "pricing": "Free",
+    "description": "Science projects, experiments and explanations."
+  },
+  {
+    "name": "HHMI BioInteractive",
+    "url": "https://www.biointeractive.org/",
+    "category": "Science",
+    "pricing": "Free",
+    "description": "Biology videos, interactives and classroom resources."
+  },
+  {
+    "name": "USGS Education",
+    "url": "https://www.usgs.gov/education",
+    "category": "Science",
+    "pricing": "Free",
+    "description": "Earth science learning resources."
+  },
+  {
+    "name": "NOAA Education",
+    "url": "https://oceanservice.noaa.gov/education/",
+    "category": "Science",
+    "pricing": "Free",
+    "description": "Ocean, weather and climate education."
+  },
+  {
+    "name": "National Geographic Education",
+    "url": "https://education.nationalgeographic.org/",
+    "category": "Geography",
+    "pricing": "Free",
+    "description": "Geography, maps and science learning."
+  },
+  {
+    "name": "Desmos",
+    "url": "https://www.desmos.com/",
+    "category": "Maths",
+    "pricing": "Free",
+    "description": "Online graphing and mathematics tools."
+  },
+  {
+    "name": "GeoGebra",
+    "url": "https://www.geogebra.org/",
+    "category": "Maths",
+    "pricing": "Free",
+    "description": "Interactive mathematics tools."
+  },
+  {
+    "name": "Wolfram MathWorld",
+    "url": "https://mathworld.wolfram.com/",
+    "category": "Maths",
+    "pricing": "Free",
+    "description": "Mathematics reference and definitions."
+  },
+  {
+    "name": "NRICH Maths",
+    "url": "https://nrich.maths.org/",
+    "category": "Maths",
+    "pricing": "Free",
+    "description": "Problem-solving activities and maths challenges."
+  },
+  {
+    "name": "Math is Fun",
+    "url": "https://www.mathsisfun.com/",
+    "category": "Maths",
+    "pricing": "Free",
+    "description": "Accessible explanations and practice."
+  },
+  {
+    "name": "Mathigon",
+    "url": "https://mathigon.org/",
+    "category": "Maths",
+    "pricing": "Free",
+    "description": "Interactive courses and mathematical explorations."
+  },
+  {
+    "name": "OpenStax",
+    "url": "https://openstax.org/",
+    "category": "Books",
+    "pricing": "Free",
+    "description": "Free, openly licensed textbooks."
+  },
+  {
+    "name": "Project Gutenberg",
+    "url": "https://www.gutenberg.org/",
+    "category": "Books",
+    "pricing": "Free",
+    "description": "Public-domain ebooks."
+  },
+  {
+    "name": "Internet Archive Books",
+    "url": "https://archive.org/details/texts",
+    "category": "Books",
+    "pricing": "Free / varies",
+    "description": "Digitized books and texts; access varies by item."
+  },
+  {
+    "name": "Standard Ebooks",
+    "url": "https://standardebooks.org/",
+    "category": "Books",
+    "pricing": "Free",
+    "description": "Carefully formatted public-domain ebooks."
+  },
+  {
+    "name": "ManyBooks",
+    "url": "https://manybooks.net/",
+    "category": "Books",
+    "pricing": "Free / varies",
+    "description": "Free and paid ebook catalogue; check each title."
+  },
+  {
+    "name": "LibriVox",
+    "url": "https://librivox.org/",
+    "category": "Books",
+    "pricing": "Free",
+    "description": "Public-domain audiobook recordings."
+  },
+  {
+    "name": "ReadWorks",
+    "url": "https://www.readworks.org/",
+    "category": "English",
+    "pricing": "Free",
+    "description": "Reading passages and comprehension resources."
+  },
+  {
+    "name": "CommonLit",
+    "url": "https://www.commonlit.org/",
+    "category": "English",
+    "pricing": "Free / varies",
+    "description": "Reading lessons and literary resources."
+  },
+  {
+    "name": "Purdue OWL",
+    "url": "https://owl.purdue.edu/",
+    "category": "English",
+    "pricing": "Free",
+    "description": "Writing, grammar and citation guides."
+  },
+  {
+    "name": "Merriam-Webster",
+    "url": "https://www.merriam-webster.com/",
+    "category": "English",
+    "pricing": "Free / ads",
+    "description": "Dictionary, word usage and vocabulary."
+  },
+  {
+    "name": "Dictionary.com",
+    "url": "https://www.dictionary.com/",
+    "category": "English",
+    "pricing": "Free / ads",
+    "description": "Dictionary and vocabulary reference."
+  },
+  {
+    "name": "British Council LearnEnglish",
+    "url": "https://learnenglish.britishcouncil.org/",
+    "category": "English",
+    "pricing": "Free / varies",
+    "description": "English practice, grammar and listening."
+  },
+  {
+    "name": "StoryWeaver",
+    "url": "https://storyweaver.org.in/",
+    "category": "English",
+    "pricing": "Free",
+    "description": "Open children's stories in many languages."
+  },
+  {
+    "name": "Pratham Books",
+    "url": "https://prathambooks.org/",
+    "category": "English",
+    "pricing": "Free / varies",
+    "description": "Children's books and reading initiatives."
+  },
+  {
+    "name": "ePathshala",
+    "url": "https://epathshala.nic.in/",
+    "category": "Study",
+    "pricing": "Free",
+    "description": "NCERT textbooks and digital learning resources."
+  },
+  {
+    "name": "DIKSHA",
+    "url": "https://diksha.gov.in/",
+    "category": "Study",
+    "pricing": "Free",
+    "description": "Indian school curriculum learning resources."
+  },
+  {
+    "name": "NCERT",
+    "url": "https://ncert.nic.in/",
+    "category": "Study",
+    "pricing": "Free",
+    "description": "Official textbooks and school resources."
+  },
+  {
+    "name": "SWAYAM",
+    "url": "https://swayam.gov.in/",
+    "category": "Study",
+    "pricing": "Free / varies",
+    "description": "Indian online courses; certificates may cost."
+  },
+  {
+    "name": "NPTEL",
+    "url": "https://nptel.ac.in/",
+    "category": "Study",
+    "pricing": "Free / varies",
+    "description": "Engineering and science courses; exams may cost."
+  },
+  {
+    "name": "CBSE Academic",
+    "url": "https://cbseacademic.nic.in/",
+    "category": "Study",
+    "pricing": "Free",
+    "description": "CBSE curriculum, sample papers and resources."
+  },
+  {
+    "name": "Khan Academy India",
+    "url": "https://india.khanacademy.org/",
+    "category": "Study",
+    "pricing": "Free",
+    "description": "Learning resources with India-focused content."
+  },
+  {
+    "name": "GCFGlobal",
+    "url": "https://edu.gcfglobal.org/",
+    "category": "Study",
+    "pricing": "Free",
+    "description": "Digital skills, computer and life-skill lessons."
+  },
+  {
+    "name": "TypingClub",
+    "url": "https://www.typingclub.com/",
+    "category": "Coding",
+    "pricing": "Free / varies",
+    "description": "Typing lessons and practice."
+  },
+  {
+    "name": "Scratch",
+    "url": "https://scratch.mit.edu/",
+    "category": "Coding",
+    "pricing": "Free",
+    "description": "Learn coding by creating interactive projects."
+  },
+  {
+    "name": "Code.org",
+    "url": "https://code.org/",
+    "category": "Coding",
+    "pricing": "Free",
+    "description": "Computer science lessons and activities."
+  },
+  {
+    "name": "freeCodeCamp",
+    "url": "https://www.freecodecamp.org/",
+    "category": "Coding",
+    "pricing": "Free",
+    "description": "Interactive coding curriculum and projects."
+  },
+  {
+    "name": "The Odin Project",
+    "url": "https://www.theodinproject.com/",
+    "category": "Coding",
+    "pricing": "Free",
+    "description": "Open web-development curriculum."
+  },
+  {
+    "name": "MDN Web Docs",
+    "url": "https://developer.mozilla.org/",
+    "category": "Coding",
+    "pricing": "Free",
+    "description": "Web development documentation and guides."
+  },
+  {
+    "name": "W3Schools",
+    "url": "https://www.w3schools.com/",
+    "category": "Coding",
+    "pricing": "Free / ads",
+    "description": "Web technology tutorials and examples."
+  },
+  {
+    "name": "Kaggle Learn",
+    "url": "https://www.kaggle.com/learn",
+    "category": "Coding",
+    "pricing": "Free",
+    "description": "Short courses in data and machine learning."
+  },
+  {
+    "name": "Google Colab",
+    "url": "https://colab.research.google.com/",
+    "category": "Coding",
+    "pricing": "Free tier",
+    "description": "Browser notebooks with optional paid compute."
+  },
+  {
+    "name": "GitHub Skills",
+    "url": "https://skills.github.com/",
+    "category": "Coding",
+    "pricing": "Free",
+    "description": "Hands-on GitHub learning courses."
+  },
+  {
+    "name": "Tinkercad",
+    "url": "https://www.tinkercad.com/",
+    "category": "Design",
+    "pricing": "Free",
+    "description": "Browser-based 3D design and circuits."
+  },
+  {
+    "name": "Krita",
+    "url": "https://krita.org/",
+    "category": "Design",
+    "pricing": "Free",
+    "description": "Digital painting software and learning resources."
+  },
+  {
+    "name": "Photopea",
+    "url": "https://www.photopea.com/",
+    "category": "Design",
+    "pricing": "Free / ads",
+    "description": "Browser image editor with optional premium."
+  },
+  {
+    "name": "Canva Design School",
+    "url": "https://www.canva.com/designschool/",
+    "category": "Design",
+    "pricing": "Free / varies",
+    "description": "Design tutorials and learning materials."
+  },
+  {
+    "name": "Figma Learn",
+    "url": "https://help.figma.com/hc/en-us/categories/360002042553-Learn-design",
+    "category": "Design",
+    "pricing": "Free / varies",
+    "description": "Interface design tutorials and guides."
+  },
+  {
+    "name": "Inkscape",
+    "url": "https://inkscape.org/learn/",
+    "category": "Design",
+    "pricing": "Free",
+    "description": "Vector design tutorials and documentation."
+  },
+  {
+    "name": "Blender Tutorials",
+    "url": "https://www.blender.org/support/tutorials/",
+    "category": "Design",
+    "pricing": "Free",
+    "description": "3D creation tutorials and resources."
+  },
+  {
+    "name": "Google Arts & Culture",
+    "url": "https://artsandculture.google.com/",
+    "category": "Social Studies",
+    "pricing": "Free",
+    "description": "Explore art, history and cultural collections."
+  },
+  {
+    "name": "Smithsonian Learning Lab",
+    "url": "https://learninglab.si.edu/",
+    "category": "Social Studies",
+    "pricing": "Free",
+    "description": "Museum collections and learning activities."
+  },
+  {
+    "name": "World History Encyclopedia",
+    "url": "https://www.worldhistory.org/",
+    "category": "History",
+    "pricing": "Free / ads",
+    "description": "Articles and reference on world history."
+  },
+  {
+    "name": "BBC History",
+    "url": "https://www.bbc.co.uk/history",
+    "category": "History",
+    "pricing": "Free",
+    "description": "Historical articles and educational features."
+  },
+  {
+    "name": "Census India",
+    "url": "https://censusindia.gov.in/",
+    "category": "Social Studies",
+    "pricing": "Free",
+    "description": "Official demographic data and publications."
+  },
+  {
+    "name": "Lichess",
+    "url": "https://lichess.org/",
+    "category": "Games",
+    "pricing": "Free",
+    "description": "Online chess, puzzles and learning tools."
+  },
+  {
+    "name": "ChessKid",
+    "url": "https://www.chesskid.com/",
+    "category": "Games",
+    "pricing": "Free / varies",
+    "description": "Chess lessons and puzzles for young learners."
+  },
+  {
+    "name": "Coolmath Games",
+    "url": "https://www.coolmathgames.com/",
+    "category": "Games",
+    "pricing": "Free / ads",
+    "description": "Browser puzzles and casual games; check title ratings."
+  },
+  {
+    "name": "itch.io Free Games",
+    "url": "https://itch.io/games/free",
+    "category": "Games",
+    "pricing": "Free / varies",
+    "description": "Independent free games; check age ratings and requirements."
+  },
+  {
+    "name": "Poki",
+    "url": "https://poki.com/",
+    "category": "Games",
+    "pricing": "Free / ads",
+    "description": "Browser games with advertisements; review age suitability."
+  },
+  {
+    "name": "CrazyGames",
+    "url": "https://www.crazygames.com/",
+    "category": "Games",
+    "pricing": "Free / ads",
+    "description": "Browser games with ads; check individual ratings."
+  },
+  {
+    "name": "GamePix",
+    "url": "https://www.gamepix.com/",
+    "category": "Games",
+    "pricing": "Free / ads",
+    "description": "Browser game catalogue; check individual titles."
+  },
+  {
+    "name": "Armor Games",
+    "url": "https://armorgames.com/",
+    "category": "Games",
+    "pricing": "Free / ads",
+    "description": "Browser game catalogue; availability varies."
+  },
+  {
+    "name": "Kongregate",
+    "url": "https://www.kongregate.com/",
+    "category": "Games",
+    "pricing": "Free / varies",
+    "description": "Web game platform; availability varies."
+  },
+  {
+    "name": "Miniclip",
+    "url": "https://www.miniclip.com/",
+    "category": "Games",
+    "pricing": "Free / varies",
+    "description": "Casual games and sports titles; availability varies."
+  },
+  {
+    "name": "Chess.com Puzzles",
+    "url": "https://www.chess.com/puzzles",
+    "category": "Games",
+    "pricing": "Freemium",
+    "description": "Chess puzzles; some features require membership."
+  },
+  {
+    "name": "Seterra",
+    "url": "https://www.geoguessr.com/seterra",
+    "category": "Games",
+    "pricing": "Free / varies",
+    "description": "Geography quizzes and map practice."
+  },
+  {
+    "name": "Worldle",
+    "url": "https://worldle.teuteuf.fr/",
+    "category": "Games",
+    "pricing": "Free",
+    "description": "Daily geography guessing puzzle."
+  },
+  {
+    "name": "Globle",
+    "url": "https://globle-game.com/",
+    "category": "Games",
+    "pricing": "Free",
+    "description": "Daily country geography puzzle."
+  },
+  {
+    "name": "Daily Sudoku",
+    "url": "https://www.websudoku.com/",
+    "category": "Games",
+    "pricing": "Free / ads",
+    "description": "Sudoku puzzles at multiple difficulty levels."
+  },
+  {
+    "name": "Simon Tatham's Puzzles",
+    "url": "https://www.chiark.greenend.org.uk/~sgtatham/puzzles/",
+    "category": "Games",
+    "pricing": "Free",
+    "description": "Collection of logic and puzzle games."
+  },
+  {
+    "name": "Jigsaw Explorer",
+    "url": "https://www.jigsawexplorer.com/",
+    "category": "Games",
+    "pricing": "Free / ads",
+    "description": "Online jigsaw puzzles."
+  },
+  {
+    "name": "Minesweeper Online",
+    "url": "https://minesweeper.online/",
+    "category": "Games",
+    "pricing": "Free / ads",
+    "description": "Classic logic puzzle in a browser."
+  },
+  {
+    "name": "2048",
+    "url": "https://play2048.co/",
+    "category": "Games",
+    "pricing": "Free",
+    "description": "Number-merging puzzle game."
+  },
+  {
+    "name": "Nonograms.org",
+    "url": "https://www.nonograms.org/",
+    "category": "Games",
+    "pricing": "Free / ads",
+    "description": "Picture logic puzzles."
+  },
+  {
+    "name": "ChessTempo",
+    "url": "https://chesstempo.com/",
+    "category": "Games",
+    "pricing": "Free / varies",
+    "description": "Chess tactics training with optional paid features."
+  },
+  {
+    "name": "Phaser Examples",
+    "url": "https://phaser.io/examples",
+    "category": "Coding",
+    "pricing": "Free",
+    "description": "Examples for making browser games."
+  },
+  {
+    "name": "Godot Docs",
+    "url": "https://docs.godotengine.org/",
+    "category": "Coding",
+    "pricing": "Free",
+    "description": "Open-source game engine documentation."
+  },
+  {
+    "name": "P5.js",
+    "url": "https://p5js.org/",
+    "category": "Coding",
+    "pricing": "Free",
+    "description": "Creative coding and interactive graphics."
+  },
+  {
+    "name": "Khan Academy Computer Programming",
+    "url": "https://www.khanacademy.org/computing/computer-programming",
+    "category": "Coding",
+    "pricing": "Free",
+    "description": "Creative coding lessons and practice."
+  },
+  {
+    "name": "Blockly Games",
+    "url": "https://blockly.games/",
+    "category": "Coding",
+    "pricing": "Free",
+    "description": "Puzzle-based introduction to programming."
+  },
+  {
+    "name": "CS50",
+    "url": "https://cs50.harvard.edu/x/",
+    "category": "Coding",
+    "pricing": "Free / varies",
+    "description": "Computer science course materials; certificate options vary."
+  },
+  {
+    "name": "MIT OpenCourseWare",
+    "url": "https://ocw.mit.edu/",
+    "category": "Study",
+    "pricing": "Free",
+    "description": "Open university course materials."
+  },
+  {
+    "name": "OpenLearn",
+    "url": "https://www.open.edu/openlearn/",
+    "category": "Study",
+    "pricing": "Free",
+    "description": "Free courses from The Open University."
+  },
+  {
+    "name": "Alison",
+    "url": "https://alison.com/",
+    "category": "Study",
+    "pricing": "Free / varies",
+    "description": "Free-to-study courses; certificates may cost."
+  },
+  {
+    "name": "Coursera",
+    "url": "https://www.coursera.org/",
+    "category": "Study",
+    "pricing": "Free / varies",
+    "description": "Some course content can be audited; paid options exist."
+  },
+  {
+    "name": "edX",
+    "url": "https://www.edx.org/",
+    "category": "Study",
+    "pricing": "Free / varies",
+    "description": "Some course content can be audited; paid options exist."
+  },
+  {
+    "name": "Our World in Data",
+    "url": "https://ourworldindata.org/",
+    "category": "Social Studies",
+    "pricing": "Free",
+    "description": "Research and visualizations about global issues."
+  },
+  {
+    "name": "Gapminder",
+    "url": "https://www.gapminder.org/",
+    "category": "Social Studies",
+    "pricing": "Free",
+    "description": "Interactive tools for understanding global development."
+  },
+  {
+    "name": "MapChart",
+    "url": "https://www.mapchart.net/",
+    "category": "Geography",
+    "pricing": "Free",
+    "description": "Create and customize educational maps."
+  },
+  {
+    "name": "Google Earth",
+    "url": "https://earth.google.com/",
+    "category": "Geography",
+    "pricing": "Free / varies",
+    "description": "Explore satellite imagery and geographic places."
+  },
+  {
+    "name": "OpenStreetMap",
+    "url": "https://www.openstreetmap.org/",
+    "category": "Geography",
+    "pricing": "Free",
+    "description": "Collaborative open map of the world."
+  },
+  {
+    "name": "US National Park Service Kids",
+    "url": "https://www.nps.gov/kids/",
+    "category": "Science",
+    "pricing": "Free",
+    "description": "Nature, parks and outdoor learning."
+  },
+  {
+    "name": "Exploratorium",
+    "url": "https://www.exploratorium.edu/",
+    "category": "Science",
+    "pricing": "Free",
+    "description": "Hands-on science activities and exhibits."
+  },
+  {
+    "name": "DK Find Out",
+    "url": "https://www.dkfindout.com/",
+    "category": "Study",
+    "pricing": "Free",
+    "description": "Illustrated facts and learning across subjects."
+  },
+  {
+    "name": "Wonderopolis",
+    "url": "https://wonderopolis.org/",
+    "category": "Study",
+    "pricing": "Free",
+    "description": "Daily curiosity-led learning articles."
+  },
+  {
+    "name": "TED-Ed",
+    "url": "https://ed.ted.com/",
+    "category": "Study",
+    "pricing": "Free",
+    "description": "Animated lessons and educational videos."
+  },
+  {
+    "name": "Crash Course",
+    "url": "https://thecrashcourse.com/",
+    "category": "Study",
+    "pricing": "Free",
+    "description": "Video lessons across school and academic topics."
+  },
+  {
+    "name": "The Kids Should See This",
+    "url": "https://thekidshouldseethis.com/",
+    "category": "Study",
+    "pricing": "Free",
+    "description": "Curated educational videos and explainers."
+  },
+  {
+    "name": "Common Sense Education",
+    "url": "https://www.commonsense.org/education",
+    "category": "Study",
+    "pricing": "Free / varies",
+    "description": "Digital citizenship and classroom resources."
+  },
+  {
+    "name": "Blockly",
+    "url": "https://developers.google.com/blockly",
+    "category": "Coding",
+    "pricing": "Free",
+    "description": "Visual programming library and documentation."
+  },
+  {
+    "name": "Replit",
+    "url": "https://replit.com/",
+    "category": "Coding",
+    "pricing": "Free tier",
+    "description": "Browser coding workspace with plan limits."
+  },
+  {
+    "name": "CodePen",
+    "url": "https://codepen.io/",
+    "category": "Coding",
+    "pricing": "Free tier",
+    "description": "Experiment with front-end code in the browser."
+  },
+  {
+    "name": "Stack Overflow",
+    "url": "https://stackoverflow.com/",
+    "category": "Coding",
+    "pricing": "Free",
+    "description": "Community programming questions and answers."
+  },
+  {
+    "name": "DevDocs",
+    "url": "https://devdocs.io/",
+    "category": "Coding",
+    "pricing": "Free",
+    "description": "Searchable programming documentation."
+  },
+  {
+    "name": "Unsplash",
+    "url": "https://unsplash.com/",
+    "category": "Design",
+    "pricing": "Free / varies",
+    "description": "Free image library; review each image licence."
+  },
+  {
+    "name": "Pexels",
+    "url": "https://www.pexels.com/",
+    "category": "Design",
+    "pricing": "Free / varies",
+    "description": "Free stock photos and videos under site licence."
+  },
+  {
+    "name": "Pixabay",
+    "url": "https://pixabay.com/",
+    "category": "Design",
+    "pricing": "Free / varies",
+    "description": "Free media library; check licence details."
+  },
+  {
+    "name": "Google Fonts",
+    "url": "https://fonts.google.com/",
+    "category": "Design",
+    "pricing": "Free",
+    "description": "Open-source font families and typography resources."
+  },
+  {
+    "name": "Coolors",
+    "url": "https://coolors.co/",
+    "category": "Design",
+    "pricing": "Free / varies",
+    "description": "Color palette generator with optional paid features."
+  },
+  {
+    "name": "Haikei",
+    "url": "https://haikei.app/",
+    "category": "Design",
+    "pricing": "Free / varies",
+    "description": "Generate decorative SVG backgrounds."
+  },
+  {
+    "name": "Excalidraw",
+    "url": "https://excalidraw.com/",
+    "category": "Design",
+    "pricing": "Free",
+    "description": "Collaborative sketching and diagram tool."
+  },
+  {
+    "name": "diagrams.net",
+    "url": "https://www.diagrams.net/",
+    "category": "Design",
+    "pricing": "Free",
+    "description": "Create flowcharts and diagrams."
+  },
+  {
+    "name": "Mermaid Live Editor",
+    "url": "https://mermaid.live/",
+    "category": "Design",
+    "pricing": "Free",
+    "description": "Create diagrams from text descriptions."
+  },
+  {
+    "name": "Audacity Manual",
+    "url": "https://manual.audacityteam.org/",
+    "category": "Design",
+    "pricing": "Free",
+    "description": "Audio editing documentation and tutorials."
+  },
+  {
+    "name": "DaVinci Resolve Training",
+    "url": "https://www.blackmagicdesign.com/products/davinciresolve/training",
+    "category": "Design",
+    "pricing": "Free",
+    "description": "Official video editing and color training."
+  },
+  {
+    "name": "YouTube Creator Academy",
+    "url": "https://creatoracademy.youtube.com/",
+    "category": "Design",
+    "pricing": "Free",
+    "description": "Video publishing and creator education."
+  },
+  {
+    "name": "YouTube Audio Library",
+    "url": "https://www.youtube.com/audiolibrary",
+    "category": "Design",
+    "pricing": "Free / varies",
+    "description": "Creator music and sound effects; check each track terms."
+  }
 ]
