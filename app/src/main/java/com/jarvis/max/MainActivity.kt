@@ -115,36 +115,42 @@ class MainActivity:Activity(){
   search.addTextChangedListener(object:TextWatcher{override fun beforeTextChanged(s:CharSequence?,st:Int,c:Int,a:Int){};override fun onTextChanged(s:CharSequence?,st:Int,b:Int,c:Int){render(s.toString())};override fun afterTextChanged(e:Editable?){}});render("")
  }
  private fun games(){
-  clear("GAMES LIBRARY","A browsable directory of free and free-to-try browser games. Review each site's age guidance and ads.")
-  val search=searchField("Search games, puzzles or platforms")
+  clear("GAMES LIBRARY","A larger catalogue of browser games, brain challenges, quizzes and board games. Each listing opens its own website.")
+  val search=searchField("Search titles, genres or game platforms")
   content.addView(search,LinearLayout.LayoutParams(-1,48).apply{bottomMargin=10})
   val body=LinearLayout(this).apply{orientation=0}
   content.addView(body,LinearLayout.LayoutParams(-1,0,1f))
-  val categories=listOf("All Games","Puzzle & Logic","Chess & Strategy","Geography","Casual Games","Game Platforms")
+  val categories=listOf("All Games","Puzzle & Logic","Board & Strategy","Geography & Trivia","Word & Quiz","Casual & Arcade","Learning Games","Game Platforms","Classic Games")
   var selected="All Games"
   var renderGames:(String)->Unit = {}
   val side=LinearLayout(this).apply{orientation=1}
-  side.addView(label("GAME TYPES",10f,cyan,true),LinearLayout.LayoutParams(-1,30))
-  categories.forEach{c->side.addView(button(c,c==selected){selected=c;renderGames(search.text.toString())},LinearLayout.LayoutParams(166,48).apply{bottomMargin=5})}
+  side.addView(label("EXPLORE BY TYPE",10f,cyan,true),LinearLayout.LayoutParams(-1,30))
+  categories.forEach{c->side.addView(button(c,c==selected){selected=c;renderGames(search.text.toString())},LinearLayout.LayoutParams(176,47).apply{bottomMargin=5})}
   val sideScroll=ScrollView(this);sideScroll.addView(side)
-  body.addView(sideScroll,LinearLayout.LayoutParams(176,-1))
+  body.addView(sideScroll,LinearLayout.LayoutParams(185,-1))
   val results=scrollList(body)
   fun matches(e:Entry):Boolean{
-   val text=(e.name+" "+e.description).lowercase()
+   if(selected=="All Games")return true
+   val legacy=(e.name+" "+e.description).lowercase()
    return when(selected){
-    "All Games"->true
-    "Puzzle & Logic"->listOf("puzzle","sudoku","minesweeper","nonogram","jigsaw","2048","logic").any{text.contains(it)}
-    "Chess & Strategy"->listOf("chess","strategy","tactics").any{text.contains(it)}
-    "Geography"->listOf("geography","map","worldle","globle","seterra").any{text.contains(it)}
-    "Casual Games"->listOf("coolmath","poki","casual","gamepix","miniclip").any{text.contains(it)}
-    else->listOf("itch.io","crazygames","armorgames","kongregate","game platform").any{text.contains(it)}
-   }
+    "Classic Games"->listOf("chess","sudoku","minesweeper","2048","tetris","solitaire","checkers","mahjong","crossword").any{legacy.contains(it)}
+    else->e.category.equals(selected,true)||(e.category=="Games"&&when(selected){
+     "Puzzle & Logic"->listOf("puzzle","sudoku","minesweeper","nonogram","jigsaw","2048","logic","kakuro").any{legacy.contains(it)}
+     "Board & Strategy"->listOf("chess","strategy","board","checkers","othello","reversi").any{legacy.contains(it)}
+     "Geography & Trivia"->listOf("geography","map","worldle","globle","seterra","trivia","quiz","flagle").any{legacy.contains(it)}
+     "Word & Quiz"->listOf("word","quiz","crossword","spelling","nerdle","mathler").any{legacy.contains(it)}
+     "Casual & Arcade"->listOf("casual","arcade","gamepix","miniclip","2048","alchemy","tetris","dino").any{legacy.contains(it)}
+     "Learning Games"->listOf("learning","math","educational","arcademics","coolmath","toy theater","abcya").any{legacy.contains(it)}
+     "Game Platforms"->listOf("platform","itch.io","crazygames","poki","armor games","kongregate","y8","kizi","friv").any{legacy.contains(it)}
+     else->false
+    })}
   }
   renderGames = { q ->
    results.removeAllViews()
-   val found=entries.filter{it.category=="Games"&&matches(it)&&(it.name.contains(q,true)||it.description.contains(q,true))}
+   val found=entries.filter{(it.category=="Games"||it.category in categories.drop(1))&&matches(it)&&(it.name.contains(q,true)||it.description.contains(q,true)||it.category.contains(q,true))}
    results.addView(label(found.size.toString()+" LISTINGS  •  "+selected.uppercase(),11f,cyan,true))
-   if(found.isEmpty())results.addView(label("No matching listings yet. Try another game type or search.",14f,muted))
+   results.addView(label("Curated web destinations, not installed native games. Availability, ads and age ratings belong to each destination.",10f,muted))
+   if(found.isEmpty())results.addView(label("No matching listings. Try another category or search term.",14f,muted))
    found.forEach{entryCard(results,it)}
   }
   search.addTextChangedListener(object:TextWatcher{override fun beforeTextChanged(s:CharSequence?,st:Int,c:Int,a:Int){};override fun onTextChanged(s:CharSequence?,st:Int,b:Int,c:Int){renderGames(s.toString())};override fun afterTextChanged(e:Editable?){}})
@@ -156,7 +162,7 @@ class MainActivity:Activity(){
   content.addView(search,LinearLayout.LayoutParams(-1,48).apply{bottomMargin=10})
   val body=LinearLayout(this).apply{orientation=0}
   content.addView(body,LinearLayout.LayoutParams(-1,0,1f))
-  val categories=listOf("All Categories","Study","Science","Maths","English","Books","Coding","Design","Geography","History","Social Studies","Games")
+  val categories=listOf("All Categories","Study","Science","Maths","English","Books","Coding","Design","Geography","History","Social Studies","Games","Puzzle & Logic","Board & Strategy","Geography & Trivia","Word & Quiz","Casual & Arcade","Learning Games","Game Platforms")
   var selected="All Categories"
   var renderDirectory:(String)->Unit = {}
   val side=LinearLayout(this).apply{orientation=1}
