@@ -1,0 +1,22 @@
+[
+ {"name":"Khan Academy","url":"https://www.khanacademy.org/","category":"Study","pricing":"Free","description":"Lessons and practice across school subjects."},
+ {"name":"CK-12","url":"https://www.ck12.org/","category":"Study","pricing":"Free","description":"Digital textbooks and interactive learning."},
+ {"name":"PhET Simulations","url":"https://phet.colorado.edu/","category":"Science","pricing":"Free","description":"Interactive science and mathematics simulations."},
+ {"name":"NASA STEM","url":"https://www.nasa.gov/learning-resources/","category":"Science","pricing":"Free","description":"Space and STEM learning resources."},
+ {"name":"BBC Bitesize","url":"https://www.bbc.co.uk/bitesize","category":"Study","pricing":"Free","description":"School learning guides and revision."},
+ {"name":"Desmos","url":"https://www.desmos.com/","category":"Maths","pricing":"Free","description":"Online graphing and mathematics tools."},
+ {"name":"GeoGebra","url":"https://www.geogebra.org/","category":"Maths","pricing":"Free","description":"Interactive mathematics tools."},
+ {"name":"Project Gutenberg","url":"https://www.gutenberg.org/","category":"Books","pricing":"Free","description":"Public-domain ebooks."},
+ {"name":"OpenStax","url":"https://openstax.org/","category":"Books","pricing":"Free","description":"Free, openly licensed textbooks."},
+ {"name":"Scratch","url":"https://scratch.mit.edu/","category":"Coding","pricing":"Free","description":"Learn coding by creating projects."},
+ {"name":"Code.org","url":"https://code.org/","category":"Coding","pricing":"Free","description":"Computer science lessons and activities."},
+ {"name":"Tinkercad","url":"https://www.tinkercad.com/","category":"Design","pricing":"Free","description":"Browser-based 3D design and circuits."},
+ {"name":"Wolfram MathWorld","url":"https://mathworld.wolfram.com/","category":"Maths","pricing":"Free","description":"Mathematics reference resource."},
+ {"name":"National Geographic Education","url":"https://education.nationalgeographic.org/","category":"Geography","pricing":"Free","description":"Geography and science learning resources."},
+ {"name":"itch.io Free Games","url":"https://itch.io/games/free","category":"Games","pricing":"Free / varies","description":"Independent games; check age ratings and requirements."},
+ {"name":"Lichess","url":"https://lichess.org/","category":"Games","pricing":"Free","description":"Online chess and puzzles."},
+ {"name":"Chess.com Puzzles","url":"https://www.chess.com/puzzles","category":"Games","pricing":"Freemium","description":"Chess puzzles; some features may require membership."},
+ {"name":"Coolmath Games","url":"https://www.coolmathgames.com/","category":"Games","pricing":"Free / ads","description":"Browser-based puzzles and casual games."},
+ {"name":"Seterra","url":"https://www.geoguessr.com/seterra","category":"Geography","pricing":"Free / varies","description":"Geography quizzes and map practice."},
+ {"name":"NASA Eyes","url":"https://eyes.nasa.gov/","category":"Science","pricing":"Free","description":"Explore NASA data visualizations."}
+]
