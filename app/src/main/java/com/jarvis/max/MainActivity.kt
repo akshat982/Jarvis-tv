@@ -65,14 +65,14 @@ class MainActivity:Activity(){
   footer.addView(label("TV-FIRST  •  LOCAL-FIRST  •  TEST BUILD",9f,Color.rgb(88,141,164),true))
   root.addView(footer)
   setContentView(root)
- } private fun open(s:String){activeSection=s;navControls.forEach{(key,view)->view.background=box(if(key==activeSection)Color.rgb(12,76,101) else Color.rgb(14,27,44))};when(s){"HOME"->home();"STUDY"->study("All Subjects");"GAMES"->games();"WEBVERSE"->webverse();"REMOTE"->remote();"VOICE"->voice();"COMMAND"->command();"SETTINGS"->settings()}}
+ } private fun open(s:String){val target=if(s=="BACK")"HOME" else s;activeSection=target;navControls.forEach{(key,view)->view.background=box(if(key==activeSection)Color.rgb(12,76,101) else Color.rgb(14,27,44))};when(target){"HOME"->home();"STUDY"->study("All Subjects");"GAMES"->games();"WEBVERSE"->webverse();"REMOTE"->remote();"VOICE"->voice();"COMMAND"->command();"SETTINGS"->settings()}}
  private fun clear(t:String,sub:String){content.removeAllViews();content.addView(label(t,23f,Color.WHITE,true));content.addView(label(sub,12f,muted),LinearLayout.LayoutParams(-1,-2).apply{bottomMargin=15})}
  private fun section(s:String){content.addView(label(s.uppercase(),11f,cyan,true),LinearLayout.LayoutParams(-1,-2).apply{topMargin=10;bottomMargin=8})}
  private fun card(t:String,d:String,tag:String=""){val v=LinearLayout(this).apply{orientation=1;setPadding(14,11,14,11);background=box()};val row=LinearLayout(this).apply{orientation=0};row.addView(label(t,16f,cyan,true),LinearLayout.LayoutParams(0,-2,1f));if(tag.isNotEmpty())row.addView(label(tag.uppercase(),9f,Color.rgb(116,226,181),true));v.addView(row);v.addView(label(d,12f,muted));content.addView(v,LinearLayout.LayoutParams(-1,-2).apply{bottomMargin=8})}
  private fun scrollList(parent:LinearLayout):LinearLayout{val l=LinearLayout(this).apply{orientation=1};val sc=ScrollView(this);sc.addView(l);parent.addView(sc,LinearLayout.LayoutParams(-1,0,1f));return l}
  private fun home(){
   clear("COMMAND OVERVIEW","A focused launch point for learning, discovery and entertainment.")
-  val hero=LinearLayout(this).apply{orientation=0;gravity=Gravity.CENTER_VERTICAL;setPadding(24,22,24,22);background=GradientDrawable(GradientDrawable.Orientation.LEFT_RIGHT,intArrayOf(Color.rgb(7,56,78),Color.rgb(10,28,49))).apply{cornerRadius=22f;setStroke(1,Color.rgb(36,118,147))}
+  val hero=LinearLayout(this).apply{orientation=0;gravity=Gravity.CENTER_VERTICAL;setPadding(24,22,24,22);background=GradientDrawable(GradientDrawable.Orientation.LEFT_RIGHT,intArrayOf(Color.rgb(7,56,78),Color.rgb(10,28,49))).apply{cornerRadius=22f;setStroke(1,Color.rgb(36,118,147))}}
   val left=LinearLayout(this).apply{orientation=1}
   left.addView(label("INTELLIGENCE. AT YOUR COMMAND.",22f,Color.WHITE,true))
   left.addView(label("One destination for your games, learning and connected experience.",13f,Color.rgb(185,220,235)))
