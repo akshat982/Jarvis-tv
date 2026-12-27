@@ -1,16 +1,19 @@
-# Phase 9 Version 1.0 — Status
+# J.A.R.V.I.S. MAX 2.0 — Implementation Status
 
-| Objective | Current status |
+This is a major interface redesign candidate. A successful CI build is required before calling the APK buildable; TV and tablet device testing is still required.
+
+| Area | Status |
 |---|---|
-| TV dashboard and app navigation | Source implemented; TV test pending |
-| D-pad focus | Basic focusable controls; TV test pending |
-| Study and Games directories | Starter catalogue implemented |
-| WEBVERSE 2,000+ | Not implemented; 20 entries currently |
-| Tablet remote | Basic LAN pairing and app-section commands; security/device test pending |
-| Voice | Push-to-talk Android speech activity; device test pending |
-| AI integration | Not implemented |
-| Sony TV-wide control | Not implemented |
-| GitHub Actions build | Workflow added; run required |
-| APK | Not built or verified yet |
+| TV-first shell and focusable navigation | Implemented in source; device test pending |
+| Overview dashboard | Redesigned in source |
+| Study Centre subject sidebar and search | Implemented; resource coverage remains starter-sized |
+| Games Library search and category controls | Implemented as a directory UI; game count remains limited |
+| WEBVERSE search and category filters | Implemented; current catalogue is not 2,000+ |
+| Tablet remote | Existing LAN section-navigation remote retained; security/device test pending |
+| Voice | Push-to-talk navigation retained; device support varies |
+| AI assistant | Not implemented |
+| Gesture recognition | Not implemented |
+| Full Sony TV-wide control | Not implemented |
+| APK | Must be rebuilt by GitHub Actions and tested on the target TV |
 
-Do not describe the project as complete until builds and device tests pass and missing objectives are implemented.
+Do not treat a visible screen or menu as proof that an underlying feature is implemented.
