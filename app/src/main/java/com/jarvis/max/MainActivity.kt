@@ -23,6 +23,7 @@ class MainActivity:Activity(){
  private var server:RemoteServer?=null; private var code=""
  private val entries by lazy{loadEntries()}
  private val subjects=listOf("All Subjects","Mathematics","Science","English","Social Studies","Computer Science","Geography","Books & Reading","Design & Making")
+ private val gameCategories=setOf("Games","Puzzle & Logic","Board & Strategy","Geography & Trivia","Word & Quiz","Casual & Arcade","Learning Games","Game Platforms")
  override fun onCreate(savedInstanceState:Bundle?){super.onCreate(savedInstanceState);window.statusBarColor=bg;window.navigationBarColor=bg;shell();home()}
  override fun onDestroy(){server?.stopServer();server=null;super.onDestroy()}
  private fun box(c:Int=card)=GradientDrawable(GradientDrawable.Orientation.TL_BR,intArrayOf(c,Color.rgb(maxOf(0,Color.red(c)-4),maxOf(0,Color.green(c)-5),maxOf(0,Color.blue(c)-7)))).apply{cornerRadius=18f;setStroke(1,Color.argb(34,100,210,240))}
@@ -72,7 +73,7 @@ class MainActivity:Activity(){
  private fun clear(t:String,sub:String){content.removeAllViews();content.addView(label(t,23f,Color.WHITE,true));content.addView(label(sub,12f,muted),LinearLayout.LayoutParams(-1,-2).apply{bottomMargin=15})}
  private fun section(s:String){content.addView(label(s.uppercase(),11f,cyan,true),LinearLayout.LayoutParams(-1,-2).apply{topMargin=10;bottomMargin=8})}
  private fun card(t:String,d:String,tag:String=""){val v=LinearLayout(this).apply{orientation=1;setPadding(14,11,14,11);background=box()};val row=LinearLayout(this).apply{orientation=0};row.addView(label(t,16f,cyan,true),LinearLayout.LayoutParams(0,-2,1f));if(tag.isNotEmpty())row.addView(label(tag.uppercase(),9f,Color.rgb(116,226,181),true));v.addView(row);v.addView(label(d,12f,muted));content.addView(v,LinearLayout.LayoutParams(-1,-2).apply{bottomMargin=8})}
- private fun scrollList(parent:LinearLayout):LinearLayout{val l=LinearLayout(this).apply{orientation=1};val sc=ScrollView(this);sc.addView(l);parent.addView(sc,LinearLayout.LayoutParams(-1,0,1f));return l}
+ private fun scrollList(parent:LinearLayout):LinearLayout{val l=LinearLayout(this).apply{orientation=1};val sc=ScrollView(this).apply{isFillViewport=true;isNestedScrollingEnabled=true;overScrollMode=ScrollView.OVER_SCROLL_IF_CONTENT_SCROLLS};sc.addView(l,FrameLayout.LayoutParams(-1,-2));parent.addView(sc,LinearLayout.LayoutParams(-1,0,1f));return l}
  private fun home(){
   clear("COMMAND DECK","Your personal launch system for study, games, discovery and connected devices.")
   val hero=LinearLayout(this).apply{
@@ -163,12 +164,12 @@ class MainActivity:Activity(){
  private fun study(group:String){
   clear("STUDY CENTRE","Choose a clearly labelled subject and explore its learning resources.")
   val search=searchField("Search subject, topic or resource");content.addView(search,LinearLayout.LayoutParams(-1,48).apply{bottomMargin=10})
-  val body=LinearLayout(this).apply{orientation=0};content.addView(body,LinearLayout.LayoutParams(-1,0,1f))
+  val body=LinearLayout(this).apply{orientation=0};content.addView(body,LinearLayout.LayoutParams(-1,520))
   val sideItems=LinearLayout(this).apply{orientation=1};subjects.forEach{g->sideItems.addView(button(g,g==group){study(g)},LinearLayout.LayoutParams(170,48).apply{bottomMargin=6})}
   val sideScroll=ScrollView(this);sideScroll.addView(sideItems);body.addView(sideScroll,LinearLayout.LayoutParams(182,-1))
   val results=scrollList(body)
   val categoryMap=mapOf("Mathematics" to listOf("Maths"),"Science" to listOf("Science"),"English" to listOf("English"),"Social Studies" to listOf("History","Civics","Social Studies"),"Computer Science" to listOf("Coding"),"Geography" to listOf("Geography"),"Books & Reading" to listOf("Books"),"Design & Making" to listOf("Design"))
-  fun render(q:String){results.removeAllViews();val found=entries.filter{it.category !in listOf("Games","Puzzle & Logic","Board & Strategy","Geography & Trivia","Word & Quiz","Casual & Arcade","Learning Games","Game Platforms")&&(group=="All Subjects"||it.category in (categoryMap[group]?: emptyList()))&&(it.name.contains(q,true)||it.description.contains(q,true)||it.category.contains(q,true))};results.addView(label(group+"  •  "+found.size+" RESOURCES",12f,cyan,true));if(found.isEmpty())results.addView(label("No resources found yet. Try another subject or search.",14f,muted));found.forEach{entryCard(results,it)}}
+  fun render(q:String){results.removeAllViews();val found=entries.filter{it.category !in gameCategories&&(group=="All Subjects"||it.category in (categoryMap[group]?: emptyList()))&&(it.name.contains(q,true)||it.description.contains(q,true)||it.category.contains(q,true))};results.addView(label(group+"  •  "+found.size+" RESOURCES",12f,cyan,true));if(found.isEmpty())results.addView(label("No resources found yet. Try another subject or search.",14f,muted));found.forEach{entryCard(results,it)}}
   search.addTextChangedListener(object:TextWatcher{override fun beforeTextChanged(s:CharSequence?,st:Int,c:Int,a:Int){};override fun onTextChanged(s:CharSequence?,st:Int,b:Int,c:Int){render(s.toString())};override fun afterTextChanged(e:Editable?){}});render("")
  }
  private fun games(){
@@ -176,7 +177,7 @@ class MainActivity:Activity(){
   val search=searchField("Search titles, genres or game platforms")
   content.addView(search,LinearLayout.LayoutParams(-1,48).apply{bottomMargin=10})
   val body=LinearLayout(this).apply{orientation=0}
-  content.addView(body,LinearLayout.LayoutParams(-1,0,1f))
+  content.addView(body,LinearLayout.LayoutParams(-1,520))
   val categories=listOf("All Games","Puzzle & Logic","Board & Strategy","Geography & Trivia","Word & Quiz","Casual & Arcade","Learning Games","Game Platforms","Classic Games")
   var selected="All Games"
   var renderGames:(String)->Unit = {}
@@ -218,7 +219,7 @@ class MainActivity:Activity(){
   val search=searchField("Search by website, category or purpose")
   content.addView(search,LinearLayout.LayoutParams(-1,48).apply{bottomMargin=10})
   val body=LinearLayout(this).apply{orientation=0}
-  content.addView(body,LinearLayout.LayoutParams(-1,0,1f))
+  content.addView(body,LinearLayout.LayoutParams(-1,520))
   val categories=listOf("All Categories","Study","Science","Maths","English","Books","Coding","Design","Geography","History","Social Studies","Games","Puzzle & Logic","Board & Strategy","Geography & Trivia","Word & Quiz","Casual & Arcade","Learning Games","Game Platforms")
   var selected="All Categories"
   var renderDirectory:(String)->Unit = {}
@@ -241,7 +242,7 @@ class MainActivity:Activity(){
  private fun entryCard(parent:LinearLayout,e:Entry){
   val v=LinearLayout(this).apply{orientation=1;setPadding(15,13,15,13);background=box(Color.rgb(15,30,48))}
   val row=LinearLayout(this).apply{orientation=0;gravity=Gravity.CENTER_VERTICAL};row.addView(label(e.name,16f,cyan,true),LinearLayout.LayoutParams(0,-2,1f));row.addView(label(e.pricing.uppercase(),9f,Color.rgb(140,226,190),true));v.addView(row);v.addView(label(e.category+"  •  "+e.description,12f,muted))
-  v.addView(button("OPEN WEBSITE  ↗"){try{val uri=Uri.parse(e.url);if(uri.scheme !in listOf("https","http")||uri.host.isNullOrBlank())throw IllegalArgumentException("Invalid website address");startActivity(Intent(Intent.ACTION_VIEW,uri))}catch(_:Exception){Toast.makeText(this,"Could not open this website. Check the address or browser.",Toast.LENGTH_LONG).show()}},LinearLayout.LayoutParams(190,42).apply{topMargin=9})
+  v.addView(button("OPEN WEBSITE  ↗"){try{val uri=Uri.parse(e.url);if(uri.scheme !in listOf("https","http")||uri.host.isNullOrBlank())throw IllegalArgumentException("Invalid website address");startActivity(Intent(Intent.ACTION_VIEW,uri))}catch(_:Exception){Toast.makeText(this,"Could not open this website. Check the address or browser.",Toast.LENGTH_LONG).show()}},LinearLayout.LayoutParams(220,48).apply{topMargin=9})
   parent.addView(v,LinearLayout.LayoutParams(-1,-2).apply{bottomMargin=9})
  }
  private fun remote(){
