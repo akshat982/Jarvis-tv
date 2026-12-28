@@ -3,7 +3,7 @@ name: Build JARVIS MAX Android APK
 on:
   workflow_dispatch:
   push:
-    branches: [main, master, jarvis-max-phase9-upgrade]
+    branches: [main, master, jarvis-max-phase9-upgrade, jarvis-max-v4]
     paths:
       - 'app/**'
       - '*.gradle.kts'

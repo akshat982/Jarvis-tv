@@ -3,8 +3,8 @@
     <uses-feature android:name="android.hardware.touchscreen" android:required="false" />
     <uses-permission android:name="android.permission.INTERNET" />
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
-    <application android:allowBackup="false" android:usesCleartextTraffic="true" android:label="J.A.R.V.I.S. MAX" android:theme="@android:style/Theme.Material.NoActionBar">
-        <activity android:name=".MainActivity" android:configChanges="keyboard|keyboardHidden|orientation|screenSize" android:exported="true">
+    <application android:allowBackup="false" android:usesCleartextTraffic="true" android:hardwareAccelerated="true" android:label="J.A.R.V.I.S. MAX" android:theme="@android:style/Theme.Material.NoActionBar">
+        <activity android:name=".MainActivity" android:configChanges="keyboard|keyboardHidden|orientation|screenSize" android:exported="true" android:resizeableActivity="true">
             <intent-filter><action android:name="android.intent.action.MAIN" /><category android:name="android.intent.category.LAUNCHER" /><category android:name="android.intent.category.DEFAULT" /><category android:name="android.intent.category.LEANBACK_LAUNCHER" /></intent-filter>
         </activity>
     </application>
