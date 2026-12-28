@@ -1216,5 +1216,26 @@
     "category": "Board & Strategy",
     "pricing": "Free / varies",
     "description": "Chess tactics practice with optional paid features."
+  },
+  {
+    "name": "Adobe Express Free Video Editor",
+    "url": "https://www.adobe.com/express/feature/video/editor",
+    "category": "Creator Tools",
+    "pricing": "Free plan / premium features",
+    "description": "Browser-based video editing, templates, text and graphics. Adobe lists a free plan; some advanced assets and features may require payment."
+  },
+  {
+    "name": "Grow with Google India",
+    "url": "https://grow.google/intl/en_in/",
+    "category": "Business & Crafts",
+    "pricing": "Free learning / services vary",
+    "description": "India-focused digital-skills and small-business learning resources. Some linked products or services may have separate terms or costs."
+  },
+  {
+    "name": "Google Business Profile",
+    "url": "https://www.google.com/business/",
+    "category": "Business & Crafts",
+    "pricing": "Free",
+    "description": "Create and manage a business presence on Google Search and Maps. Availability and eligibility depend on business type and location."
   }
 ]
