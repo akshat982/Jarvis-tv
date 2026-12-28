@@ -8,6 +8,8 @@ import android.graphics.Color
 import android.graphics.Typeface
 import android.graphics.drawable.GradientDrawable
 import android.view.Gravity
+import android.view.KeyEvent
+import android.view.MotionEvent
 import android.widget.*
 import android.text.*
 import org.json.JSONArray
@@ -17,6 +19,9 @@ private data class Entry(val name:String,val url:String,val category:String,val 
 class MainActivity:Activity(){
  private val bg=Color.rgb(4,9,18); private val cyan=Color.rgb(64,222,255); private val muted=Color.rgb(151,174,197); private val card=Color.rgb(16,30,48)
  private lateinit var content:LinearLayout
+ private lateinit var rootFrame:FrameLayout
+ private lateinit var remoteCursor:TextView
+ private var remotePointerDown=false
  private lateinit var contentScroll:ScrollView
  private var activeSection="HOME"
  private val navControls=linkedMapOf<String,TextView>()
@@ -68,7 +73,29 @@ class MainActivity:Activity(){
   footer.addView(label("J.A.R.V.I.S. MAX",9f,muted,true),LinearLayout.LayoutParams(0,-2,1f))
   footer.addView(label("TV-FIRST  •  LOCAL-FIRST  •  TEST BUILD",9f,Color.rgb(88,141,164),true))
   root.addView(footer)
-  setContentView(root)
+  rootFrame=FrameLayout(this)
+  rootFrame.addView(root,FrameLayout.LayoutParams(-1,-1))
+  remoteCursor=TextView(this).apply{text="⊕";textSize=28f;setTextColor(cyan);gravity=Gravity.CENTER;visibility=android.view.View.GONE;isClickable=false;isFocusable=false;setShadowLayer(8f,0f,0f,cyan)}
+  rootFrame.addView(remoteCursor,FrameLayout.LayoutParams(34,34,Gravity.TOP or Gravity.LEFT))
+  setContentView(rootFrame)
+ } private fun remoteInput(action:String,x:Float=0f,y:Float=0f){
+  when(action){
+   "UP","DOWN","LEFT","RIGHT","SELECT","BACK"->{
+    remoteCursor.visibility=android.view.View.GONE
+    val key=when(action){"UP"->KeyEvent.KEYCODE_DPAD_UP;"DOWN"->KeyEvent.KEYCODE_DPAD_DOWN;"LEFT"->KeyEvent.KEYCODE_DPAD_LEFT;"RIGHT"->KeyEvent.KEYCODE_DPAD_RIGHT;"SELECT"->KeyEvent.KEYCODE_DPAD_CENTER;else->KeyEvent.KEYCODE_BACK}
+    dispatchKeyEvent(KeyEvent(KeyEvent.ACTION_DOWN,key));dispatchKeyEvent(KeyEvent(KeyEvent.ACTION_UP,key))
+   }
+   "POINTER_MOVE","POINTER_TAP","POINTER_DOWN","POINTER_UP"->{
+    if(!::rootFrame.isInitialized||rootFrame.width<=0||rootFrame.height<=0)return
+    val px=(x.coerceIn(0f,1f)*rootFrame.width).coerceIn(1f,(rootFrame.width-1).toFloat())
+    val py=(y.coerceIn(0f,1f)*rootFrame.height).coerceIn(1f,(rootFrame.height-1).toFloat())
+    remoteCursor.visibility=android.view.View.VISIBLE
+    remoteCursor.translationX=(px-17f).coerceAtLeast(0f);remoteCursor.translationY=(py-17f).coerceAtLeast(0f)
+    val now=android.os.SystemClock.uptimeMillis()
+    fun inject(kind:Int){val ev=MotionEvent.obtain(now,android.os.SystemClock.uptimeMillis(),kind,px,py,0);dispatchTouchEvent(ev);ev.recycle()}
+    when(action){"POINTER_TAP"->{inject(MotionEvent.ACTION_DOWN);inject(MotionEvent.ACTION_UP)};"POINTER_DOWN"->{remotePointerDown=true;inject(MotionEvent.ACTION_DOWN)};"POINTER_UP"->{if(remotePointerDown)inject(MotionEvent.ACTION_UP);remotePointerDown=false};"POINTER_MOVE"->{if(remotePointerDown)inject(MotionEvent.ACTION_MOVE)}}
+   }
+  }
  } private fun open(s:String){val target=if(s=="BACK")"HOME" else s;activeSection=target;navControls.forEach{(key,view)->view.background=box(if(key==activeSection)Color.rgb(12,76,101) else Color.rgb(14,27,44))};when(target){"HOME"->home();"STUDY"->study("All Subjects");"GAMES"->games();"WEBVERSE"->webverse();"REMOTE"->remote();"VOICE"->voice();"COMMAND"->command();"SETTINGS"->settings()}}
  private fun clear(t:String,sub:String){content.removeAllViews();content.addView(label(t,23f,Color.WHITE,true));content.addView(label(sub,12f,muted),LinearLayout.LayoutParams(-1,-2).apply{bottomMargin=15})}
  private fun section(s:String){content.addView(label(s.uppercase(),11f,cyan,true),LinearLayout.LayoutParams(-1,-2).apply{topMargin=10;bottomMargin=8})}
@@ -247,7 +274,7 @@ class MainActivity:Activity(){
  }
  private fun remote(){
   clear("REALME PAD REMOTE","Pair your tablet and use it as a wireless J.A.R.V.I.S. section controller.")
-  if(server==null){code=java.security.SecureRandom().nextInt(900000).plus(100000).toString();server=RemoteServer(code){a->runOnUiThread{open(a)}};if(server?.start()!=true){server=null;card("REMOTE UNAVAILABLE","The local server could not start. Check that Wi-Fi is enabled and retry.","ERROR");content.addView(button("RETRY CONNECTION"){remote()});return}}
+  if(server==null){code=java.security.SecureRandom().nextInt(900000).plus(100000).toString();server=RemoteServer(code){action,x,y->runOnUiThread{if(action in setOf("HOME","STUDY","GAMES","WEBVERSE","REMOTE","VOICE","COMMAND","SETTINGS","BACK"))open(action)else remoteInput(action,x,y)}};if(server?.start()!=true){server=null;card("REMOTE UNAVAILABLE","The local server could not start. Check that Wi-Fi is enabled and retry.","ERROR");content.addView(button("RETRY CONNECTION"){remote()});return}}
   val address="http://"+RemoteServer.ip()+":8765/"
   card("1  •  OPEN THIS ADDRESS",address,"LOCAL WI-FI")
   card("2  •  PAIRING CODE",code,"PRIVATE CODE")
