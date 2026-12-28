@@ -1,15 +1,24 @@
-
 name: Build JARVIS MAX Android APK
 
 on:
   workflow_dispatch:
   push:
+    branches: [main, master, jarvis-max-phase9-upgrade]
+    paths:
+      - 'app/**'
+      - '*.gradle.kts'
+      - 'gradle.properties'
+      - '.github/workflows/build-apk.yml'
+  pull_request:
     branches: [main, master]
     paths:
       - 'app/**'
       - '*.gradle.kts'
       - 'gradle.properties'
       - '.github/workflows/build-apk.yml'
+
+permissions:
+  contents: read
 
 jobs:
   build:
@@ -35,8 +44,32 @@ jobs:
         with:
           gradle-version: '8.9'
 
+      - name: Validate bundled directory
+        run: |
+          python3 -m json.tool app/src/main/assets/catalog.json > /dev/null
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          entries = json.loads(Path("app/src/main/assets/catalog.json").read_text(encoding="utf-8"))
+          assert isinstance(entries, list) and entries, "catalog must be a non-empty JSON array"
+          names = set()
+          for index, item in enumerate(entries):
+              for field in ("name", "url", "category", "pricing", "description"):
+                  assert isinstance(item.get(field), str) and item[field].strip(), f"entry {index} missing {field}"
+              assert item["url"].startswith("https://"), f"entry {index} is not HTTPS"
+              key = item["url"].rstrip("/").lower()
+              assert key not in names, f"duplicate catalogue URL: {item['url']}"
+              names.add(key)
+          print(f"Validated {len(entries)} catalogue entries.")
+          PY
+
       - name: Build debug APK
         run: gradle --no-daemon assembleDebug
+
+      - name: Verify APK archive
+        run: |
+          test -s app/build/outputs/apk/debug/app-debug.apk
+          unzip -t app/build/outputs/apk/debug/app-debug.apk
 
       - name: Upload APK
         uses: actions/upload-artifact@v4

@@ -1,22 +1,26 @@
-# J.A.R.V.I.S. MAX 2.0 — Redesign Candidate
+# J.A.R.V.I.S. MAX V3.0
 
-A TV-first Kotlin Android application with a redesigned dark command interface, visible navigation labels, a subject-based Study Centre, a searchable Games Library, and a searchable/category-filtered WEBVERSE directory.
+A TV-first Kotlin Android application with a premium dark command-deck interface, Study Centre, searchable Games Library, WEBVERSE directory and local Realme Pad browser remote.
 
-## Included in this revision
-- Redesigned TV-oriented shell with focusable navigation and high-contrast cards.
-- Overview dashboard with quick access and implementation status.
-- Study Centre with a visible subject sidebar and resource search.
-- Games Library with search and category controls.
-- WEBVERSE with search and category filters.
-- Existing local tablet remote retained; it controls app sections only.
-- Push-to-talk navigation retained where Android speech recognition is available.
+## V3.0 features
 
-## Important limitations
-- The bundled directory is still a starter catalogue, not 2,000+ verified entries.
-- The Games Library is a directory of listed game platforms/resources, not a large collection of native games.
-- AI integration, gesture recognition, camera input, and full Sony TV-wide control are not implemented.
-- The tablet remote uses local-network HTTP and a temporary pairing code. Use only on trusted home Wi-Fi; never expose port 8765 to the public internet.
-- Build success does not prove compatibility with every Android/Google TV. Test the APK on the target television and tablet.
+- **Persistent favourites:** save/unsave directory entries; saved resources, saved games and favourites have dedicated filters.
+- **Recently opened:** stores the last 12 successfully launched website destinations locally and displays them in WEBVERSE.
+- **TV navigation:** D-pad Up/Down/Left/Right, OK and Back commands for J.A.R.V.I.S. UI navigation.
+- **Tablet pointer:** browser touchpad supports pointer movement, tap/click and drag within the app UI.
+- **Remote reliability:** remote worker pool is recreated on each start so the local server can be stopped and restarted in one app session.
+- **Compatibility:** Android minSdk API 21. Android APK support does not extend to non-Android platforms such as Samsung Tizen, LG webOS or Roku.
+- **Safety:** external links are restricted to HTTP/HTTPS; the remote uses six-digit pairing and should remain on trusted home Wi-Fi.
+
+## Current limits
+
+- The bundled catalogue has **174 entries**, not 2,000+. It is not inflated with fabricated websites.
+- Game entries are third-party browser destinations, not native games bundled in the APK. Some sites may include ads, paid features, accounts, regional restrictions or age/content restrictions.
+- The tablet remote controls the J.A.R.V.I.S. app UI only; it does not control TV power, volume, channels, settings or other apps.
+- The local remote uses HTTP. Keep the pairing code private and never expose port 8765 to the public internet.
+- Cloud AI chat, camera-based hand gestures, universal TV control and native Tizen/webOS/Roku apps are not implemented.
+- CI success verifies compilation and APK archive integrity, not physical-device testing.
 
 ## Build
-Open GitHub Actions and run **Build JARVIS MAX Android APK**. Download the `jarvis-max-debug-apk` artifact only after the run succeeds. Install the extracted APK on a compatible Android/Google TV for testing.
+
+GitHub Actions uses Java 17 and Gradle 8.9, validates the JSON catalogue, builds the debug APK, verifies the APK archive and uploads the jarvis-max-debug-apk artifact.
