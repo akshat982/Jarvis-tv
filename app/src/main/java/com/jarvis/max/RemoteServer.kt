@@ -18,7 +18,7 @@ import java.util.concurrent.atomic.AtomicBoolean
  * Local-network section remote. Deliberately exposes only fixed in-app navigation.
  * This is an HTTP prototype for a trusted home LAN, not an internet-facing service.
  */
-class RemoteServer(private val pairingCode: String, private val onCommand: (String) -> Unit) {
+class RemoteServer(private val pairingCode: String, private val onCommand: (String, Float, Float) -> Unit) {
     @Volatile private var socket: ServerSocket? = null
     private val running = AtomicBoolean(false)
     private val clients = Executors.newFixedThreadPool(4)
@@ -109,12 +109,18 @@ class RemoteServer(private val pairingCode: String, private val onCommand: (Stri
         }
         failures.remove(clientIp)
         val action = params["action"].orEmpty().uppercase()
-        val allowed = setOf("HOME", "STUDY", "GAMES", "WEBVERSE", "REMOTE", "VOICE", "COMMAND", "SETTINGS", "BACK")
-        if (action !in allowed) {
+        val navigation = setOf("HOME", "STUDY", "GAMES", "WEBVERSE", "REMOTE", "VOICE", "COMMAND", "SETTINGS", "BACK", "UP", "DOWN", "LEFT", "RIGHT", "SELECT")
+        val pointer = setOf("POINTER_MOVE", "POINTER_TAP", "POINTER_DOWN", "POINTER_UP")
+        if (action !in navigation && action !in pointer) {
             return reply(400, "{\"ok\":false,\"error\":\"Unsupported command\"}", "application/json")
         }
+        val x = params["x"]?.toFloatOrNull() ?: 0f
+        val y = params["y"]?.toFloatOrNull() ?: 0f
+        if (action in pointer && (!x.isFinite() || !y.isFinite() || x !in 0f..1f || y !in 0f..1f)) {
+            return reply(400, "{\"ok\":false,\"error\":\"Invalid pointer coordinates\"}", "application/json")
+        }
         try {
-            onCommand(action)
+            onCommand(action, x, y)
         } catch (_: Exception) {
             return reply(500, "{\"ok\":false,\"error\":\"Command could not be delivered\"}", "application/json")
         }
@@ -157,7 +163,7 @@ input:focus{border-color:#4edfff;box-shadow:0 0 0 3px #2bb8df28}
 .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 button{border:1px solid #28627d;border-radius:12px;background:linear-gradient(135deg,#12435b,#0e2a40);color:#eafaff;min-height:58px;font-size:13px;font-weight:700;letter-spacing:.5px;padding:10px;cursor:pointer;touch-action:manipulation}
 button:active{background:#176584;transform:scale(.98)}button:focus-visible{outline:3px solid #55defe;outline-offset:2px}
-.note{font-size:12px;line-height:1.55;color:#8daabd}.pill{display:inline-block;border:1px solid #26584c;border-radius:99px;padding:6px 10px;color:#9be6c7;font-size:10px;letter-spacing:1px}
+.dpad{display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:64px 64px 64px;gap:8px;max-width:360px;margin:auto}.dpad button{min-height:58px;font-size:21px}.dpad small{display:block;font-size:9px;letter-spacing:1px}.up{grid-column:2;grid-row:1}.left{grid-column:1;grid-row:2}.ok{grid-column:2;grid-row:2;background:linear-gradient(135deg,#17617b,#10435d)}.right{grid-column:3;grid-row:2}.down{grid-column:2;grid-row:3}#pad{height:230px;position:relative;border:1px solid #28627d;border-radius:16px;background:radial-gradient(ellipse at center,#15374c,#071321);overflow:hidden;touch-action:none;user-select:none}#cross{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-size:28px;color:#64e2ff;pointer-events:none}.padlabel{position:absolute;left:0;right:0;bottom:18px;text-align:center;font-size:10px;line-height:1.7;color:#779bb0;pointer-events:none}.mousebuttons{margin-top:10px}.note{font-size:12px;line-height:1.55;color:#8daabd}.pill{display:inline-block;border:1px solid #26584c;border-radius:99px;padding:6px 10px;color:#9be6c7;font-size:10px;letter-spacing:1px}
 @media(min-width:560px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}body{padding:30px}}
 </style></head><body>
 <header><div class="orb">◉</div><div><h1>J.A.R.V.I.S. MAX</h1><p>WIRELESS TABLET CONTROL  /  LOCAL NETWORK</p></div></header>
@@ -167,17 +173,25 @@ button:active{background:#176584;transform:scale(.98)}button:focus-visible{outli
 <button onclick="send('WEBVERSE')">◎ &nbsp; WEBVERSE</button><button onclick="send('VOICE')">◉ &nbsp; VOICE</button><button onclick="send('COMMAND')">▦ &nbsp; COMMAND CENTRE</button>
 <button onclick="send('SETTINGS')">⚙ &nbsp; SETTINGS</button><button onclick="send('BACK')">← &nbsp; BACK</button><button onclick="send('REMOTE')">⌘ &nbsp; REMOTE INFO</button>
 </div></section>
-<section class="panel"><span class="pill">LIMITED LOCAL CONTROL</span><p class="note">This remote switches J.A.R.V.I.S. MAX sections only. It is not a full Sony TV remote and does not control volume, channels, power or other TV system functions. Keep the pairing code private and use trusted home Wi-Fi only.</p></section>
+<section class="panel"><div class="kicker">03 / DIRECTIONAL CONTROL</div><div class="dpad"><button class="up" onclick="send('UP')">▲<small>UP</small></button><button class="left" onclick="send('LEFT')">◀<small>LEFT</small></button><button class="ok" onclick="send('SELECT')">OK<small>SELECT</small></button><button class="right" onclick="send('RIGHT')">▶<small>RIGHT</small></button><button class="down" onclick="send('DOWN')">▼<small>DOWN</small></button></div><p class="note">Move focus between J.A.R.V.I.S. tiles, lists and buttons. Press OK to activate.</p></section><section class="panel"><div class="kicker">04 / TOUCHPAD MOUSE</div><div id="pad"><span id="cross">⊕</span><span class="padlabel">MOVE POINTER HERE<br>Tap to click • Hold and move to drag</span></div><div class="grid mousebuttons"><button onclick="send('POINTER_TAP',lastX,lastY)">TAP / CLICK</button><button id="drag" onclick="toggleDrag()">HOLD TO DRAG</button></div><p class="note">Move the pointer over the TV app, tap to click, or hold drag mode while moving.</p></section><section class="panel"><span class="pill">LIMITED LOCAL CONTROL</span><p class="note">This remote switches J.A.R.V.I.S. MAX sections only. It is not a full Sony TV remote and does not control volume, channels, power or other TV system functions. Keep the pairing code private and use trusted home Wi-Fi only.</p></section>
 <script>
-async function send(action){
+let lastX=.5,lastY=.5,dragging=false,lastMove=0;
+async function send(action,x,y){
  const code=document.getElementById('code').value.trim(),msg=document.getElementById('msg');
  if(!/^\d{6}$/.test(code)){msg.textContent='Enter the six-digit pairing code from your TV.';return;}
- msg.textContent='Sending '+action+'…';
- try{const response=await fetch('/cmd?code='+encodeURIComponent(code)+'&action='+encodeURIComponent(action),{method:'GET',cache:'no-store'});let data={};try{data=await response.json()}catch(e){}
- if(response.ok&&data.ok){msg.textContent='Connected  •  '+action+' opened on J.A.R.V.I.S. MAX';}
- else{msg.textContent=data.error||('Request failed ('+response.status+').');}
+ const coords=x===undefined?'':'&x='+encodeURIComponent(x)+'&y='+encodeURIComponent(y);
+ try{const response=await fetch('/cmd?code='+encodeURIComponent(code)+'&action='+encodeURIComponent(action)+coords,{cache:'no-store'});let data={};try{data=await response.json()}catch(e){}
+ if(!response.ok||!data.ok)msg.textContent=data.error||('Request failed ('+response.status+').');
+ else if(action!=='POINTER_MOVE')msg.textContent='Connected • '+action;
  }catch(e){msg.textContent='Cannot reach the TV app. Check Wi-Fi and confirm the app is open.';}
 }
+const pad=document.getElementById('pad'),cross=document.getElementById('cross');
+function locate(e){const b=pad.getBoundingClientRect();lastX=Math.max(0,Math.min(1,(e.clientX-b.left)/b.width));lastY=Math.max(0,Math.min(1,(e.clientY-b.top)/b.height));cross.style.left=(lastX*100)+'%';cross.style.top=(lastY*100)+'%';}
+pad.addEventListener('pointerdown',e=>{e.preventDefault();pad.setPointerCapture(e.pointerId);locate(e);send(dragging?'POINTER_DOWN':'POINTER_TAP',lastX,lastY);});
+pad.addEventListener('pointermove',e=>{if(e.buttons||e.pointerType==='touch'||e.pointerType==='pen'){locate(e);const now=Date.now();if(now-lastMove>55){lastMove=now;send('POINTER_MOVE',lastX,lastY);}}});
+pad.addEventListener('pointerup',e=>{if(dragging)send('POINTER_UP',lastX,lastY);});
+function toggleDrag(){dragging=!dragging;document.getElementById('drag').textContent=dragging?'RELEASE DRAG':'HOLD TO DRAG';send(dragging?'POINTER_DOWN':'POINTER_UP',lastX,lastY);}
+
 </script></body></html>"""
         return reply(200, body, "text/html")
     }
