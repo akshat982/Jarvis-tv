@@ -27,7 +27,13 @@ class MainActivity:Activity(){
  private val navControls=linkedMapOf<String,TextView>()
  private var server:RemoteServer?=null; private var code=""
  private val entries by lazy{loadEntries()}
- private val subjects=listOf("All Subjects","Mathematics","Science","English","Social Studies","Computer Science","Geography","Books & Reading","Design & Making")
+ private val prefs by lazy{getSharedPreferences("jarvis_max_v3",MODE_PRIVATE)}
+ private fun savedUrls():Set<String> = prefs.getStringSet("saved_urls", emptySet())?.toSet() ?: emptySet()
+ private fun recentUrls():List<String> = try{val a=JSONArray(prefs.getString("recent_urls","[]"));(0 until a.length()).map{a.getString(it)}}catch(_:Exception){emptyList()}
+ private fun toggleSaved(url:String){val saved=savedUrls().toMutableSet();if(!saved.add(url))saved.remove(url);prefs.edit().putStringSet("saved_urls",saved).apply()}
+ private fun recordOpened(e:Entry){val next=(listOf(e.url)+recentUrls().filterNot{it==e.url}).take(12);val a=JSONArray();next.forEach{a.put(it)};prefs.edit().putString("recent_urls",a.toString()).apply()}
+ private fun openEntry(e:Entry){try{val uri=Uri.parse(e.url);if(uri.scheme !in listOf("https","http")||uri.host.isNullOrBlank())throw IllegalArgumentException("Invalid website address");startActivity(Intent(Intent.ACTION_VIEW,uri));recordOpened(e)}catch(_:Exception){Toast.makeText(this,"Could not open this website. Check the address or browser.",Toast.LENGTH_LONG).show()}}
+ private val subjects=listOf("All Subjects","Saved Resources","Mathematics","Science","English","Social Studies","Computer Science","Geography","Books & Reading","Design & Making")
  private val gameCategories=setOf("Games","Puzzle & Logic","Board & Strategy","Geography & Trivia","Word & Quiz","Casual & Arcade","Learning Games","Game Platforms")
  override fun onCreate(savedInstanceState:Bundle?){super.onCreate(savedInstanceState);window.statusBarColor=bg;window.navigationBarColor=bg;shell();home()}
  override fun onDestroy(){server?.stopServer();server=null;super.onDestroy()}
@@ -62,7 +68,7 @@ class MainActivity:Activity(){
    navPanel.addView(item,LinearLayout.LayoutParams(205,53).apply{bottomMargin=7})
   }
   navPanel.addView(android.view.View(this).apply{setBackgroundColor(Color.rgb(24,61,82))},LinearLayout.LayoutParams(-1,1).apply{topMargin=12;bottomMargin=10})
-  navPanel.addView(label("BUILD  •  PHASE 9",9f,muted,true))
+  navPanel.addView(label("BUILD  •  V3.0",9f,muted,true))
   body.addView(navPanel,LinearLayout.LayoutParams(220,-1))
   content=LinearLayout(this).apply{orientation=1;setPadding(24,22,24,24);background=box(Color.rgb(10,20,34))}
   contentScroll=ScrollView(this).apply{isFillViewport=true;clipToPadding=false;overScrollMode=ScrollView.OVER_SCROLL_IF_CONTENT_SCROLLS}
@@ -71,7 +77,7 @@ class MainActivity:Activity(){
   root.addView(body,LinearLayout.LayoutParams(-1,0,1f))
   val footer=LinearLayout(this).apply{orientation=0;gravity=Gravity.CENTER_VERTICAL;setPadding(4,11,4,0)}
   footer.addView(label("J.A.R.V.I.S. MAX",9f,muted,true),LinearLayout.LayoutParams(0,-2,1f))
-  footer.addView(label("TV-FIRST  •  LOCAL-FIRST  •  TEST BUILD",9f,Color.rgb(88,141,164),true))
+  footer.addView(label("V3.0  •  TV-FIRST  •  LOCAL-FIRST",9f,Color.rgb(88,141,164),true))
   root.addView(footer)
   rootFrame=FrameLayout(this)
   rootFrame.addView(root,FrameLayout.LayoutParams(-1,-1))
@@ -196,7 +202,7 @@ class MainActivity:Activity(){
   val sideScroll=ScrollView(this);sideScroll.addView(sideItems);body.addView(sideScroll,LinearLayout.LayoutParams(182,-1))
   val results=scrollList(body)
   val categoryMap=mapOf("Mathematics" to listOf("Maths"),"Science" to listOf("Science"),"English" to listOf("English"),"Social Studies" to listOf("History","Civics","Social Studies"),"Computer Science" to listOf("Coding"),"Geography" to listOf("Geography"),"Books & Reading" to listOf("Books"),"Design & Making" to listOf("Design"))
-  fun render(q:String){results.removeAllViews();val found=entries.filter{it.category !in gameCategories&&(group=="All Subjects"||it.category in (categoryMap[group]?: emptyList()))&&(it.name.contains(q,true)||it.description.contains(q,true)||it.category.contains(q,true))};results.addView(label(group+"  •  "+found.size+" RESOURCES",12f,cyan,true));if(found.isEmpty())results.addView(label("No resources found yet. Try another subject or search.",14f,muted));found.forEach{entryCard(results,it)}}
+  fun render(q:String){results.removeAllViews();val found=entries.filter{it.category !in gameCategories&&((group=="Saved Resources"&&it.url in savedUrls())||(group!="Saved Resources"&&(group=="All Subjects"||it.category in (categoryMap[group]?: emptyList()))))&&(it.name.contains(q,true)||it.description.contains(q,true)||it.category.contains(q,true))};results.addView(label(group+"  •  "+found.size+" RESOURCES",12f,cyan,true));if(found.isEmpty())results.addView(label("No resources found yet. Try another subject or search.",14f,muted));found.forEach{entryCard(results,it)}}
   search.addTextChangedListener(object:TextWatcher{override fun beforeTextChanged(s:CharSequence?,st:Int,c:Int,a:Int){};override fun onTextChanged(s:CharSequence?,st:Int,b:Int,c:Int){render(s.toString())};override fun afterTextChanged(e:Editable?){}});render("")
  }
  private fun games(){
@@ -205,7 +211,7 @@ class MainActivity:Activity(){
   content.addView(search,LinearLayout.LayoutParams(-1,48).apply{bottomMargin=10})
   val body=LinearLayout(this).apply{orientation=0}
   content.addView(body,LinearLayout.LayoutParams(-1,520))
-  val categories=listOf("All Games","Puzzle & Logic","Board & Strategy","Geography & Trivia","Word & Quiz","Casual & Arcade","Learning Games","Game Platforms","Classic Games")
+  val categories=listOf("All Games","Saved Games","Puzzle & Logic","Board & Strategy","Geography & Trivia","Word & Quiz","Casual & Arcade","Learning Games","Game Platforms","Classic Games")
   var selected="All Games"
   var renderGames:(String)->Unit = {}
   val side=LinearLayout(this).apply{orientation=1}
@@ -232,7 +238,7 @@ class MainActivity:Activity(){
   }
   renderGames = { q ->
    results.removeAllViews()
-   val found=entries.filter{(it.category=="Games"||it.category in categories.drop(1))&&matches(it)&&(it.name.contains(q,true)||it.description.contains(q,true)||it.category.contains(q,true))}
+   val found=entries.filter{(it.category=="Games"||it.category in categories.drop(2))&&(if(selected=="Saved Games")it.url in savedUrls() else matches(it))&&(it.name.contains(q,true)||it.description.contains(q,true)||it.category.contains(q,true))}
    results.addView(label(found.size.toString()+" LISTINGS  •  "+selected.uppercase(),11f,cyan,true))
    results.addView(label("Curated web destinations, not installed native games. Availability, ads and age ratings belong to each destination.",10f,muted))
    if(found.isEmpty())results.addView(label("No matching listings. Try another category or search term.",14f,muted))
@@ -247,7 +253,7 @@ class MainActivity:Activity(){
   content.addView(search,LinearLayout.LayoutParams(-1,48).apply{bottomMargin=10})
   val body=LinearLayout(this).apply{orientation=0}
   content.addView(body,LinearLayout.LayoutParams(-1,520))
-  val categories=listOf("All Categories","Study","Science","Maths","English","Books","Coding","Design","Geography","History","Social Studies","Games","Puzzle & Logic","Board & Strategy","Geography & Trivia","Word & Quiz","Casual & Arcade","Learning Games","Game Platforms")
+  val categories=listOf("All Categories","Favourites","Study","Science","Maths","English","Books","Coding","Design","Geography","History","Social Studies","Games","Puzzle & Logic","Board & Strategy","Geography & Trivia","Word & Quiz","Casual & Arcade","Learning Games","Game Platforms")
   var selected="All Categories"
   var renderDirectory:(String)->Unit = {}
   val side=LinearLayout(this).apply{orientation=1}
@@ -258,7 +264,7 @@ class MainActivity:Activity(){
   val results=scrollList(body)
   renderDirectory = { q ->
    results.removeAllViews()
-   val found=entries.filter{(selected=="All Categories"||it.category.equals(selected,true))&&(it.name.contains(q,true)||it.category.contains(q,true)||it.description.contains(q,true))}
+   val found=entries.filter{((selected=="Favourites"&&it.url in savedUrls())||(selected!="Favourites"&&(selected=="All Categories"||it.category.equals(selected,true))))&&(it.name.contains(q,true)||it.category.contains(q,true)||it.description.contains(q,true))}
    results.addView(label(found.size.toString()+" VERIFIED-LISTING CANDIDATES  •  "+selected.uppercase(),11f,cyan,true))
    if(found.isEmpty())results.addView(label("No matching websites. Choose another category or search term.",14f,muted))
    found.forEach{entryCard(results,it)}
@@ -269,7 +275,12 @@ class MainActivity:Activity(){
  private fun entryCard(parent:LinearLayout,e:Entry){
   val v=LinearLayout(this).apply{orientation=1;setPadding(15,13,15,13);background=box(Color.rgb(15,30,48))}
   val row=LinearLayout(this).apply{orientation=0;gravity=Gravity.CENTER_VERTICAL};row.addView(label(e.name,16f,cyan,true),LinearLayout.LayoutParams(0,-2,1f));row.addView(label(e.pricing.uppercase(),9f,Color.rgb(140,226,190),true));v.addView(row);v.addView(label(e.category+"  •  "+e.description,12f,muted))
-  v.addView(button("OPEN WEBSITE  ↗"){try{val uri=Uri.parse(e.url);if(uri.scheme !in listOf("https","http")||uri.host.isNullOrBlank())throw IllegalArgumentException("Invalid website address");startActivity(Intent(Intent.ACTION_VIEW,uri))}catch(_:Exception){Toast.makeText(this,"Could not open this website. Check the address or browser.",Toast.LENGTH_LONG).show()}},LinearLayout.LayoutParams(220,48).apply{topMargin=9})
+  val actions=LinearLayout(this).apply{orientation=0;gravity=Gravity.CENTER_VERTICAL}
+  lateinit var saveButton:TextView
+  saveButton=button(if(e.url in savedUrls())"★ SAVED" else "☆ SAVE"){toggleSaved(e.url);saveButton.text=if(e.url in savedUrls())"★ SAVED" else "☆ SAVE";Toast.makeText(this,if(e.url in savedUrls())"Saved to Favourites" else "Removed from Favourites",Toast.LENGTH_SHORT).show()}
+  actions.addView(saveButton,LinearLayout.LayoutParams(0,46,1f).apply{rightMargin=8;topMargin=9})
+  actions.addView(button("OPEN WEBSITE  ↗"){openEntry(e)},LinearLayout.LayoutParams(0,46,1.4f).apply{topMargin=9})
+  v.addView(actions)
   parent.addView(v,LinearLayout.LayoutParams(-1,-2).apply{bottomMargin=9})
  }
  private fun remote(){
@@ -286,7 +297,7 @@ class MainActivity:Activity(){
  private fun voice(){clear("VOICE INTERFACE","Push-to-talk navigation. Speech service availability depends on the TV.");card("SUPPORTED COMMANDS","Try saying: home, study, games, webverse, remote or settings.");content.addView(button("◉   START LISTENING"){try{val i=Intent("android.speech.action.RECOGNIZE_SPEECH").putExtra("android.speech.extra.LANGUAGE_MODEL","free_form").putExtra("android.speech.extra.PROMPT","Say a JARVIS section command");startActivityForResult(i,41)}catch(_:Exception){Toast.makeText(this,"Speech recognition unavailable",Toast.LENGTH_LONG).show()}})}
  @Deprecated("Legacy result API retained for broad Android compatibility.")
  override fun onActivityResult(requestCode:Int,resultCode:Int,data:Intent?){super.onActivityResult(requestCode,resultCode,data);if(requestCode==41&&resultCode==RESULT_OK){val s=data?.getStringArrayListExtra("android.speech.extra.RESULTS")?.firstOrNull()?.lowercase().orEmpty();val target=when{"study" in s->"STUDY";"game" in s->"GAMES";"web" in s->"WEBVERSE";"remote" in s->"REMOTE";"setting" in s->"SETTINGS";"home" in s->"HOME";else->""};if(target.isNotEmpty())open(target)else Toast.makeText(this,"Command not recognized: "+s,Toast.LENGTH_LONG).show()}}
- private fun command(){clear("COMMAND CENTRE","Local application diagnostics and connection status.");card("Application version","2.0.0 • redesign candidate","BUILD");card("Directory size",entries.size.toString()+" starter entries bundled","LOCAL");card("Tablet remote",if(server!=null)"Running on port 8765" else "Stopped","NETWORK");card("Feature status","AI provider, gesture recognition and full TV-wide controls are not implemented.","INFO")}
+ private fun command(){clear("COMMAND CENTRE","Local application diagnostics and connection status.");card("Application version","3.0.0 • local library upgrade","BUILD");card("Directory size",entries.size.toString()+" bundled website listings","LOCAL");card("Saved resources",savedUrls().size.toString()+" favourites stored on this device","PERSONAL");card("Recently opened",recentUrls().size.toString()+" recent destinations stored locally","HISTORY");card("Tablet remote",if(server!=null)"Running on port 8765" else "Stopped","NETWORK");card("Feature status","D-pad and touchpad input are available in-app. Cloud AI, camera gestures and TV-wide system control are not included.","INFO")}
  private fun settings(){clear("SYSTEM SETTINGS","Application preferences and privacy information.");card("Interface","Dark command theme with cyan accents and TV focus navigation.");card("AI provider","Not configured. No API key is embedded.");card("Privacy","No analytics, always-on microphone recording or camera streaming is included.");content.addView(button("STOP TABLET REMOTE"){server?.stopServer();server=null;settings()})}
  private fun loadEntries():List<Entry> = try{val a=JSONArray(assets.open("catalog.json").bufferedReader().use{it.readText()});(0 until a.length()).mapNotNull{index->try{val o=a.getJSONObject(index);val name=o.getString("name").trim();val url=o.getString("url").trim();if(name.isBlank()||!url.startsWith("https://"))null else Entry(name,url,o.optString("category","Other"),o.optString("pricing","Check site"),o.optString("description",""))}catch(_:Exception){null}}.distinctBy{it.url.lowercase()}}catch(_:Exception){emptyList()}
 }
