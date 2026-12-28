@@ -35,9 +35,10 @@ class MainActivity:Activity(){
  private fun openEntry(e:Entry){try{val uri=Uri.parse(e.url);if(uri.scheme !in listOf("https","http")||uri.host.isNullOrBlank())throw IllegalArgumentException("Invalid website address");startActivity(Intent(Intent.ACTION_VIEW,uri));recordOpened(e)}catch(_:Exception){Toast.makeText(this,"Could not open this website. Check the address or browser.",Toast.LENGTH_LONG).show()}}
  private val subjects=listOf("All Subjects","Saved Resources","Mathematics","Science","English","Social Studies","Computer Science","Geography","Books & Reading","Design & Making")
  private val gameCategories=setOf("Games","Puzzle & Logic","Board & Strategy","Geography & Trivia","Word & Quiz","Casual & Arcade","Learning Games","Game Platforms")
+ private val nonStudyCategories=setOf("Creator Tools","Business & Crafts")
  override fun onCreate(savedInstanceState:Bundle?){super.onCreate(savedInstanceState);window.statusBarColor=bg;window.navigationBarColor=bg;shell();home()}
  override fun onDestroy(){server?.stopServer();server=null;super.onDestroy()}
- private fun box(c:Int=card)=GradientDrawable(GradientDrawable.Orientation.TL_BR,intArrayOf(c,Color.rgb(maxOf(0,Color.red(c)-4),maxOf(0,Color.green(c)-5),maxOf(0,Color.blue(c)-7)))).apply{cornerRadius=18f;setStroke(1,Color.argb(34,100,210,240))}
+ private fun box(c:Int=card)=GradientDrawable(GradientDrawable.Orientation.TL_BR,intArrayOf(c,Color.rgb(maxOf(0,Color.red(c)-5),maxOf(0,Color.green(c)-7),maxOf(0,Color.blue(c)-9)))).apply{cornerRadius=22f;setStroke(1,Color.argb(48,100,210,240))}
  private fun label(s:String,n:Float=14f,c:Int=Color.WHITE,b:Boolean=false)=TextView(this).apply{text=s;textSize=n;setTextColor(c);if(b)typeface=Typeface.DEFAULT_BOLD;setPadding(0,3,0,3);includeFontPadding=true}
  private fun button(s:String,selected:Boolean=false,fn:()->Unit)=TextView(this).apply{text=s;textSize=13f;gravity=Gravity.CENTER_VERTICAL;setPadding(14,0,10,0);setTextColor(if(selected)Color.WHITE else muted);background=box(if(selected)Color.rgb(12,76,101) else Color.rgb(14,27,44));isFocusable=true;isClickable=true;minHeight=48;setElevation(1.5f);setOnClickListener{fn()};setOnFocusChangeListener{v,f->v.background=box(if(f)Color.rgb(18,94,121) else if(selected)Color.rgb(12,76,101) else Color.rgb(14,27,44));v.setElevation(if(f)5f else 1.5f)}}
  private fun shell(){
@@ -105,7 +106,7 @@ class MainActivity:Activity(){
  } private fun open(s:String){val target=if(s=="BACK")"HOME" else s;activeSection=target;navControls.forEach{(key,view)->view.background=box(if(key==activeSection)Color.rgb(12,76,101) else Color.rgb(14,27,44))};when(target){"HOME"->home();"STUDY"->study("All Subjects");"GAMES"->games();"WEBVERSE"->webverse();"REMOTE"->remote();"VOICE"->voice();"COMMAND"->command();"SETTINGS"->settings()}}
  private fun clear(t:String,sub:String){content.removeAllViews();content.addView(label(t,23f,Color.WHITE,true));content.addView(label(sub,12f,muted),LinearLayout.LayoutParams(-1,-2).apply{bottomMargin=15})}
  private fun section(s:String){content.addView(label(s.uppercase(),11f,cyan,true),LinearLayout.LayoutParams(-1,-2).apply{topMargin=10;bottomMargin=8})}
- private fun card(t:String,d:String,tag:String=""){val v=LinearLayout(this).apply{orientation=1;setPadding(14,11,14,11);background=box()};val row=LinearLayout(this).apply{orientation=0};row.addView(label(t,16f,cyan,true),LinearLayout.LayoutParams(0,-2,1f));if(tag.isNotEmpty())row.addView(label(tag.uppercase(),9f,Color.rgb(116,226,181),true));v.addView(row);v.addView(label(d,12f,muted));content.addView(v,LinearLayout.LayoutParams(-1,-2).apply{bottomMargin=8})}
+ private fun card(t:String,d:String,tag:String=""){val v=LinearLayout(this).apply{orientation=1;setPadding(18,15,18,15);background=box(Color.rgb(14,31,49))};val row=LinearLayout(this).apply{orientation=0;gravity=Gravity.CENTER_VERTICAL};row.addView(label(t,16f,cyan,true),LinearLayout.LayoutParams(0,-2,1f));if(tag.isNotEmpty())row.addView(label(tag.uppercase(),9f,Color.rgb(139,224,197),true));v.addView(row);v.addView(label(d,12f,muted),LinearLayout.LayoutParams(-1,-2).apply{topMargin=7});content.addView(v,LinearLayout.LayoutParams(-1,-2).apply{bottomMargin=10})}
  private fun scrollList(parent:LinearLayout):LinearLayout{val l=LinearLayout(this).apply{orientation=1};val sc=ScrollView(this).apply{isFillViewport=true;isNestedScrollingEnabled=true;overScrollMode=ScrollView.OVER_SCROLL_IF_CONTENT_SCROLLS};sc.addView(l,FrameLayout.LayoutParams(-1,-2));parent.addView(sc,LinearLayout.LayoutParams(-1,0,1f));return l}
  private fun home(){
   clear("COMMAND DECK","V4.0 • Your personal launch system for learning, games, creative discovery and connected devices. Choose a module to see its purpose, controls and practical limits.")
@@ -202,7 +203,7 @@ class MainActivity:Activity(){
   val sideScroll=ScrollView(this);sideScroll.addView(sideItems);body.addView(sideScroll,LinearLayout.LayoutParams(182,-1))
   val results=scrollList(body)
   val categoryMap=mapOf("Mathematics" to listOf("Maths"),"Science" to listOf("Science"),"English" to listOf("English"),"Social Studies" to listOf("History","Civics","Social Studies"),"Computer Science" to listOf("Coding"),"Geography" to listOf("Geography"),"Books & Reading" to listOf("Books"),"Design & Making" to listOf("Design"))
-  fun render(q:String){results.removeAllViews();val found=entries.filter{it.category !in gameCategories&&((group=="Saved Resources"&&it.url in savedUrls())||(group!="Saved Resources"&&(group=="All Subjects"||it.category in (categoryMap[group]?: emptyList()))))&&(it.name.contains(q,true)||it.description.contains(q,true)||it.category.contains(q,true))};results.addView(label(group+"  •  "+found.size+" RESOURCES",12f,cyan,true));if(found.isEmpty())results.addView(label("No resources found yet. Try another subject or search.",14f,muted));found.forEach{entryCard(results,it)}}
+  fun render(q:String){results.removeAllViews();val found=entries.filter{it.category !in gameCategories&&it.category !in nonStudyCategories&&((group=="Saved Resources"&&it.url in savedUrls())||(group!="Saved Resources"&&(group=="All Subjects"||it.category in (categoryMap[group]?: emptyList()))))&&(it.name.contains(q,true)||it.description.contains(q,true)||it.category.contains(q,true))};results.addView(label(group+"  •  "+found.size+" RESOURCES",12f,cyan,true));if(found.isEmpty())results.addView(label("No resources found yet. Try another subject or search.",14f,muted));found.forEach{entryCard(results,it)}}
   search.addTextChangedListener(object:TextWatcher{override fun beforeTextChanged(s:CharSequence?,st:Int,c:Int,a:Int){};override fun onTextChanged(s:CharSequence?,st:Int,b:Int,c:Int){render(s.toString())};override fun afterTextChanged(e:Editable?){}});render("")
  }
  private fun games(){
@@ -254,7 +255,7 @@ class MainActivity:Activity(){
   content.addView(search,LinearLayout.LayoutParams(-1,48).apply{bottomMargin=10})
   val body=LinearLayout(this).apply{orientation=0}
   content.addView(body,LinearLayout.LayoutParams(-1,(resources.configuration.screenHeightDp-190).coerceAtLeast(360)))
-  val categories=listOf("All Websites","Favourites","Recently Opened","Student Learning","Science & Experiments","Maths & Practice","Reading & English","Coding & AI","Design & Editing","Creator Tools","Business & Crafts","Geography & History","Games & Puzzles","Other Resources")
+  val categories=listOf("All Websites","Favourites","Recently Opened","Student Learning","Science & Experiments","Maths & Practice","Reading & English","Coding & AI","Video & Editing","Thumbnails & Graphics","Script & Planning","Creator Tools","Business & Crafts","Geography & History","Games & Puzzles","Other Resources")
   var selected="All Websites"
   var renderDirectory:(String)->Unit = {}
   val side=LinearLayout(this).apply{orientation=1}
@@ -276,10 +277,14 @@ class MainActivity:Activity(){
     "Reading & English"->e.category in listOf("English","Books")||listOf("reading","grammar","writing","literature","dictionary").any{it in hay}
     "Coding & AI"->e.category=="Coding"||listOf("artificial intelligence","machine learning","code","programming","developer","github").any{it in hay}
     "Design & Editing"->e.category=="Design"||listOf("photo","image editor","video editor","design","3d","graphic","vector").any{it in hay}
-    "Creator Tools"->listOf("thumbnail","script","animation","video","creator","youtube","audio","presentation").any{it in hay}
-    "Business & Crafts"->listOf("business","craft","candle","shop","entrepreneur","invoice","marketing","small business").any{it in hay}
+    "Video & Editing"->e.category=="Creator Tools"||listOf("video editor","video editing","edit videos","audio editor","davinci","audacity").any{it in hay}
+    "Thumbnails & Graphics"->e.category=="Design"||listOf("thumbnail","graphic","photo editor","image editor","fonts","graphics").any{it in hay}
+    "Script & Planning"->listOf("script","story","planning","creator academy","content creator","audio library").any{it in hay}
+    "Creator Tools"->e.category in listOf("Creator Tools","Design")||listOf("thumbnail","script","animation","video","creator","youtube","audio","presentation").any{it in hay}
+    "Business & Crafts"->e.category=="Business & Crafts"||listOf("business","craft","candle","shop","entrepreneur","invoice","marketing","small business").any{it in hay}
     "Geography & History"->e.category in listOf("Geography","History","Social Studies")||listOf("map","country","history","culture","geography").any{it in hay}
     "Games & Puzzles"->e.category in listOf("Games","Geography & Trivia","Learning Games","Word & Quiz","Casual & Arcade","Puzzle & Logic","Board & Strategy","Game Platforms")
+    "Other Resources"->e.category !in listOf("Study","Science","Maths","English","Books","Social Studies","History","Geography","Coding","Design","Creator Tools","Business & Crafts","Games","Geography & Trivia","Learning Games","Word & Quiz","Casual & Arcade","Puzzle & Logic","Board & Strategy","Game Platforms")
     else->true
    }
   }
@@ -291,7 +296,7 @@ class MainActivity:Activity(){
    results.addView(label(when(selected){
     "Favourites"->"Your saved destinations on this device."
     "Recently Opened"->"Latest websites opened from J.A.R.V.I.S. MAX."
-    "Creator Tools"->"Resources that may help with video, thumbnails, scripts, animation and publishing. Individual features and free tiers vary."
+    "Creator Tools","Video & Editing","Thumbnails & Graphics","Script & Planning"->"Resources for making and editing videos, graphics, thumbnails and creator content. Check each listing for free-plan limits and account requirements."
     "Business & Crafts"->"Discovery resources for planning, design and small-business work. Check each site's pricing and terms."
     else->"Purpose-based matches from the bundled catalogue. Search also checks descriptions and website addresses."
    },10f,muted))
@@ -327,6 +332,6 @@ class MainActivity:Activity(){
  @Deprecated("Legacy result API retained for broad Android compatibility.")
  override fun onActivityResult(requestCode:Int,resultCode:Int,data:Intent?){super.onActivityResult(requestCode,resultCode,data);if(requestCode==41&&resultCode==RESULT_OK){val s=data?.getStringArrayListExtra("android.speech.extra.RESULTS")?.firstOrNull()?.lowercase().orEmpty();val target=when{"study" in s->"STUDY";"game" in s->"GAMES";"web" in s->"WEBVERSE";"remote" in s->"REMOTE";"setting" in s->"SETTINGS";"home" in s->"HOME";else->""};if(target.isNotEmpty())open(target)else Toast.makeText(this,"Command not recognized: "+s,Toast.LENGTH_LONG).show()}}
  private fun command(){clear("COMMAND CENTRE","A readable status panel for this installation. These diagnostics describe the J.A.R.V.I.S. app itself, not the TV operating system or other installed apps.");card("Application version","4.0.0 • Webverse and interface upgrade","BUILD");card("Directory size",entries.size.toString()+" bundled website listings","LOCAL");card("Saved resources",savedUrls().size.toString()+" favourites stored on this device","PERSONAL");card("Recently opened",recentUrls().size.toString()+" recent destinations stored locally","HISTORY");card("Tablet remote",if(server!=null)"Running on port 8765" else "Stopped","NETWORK");card("Feature status","D-pad and touchpad input are available in-app. Cloud AI, camera gestures and TV-wide system control are not included.","INFO")}
- private fun settings(){clear("SYSTEM SETTINGS","Understand what this build stores, what it connects to and which features are currently active. Settings here apply to J.A.R.V.I.S. MAX, not the television system settings.");card("Interface","Dark command theme with cyan accents and TV focus navigation.");card("AI provider","Not configured. No API key is embedded.");card("Privacy","No analytics, always-on microphone recording or camera streaming is included.");content.addView(button("STOP TABLET REMOTE"){server?.stopServer();server=null;settings()})}
+ private fun settings(){clear("SYSTEM SETTINGS","Understand what this build stores, what it connects to and which features are currently active. Settings here apply to J.A.R.V.I.S. MAX, not the television system settings.");card("TV compatibility","Built for Android TV and Google TV with Leanback launch support, D-pad navigation and optional touchscreen support. Xiaomi Mi TV models running Android TV/Google TV are the target; exact firmware and browser support still need device testing.","ANDROID TV");card("Interface","V4.0 dark command theme with clearer module context, TV focus navigation and layouts that adapt to screen size.");card("AI provider","Not configured. No API key is embedded.");card("Privacy","No analytics, always-on microphone recording or camera streaming is included.");content.addView(button("STOP TABLET REMOTE"){server?.stopServer();server=null;settings()})}
  private fun loadEntries():List<Entry> = try{val a=JSONArray(assets.open("catalog.json").bufferedReader().use{it.readText()});(0 until a.length()).mapNotNull{index->try{val o=a.getJSONObject(index);val name=o.getString("name").trim();val url=o.getString("url").trim();if(name.isBlank()||!url.startsWith("https://"))null else Entry(name,url,o.optString("category","Other"),o.optString("pricing","Check site"),o.optString("description",""))}catch(_:Exception){null}}.distinctBy{it.url.lowercase()}}catch(_:Exception){emptyList()}
 }
