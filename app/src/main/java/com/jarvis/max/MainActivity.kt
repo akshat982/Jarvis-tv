@@ -27,7 +27,7 @@ class MainActivity:Activity(){
  private val navControls=linkedMapOf<String,TextView>()
  private var server:RemoteServer?=null; private var code=""
  private val entries by lazy{loadEntries()}
- private val prefs by lazy{getSharedPreferences("jarvis_max_v3",MODE_PRIVATE)}
+ private val prefs by lazy{getSharedPreferences("jarvis_max_v3",MODE_PRIVATE)} // Preserve V3 favourites and history
  private fun savedUrls():Set<String> = prefs.getStringSet("saved_urls", emptySet())?.toSet() ?: emptySet()
  private fun recentUrls():List<String> = try{val a=JSONArray(prefs.getString("recent_urls","[]"));(0 until a.length()).map{a.getString(it)}}catch(_:Exception){emptyList()}
  private fun toggleSaved(url:String){val saved=savedUrls().toMutableSet();if(!saved.add(url))saved.remove(url);prefs.edit().putStringSet("saved_urls",saved).apply()}
@@ -48,7 +48,7 @@ class MainActivity:Activity(){
   top.addView(orb,LinearLayout.LayoutParams(55,55).apply{rightMargin=14})
   val brand=LinearLayout(this).apply{orientation=1}
   brand.addView(label("J.A.R.V.I.S.  /  MAX",25f,cyan,true))
-  brand.addView(label("PERSONAL COMMAND ENVIRONMENT     •     TELEVISION EDITION",10f,muted,true))
+  brand.addView(label("V4.0  •  ANDROID TV + TABLET  •  LOCAL-FIRST",10f,muted,true))
   top.addView(brand,LinearLayout.LayoutParams(0,-2,1f))
   val status=LinearLayout(this).apply{orientation=0;gravity=Gravity.CENTER_VERTICAL;setPadding(12,8,14,8);background=box(Color.rgb(10,42,39))}
   status.addView(label("●",10f,Color.rgb(93,232,175),true))
@@ -65,11 +65,11 @@ class MainActivity:Activity(){
   keys.forEachIndexed{i,k->
    val item=button(names[i],k==activeSection){open(k)}
    navControls[k]=item
-   navPanel.addView(item,LinearLayout.LayoutParams(205,53).apply{bottomMargin=7})
+   navPanel.addView(item,LinearLayout.LayoutParams(if(resources.configuration.screenWidthDp>=900)205 else 168,53).apply{bottomMargin=7})
   }
   navPanel.addView(android.view.View(this).apply{setBackgroundColor(Color.rgb(24,61,82))},LinearLayout.LayoutParams(-1,1).apply{topMargin=12;bottomMargin=10})
-  navPanel.addView(label("BUILD  •  V3.0",9f,muted,true))
-  body.addView(navPanel,LinearLayout.LayoutParams(220,-1))
+  navPanel.addView(label("BUILD  •  V4.0",9f,muted,true))
+  body.addView(navPanel,LinearLayout.LayoutParams(if(resources.configuration.screenWidthDp>=900)220 else 184,-1))
   content=LinearLayout(this).apply{orientation=1;setPadding(24,22,24,24);background=box(Color.rgb(10,20,34))}
   contentScroll=ScrollView(this).apply{isFillViewport=true;clipToPadding=false;overScrollMode=ScrollView.OVER_SCROLL_IF_CONTENT_SCROLLS}
   contentScroll.addView(content,FrameLayout.LayoutParams(-1,-1))
@@ -77,7 +77,7 @@ class MainActivity:Activity(){
   root.addView(body,LinearLayout.LayoutParams(-1,0,1f))
   val footer=LinearLayout(this).apply{orientation=0;gravity=Gravity.CENTER_VERTICAL;setPadding(4,11,4,0)}
   footer.addView(label("J.A.R.V.I.S. MAX",9f,muted,true),LinearLayout.LayoutParams(0,-2,1f))
-  footer.addView(label("V3.0  •  TV-FIRST  •  LOCAL-FIRST",9f,Color.rgb(88,141,164),true))
+  footer.addView(label("V4.0  •  ANDROID TV READY  •  LOCAL-FIRST",9f,Color.rgb(88,141,164),true))
   root.addView(footer)
   rootFrame=FrameLayout(this)
   rootFrame.addView(root,FrameLayout.LayoutParams(-1,-1))
@@ -108,7 +108,7 @@ class MainActivity:Activity(){
  private fun card(t:String,d:String,tag:String=""){val v=LinearLayout(this).apply{orientation=1;setPadding(14,11,14,11);background=box()};val row=LinearLayout(this).apply{orientation=0};row.addView(label(t,16f,cyan,true),LinearLayout.LayoutParams(0,-2,1f));if(tag.isNotEmpty())row.addView(label(tag.uppercase(),9f,Color.rgb(116,226,181),true));v.addView(row);v.addView(label(d,12f,muted));content.addView(v,LinearLayout.LayoutParams(-1,-2).apply{bottomMargin=8})}
  private fun scrollList(parent:LinearLayout):LinearLayout{val l=LinearLayout(this).apply{orientation=1};val sc=ScrollView(this).apply{isFillViewport=true;isNestedScrollingEnabled=true;overScrollMode=ScrollView.OVER_SCROLL_IF_CONTENT_SCROLLS};sc.addView(l,FrameLayout.LayoutParams(-1,-2));parent.addView(sc,LinearLayout.LayoutParams(-1,0,1f));return l}
  private fun home(){
-  clear("COMMAND DECK","Your personal launch system for study, games, discovery and connected devices.")
+  clear("COMMAND DECK","V4.0 • Your personal launch system for learning, games, creative discovery and connected devices. Choose a module to see its purpose, controls and practical limits.")
   val hero=LinearLayout(this).apply{
    orientation=0;gravity=Gravity.CENTER_VERTICAL;setPadding(24,24,24,24)
    background=GradientDrawable(GradientDrawable.Orientation.TL_BR,
@@ -120,7 +120,7 @@ class MainActivity:Activity(){
   heroText.addView(label("WELCOME BACK",10f,Color.rgb(130,231,255),true))
   heroText.addView(label("YOUR WORLD.\nYOUR COMMAND.",27f,Color.WHITE,true))
   heroText.addView(label("Launch a module, continue learning or explore something new.",13f,Color.rgb(205,229,240)))
-  heroText.addView(label("J.A.R.V.I.S. MAX  •  PERSONAL TV EDITION",10f,cyan,true))
+  heroText.addView(label("J.A.R.V.I.S. MAX  •  ANDROID TV EDITION  •  V4.0",10f,cyan,true))
   hero.addView(heroText,LinearLayout.LayoutParams(0,-2,1f))
   val emblem=TextView(this).apply{
    text="◉";textSize=54f;gravity=Gravity.CENTER;setTextColor(cyan)
@@ -184,9 +184,9 @@ class MainActivity:Activity(){
   section("YOUR SYSTEM")
   card("Study Centre","Subject navigation and searchable learning resources for Mathematics, Science, English, Social Studies, Computing and more.","LEARNING")
   card("Games Library","Browse the bundled browser-game directory by genre. These are website links, not installed native games.","DISCOVERY")
-  card("Webverse","Search the current bundled directory by website, category or purpose. The current catalogue is a starter collection, not the planned 2,000+ library.","DIRECTORY")
-  card("Realme Pad Remote","Pair your tablet on the same trusted Wi-Fi network to navigate J.A.R.V.I.S. sections.","CONNECTED")
-  card("Voice & automation","Push-to-talk section navigation is available where Android speech recognition is supported. Full AI and hand-gesture control are not included yet.","LIMITED")
+  card("Webverse","Find learning, coding, design, creator, business and entertainment destinations. Use intent collections, search, favourites and recently opened history. The bundled list is currently "+entries.size+" entries; it is not yet a 2,000+ directory.","DIRECTORY")
+  card("Tablet Remote","Pair a Realme Pad or another browser-enabled phone/tablet on the same trusted Wi-Fi. Use its D-pad and touchpad to navigate this J.A.R.V.I.S. screen; it does not control the whole television.","CONNECTED")
+  card("Voice & automation","Use push-to-talk section commands when the TV has a compatible speech-recognition service. This is navigation, not an AI conversation engine; camera gestures and cloud AI are not included.","LIMITED")
   section("RECENT MODULES")
   val recent=LinearLayout(this).apply{orientation=0}
   listOf("VOICE" to "VOICE","COMMAND CENTRE" to "COMMAND","SETTINGS" to "SETTINGS").forEach{item->
@@ -197,7 +197,7 @@ class MainActivity:Activity(){
  private fun study(group:String){
   clear("STUDY CENTRE","Choose a clearly labelled subject and explore its learning resources.")
   val search=searchField("Search subject, topic or resource");content.addView(search,LinearLayout.LayoutParams(-1,48).apply{bottomMargin=10})
-  val body=LinearLayout(this).apply{orientation=0};content.addView(body,LinearLayout.LayoutParams(-1,520))
+  val body=LinearLayout(this).apply{orientation=0};content.addView(body,LinearLayout.LayoutParams(-1,(resources.configuration.screenHeightDp-190).coerceAtLeast(360)))
   val sideItems=LinearLayout(this).apply{orientation=1};subjects.forEach{g->sideItems.addView(button(g,g==group){study(g)},LinearLayout.LayoutParams(170,48).apply{bottomMargin=6})}
   val sideScroll=ScrollView(this);sideScroll.addView(sideItems);body.addView(sideScroll,LinearLayout.LayoutParams(182,-1))
   val results=scrollList(body)
@@ -248,33 +248,62 @@ class MainActivity:Activity(){
   renderGames("")
  }
  private fun webverse(){
-  clear("WEBVERSE DIRECTORY","A searchable library of learning, creative and entertainment websites.")
-  val search=searchField("Search by website, category or purpose")
+  clear("WEBVERSE  /  DISCOVERY ENGINE","V4.0 turns the directory into a purpose-led discovery space. Search by name, subject or task, then save useful destinations for quick access.")
+  card("HOW TO USE WEBVERSE","Choose a collection on the left, search by a tool name or what you want to do, then open a site in your TV browser. Save useful sites to Favourites. Recently Opened shows the latest destinations launched from this app.","QUICK GUIDE")
+  val search=searchField("Try: learn maths, edit video, make thumbnails, coding, animation…")
   content.addView(search,LinearLayout.LayoutParams(-1,48).apply{bottomMargin=10})
   val body=LinearLayout(this).apply{orientation=0}
-  content.addView(body,LinearLayout.LayoutParams(-1,520))
-  val categories=listOf("All Categories","Favourites","Recently Opened","Study","Science","Maths","English","Books","Coding","Design","Geography","History","Social Studies","Games","Puzzle & Logic","Board & Strategy","Geography & Trivia","Word & Quiz","Casual & Arcade","Learning Games","Game Platforms")
-  var selected="All Categories"
+  content.addView(body,LinearLayout.LayoutParams(-1,(resources.configuration.screenHeightDp-190).coerceAtLeast(360)))
+  val categories=listOf("All Websites","Favourites","Recently Opened","Student Learning","Science & Experiments","Maths & Practice","Reading & English","Coding & AI","Design & Editing","Creator Tools","Business & Crafts","Geography & History","Games & Puzzles","Other Resources")
+  var selected="All Websites"
   var renderDirectory:(String)->Unit = {}
   val side=LinearLayout(this).apply{orientation=1}
-  side.addView(label("CATEGORIES",10f,cyan,true),LinearLayout.LayoutParams(-1,30))
-  categories.forEach{c->side.addView(button(c,c==selected){selected=c;renderDirectory(search.text.toString())},LinearLayout.LayoutParams(166,46).apply{bottomMargin=5})}
-  val sideScroll=ScrollView(this);sideScroll.addView(side)
-  body.addView(sideScroll,LinearLayout.LayoutParams(176,-1))
+  side.addView(label("DISCOVER BY PURPOSE",10f,cyan,true),LinearLayout.LayoutParams(-1,34))
+  categories.forEach{c->side.addView(button(c,c==selected){selected=c;renderDirectory(search.text.toString())},LinearLayout.LayoutParams(if(resources.configuration.screenWidthDp>=900)190 else 158,48).apply{bottomMargin=5})}
+  val sideScroll=ScrollView(this).apply{isFocusable=false}
+  sideScroll.addView(side)
+  body.addView(sideScroll,LinearLayout.LayoutParams(if(resources.configuration.screenWidthDp>=900)202 else 168,-1))
   val results=scrollList(body)
+  fun belongs(e:Entry,group:String):Boolean{
+   val hay=(e.name+" "+e.description+" "+e.category).lowercase()
+   return when(group){
+    "All Websites"->true
+    "Favourites"->e.url in savedUrls()
+    "Recently Opened"->e.url in recentUrls()
+    "Student Learning"->e.category in listOf("Study","Science","Maths","English","Books","Social Studies","History","Geography")
+    "Science & Experiments"->e.category=="Science"||listOf("experiment","simulation","physics","chemistry","biology").any{it in hay}
+    "Maths & Practice"->e.category=="Maths"||listOf("math","algebra","geometry","arithmetic").any{it in hay}
+    "Reading & English"->e.category in listOf("English","Books")||listOf("reading","grammar","writing","literature","dictionary").any{it in hay}
+    "Coding & AI"->e.category=="Coding"||listOf("artificial intelligence","machine learning","code","programming","developer","github").any{it in hay}
+    "Design & Editing"->e.category=="Design"||listOf("photo","image editor","video editor","design","3d","graphic","vector").any{it in hay}
+    "Creator Tools"->listOf("thumbnail","script","animation","video","creator","youtube","audio","presentation").any{it in hay}
+    "Business & Crafts"->listOf("business","craft","candle","shop","entrepreneur","invoice","marketing","small business").any{it in hay}
+    "Geography & History"->e.category in listOf("Geography","History","Social Studies")||listOf("map","country","history","culture","geography").any{it in hay}
+    "Games & Puzzles"->e.category in listOf("Games","Geography & Trivia","Learning Games","Word & Quiz","Casual & Arcade","Puzzle & Logic","Board & Strategy","Game Platforms")
+    else->true
+   }
+  }
   renderDirectory = { q ->
    results.removeAllViews()
-   val base=entries.filter{((selected=="Favourites"&&it.url in savedUrls())||(selected=="Recently Opened"&&it.url in recentUrls())||(selected!="Favourites"&&selected!="Recently Opened"&&(selected=="All Categories"||it.category.equals(selected,true))))&&(it.name.contains(q,true)||it.category.contains(q,true)||it.description.contains(q,true))};val found=if(selected=="Recently Opened")base.sortedBy{val i=recentUrls().indexOf(it.url);if(i<0)Int.MAX_VALUE else i}else base
-   results.addView(label(found.size.toString()+" VERIFIED-LISTING CANDIDATES  •  "+selected.uppercase(),11f,cyan,true))
-   if(found.isEmpty())results.addView(label("No matching websites. Choose another category or search term.",14f,muted))
-   found.forEach{entryCard(results,it)}
+   val found=entries.filter{belongs(it,selected)&&(it.name.contains(q,true)||it.category.contains(q,true)||it.description.contains(q,true)||it.url.contains(q,true))}
+   val ordered=if(selected=="Recently Opened")found.sortedBy{val i=recentUrls().indexOf(it.url);if(i<0)Int.MAX_VALUE else i}else found.sortedBy{it.name.lowercase()}
+   results.addView(label(ordered.size.toString()+" DESTINATIONS  •  "+selected.uppercase(),12f,cyan,true))
+   results.addView(label(when(selected){
+    "Favourites"->"Your saved destinations on this device."
+    "Recently Opened"->"Latest websites opened from J.A.R.V.I.S. MAX."
+    "Creator Tools"->"Resources that may help with video, thumbnails, scripts, animation and publishing. Individual features and free tiers vary."
+    "Business & Crafts"->"Discovery resources for planning, design and small-business work. Check each site's pricing and terms."
+    else->"Purpose-based matches from the bundled catalogue. Search also checks descriptions and website addresses."
+   },10f,muted))
+   if(ordered.isEmpty())results.addView(label("Nothing matched this collection. Try a broader search or another purpose.",14f,muted))
+   ordered.forEach{entryCard(results,it)}
   }
   search.addTextChangedListener(object:TextWatcher{override fun beforeTextChanged(s:CharSequence?,st:Int,c:Int,a:Int){};override fun onTextChanged(s:CharSequence?,st:Int,b:Int,c:Int){renderDirectory(s.toString())};override fun afterTextChanged(e:Editable?){}})
   renderDirectory("")
  }
  private fun entryCard(parent:LinearLayout,e:Entry){
   val v=LinearLayout(this).apply{orientation=1;setPadding(15,13,15,13);background=box(Color.rgb(15,30,48))}
-  val row=LinearLayout(this).apply{orientation=0;gravity=Gravity.CENTER_VERTICAL};row.addView(label(e.name,16f,cyan,true),LinearLayout.LayoutParams(0,-2,1f));row.addView(label(e.pricing.uppercase(),9f,Color.rgb(140,226,190),true));v.addView(row);v.addView(label(e.category+"  •  "+e.description,12f,muted))
+  val row=LinearLayout(this).apply{orientation=0;gravity=Gravity.CENTER_VERTICAL};row.addView(label(e.name,16f,cyan,true),LinearLayout.LayoutParams(0,-2,1f));row.addView(label(e.pricing.uppercase(),9f,if(e.pricing.equals("Free",true))Color.rgb(140,226,190) else Color.rgb(255,205,130),true));v.addView(row);v.addView(label(e.category+"  •  "+e.description,12f,muted));v.addView(label(Uri.parse(e.url).host.orEmpty()+"  •  Pricing/access can change; check the destination before relying on a feature.",10f,Color.rgb(112,151,174)))
   val actions=LinearLayout(this).apply{orientation=0;gravity=Gravity.CENTER_VERTICAL}
   lateinit var saveButton:TextView
   saveButton=button(if(e.url in savedUrls())"★ SAVED" else "☆ SAVE"){toggleSaved(e.url);saveButton.text=if(e.url in savedUrls())"★ SAVED" else "☆ SAVE";Toast.makeText(this,if(e.url in savedUrls())"Saved to Favourites" else "Removed from Favourites",Toast.LENGTH_SHORT).show()}
@@ -297,7 +326,7 @@ class MainActivity:Activity(){
  private fun voice(){clear("VOICE INTERFACE","Push-to-talk navigation. Speech service availability depends on the TV.");card("SUPPORTED COMMANDS","Try saying: home, study, games, webverse, remote or settings.");content.addView(button("◉   START LISTENING"){try{val i=Intent("android.speech.action.RECOGNIZE_SPEECH").putExtra("android.speech.extra.LANGUAGE_MODEL","free_form").putExtra("android.speech.extra.PROMPT","Say a JARVIS section command");startActivityForResult(i,41)}catch(_:Exception){Toast.makeText(this,"Speech recognition unavailable",Toast.LENGTH_LONG).show()}})}
  @Deprecated("Legacy result API retained for broad Android compatibility.")
  override fun onActivityResult(requestCode:Int,resultCode:Int,data:Intent?){super.onActivityResult(requestCode,resultCode,data);if(requestCode==41&&resultCode==RESULT_OK){val s=data?.getStringArrayListExtra("android.speech.extra.RESULTS")?.firstOrNull()?.lowercase().orEmpty();val target=when{"study" in s->"STUDY";"game" in s->"GAMES";"web" in s->"WEBVERSE";"remote" in s->"REMOTE";"setting" in s->"SETTINGS";"home" in s->"HOME";else->""};if(target.isNotEmpty())open(target)else Toast.makeText(this,"Command not recognized: "+s,Toast.LENGTH_LONG).show()}}
- private fun command(){clear("COMMAND CENTRE","Local application diagnostics and connection status.");card("Application version","3.0.0 • local library upgrade","BUILD");card("Directory size",entries.size.toString()+" bundled website listings","LOCAL");card("Saved resources",savedUrls().size.toString()+" favourites stored on this device","PERSONAL");card("Recently opened",recentUrls().size.toString()+" recent destinations stored locally","HISTORY");card("Tablet remote",if(server!=null)"Running on port 8765" else "Stopped","NETWORK");card("Feature status","D-pad and touchpad input are available in-app. Cloud AI, camera gestures and TV-wide system control are not included.","INFO")}
- private fun settings(){clear("SYSTEM SETTINGS","Application preferences and privacy information.");card("Interface","Dark command theme with cyan accents and TV focus navigation.");card("AI provider","Not configured. No API key is embedded.");card("Privacy","No analytics, always-on microphone recording or camera streaming is included.");content.addView(button("STOP TABLET REMOTE"){server?.stopServer();server=null;settings()})}
+ private fun command(){clear("COMMAND CENTRE","A readable status panel for this installation. These diagnostics describe the J.A.R.V.I.S. app itself, not the TV operating system or other installed apps.");card("Application version","4.0.0 • Webverse and interface upgrade","BUILD");card("Directory size",entries.size.toString()+" bundled website listings","LOCAL");card("Saved resources",savedUrls().size.toString()+" favourites stored on this device","PERSONAL");card("Recently opened",recentUrls().size.toString()+" recent destinations stored locally","HISTORY");card("Tablet remote",if(server!=null)"Running on port 8765" else "Stopped","NETWORK");card("Feature status","D-pad and touchpad input are available in-app. Cloud AI, camera gestures and TV-wide system control are not included.","INFO")}
+ private fun settings(){clear("SYSTEM SETTINGS","Understand what this build stores, what it connects to and which features are currently active. Settings here apply to J.A.R.V.I.S. MAX, not the television system settings.");card("Interface","Dark command theme with cyan accents and TV focus navigation.");card("AI provider","Not configured. No API key is embedded.");card("Privacy","No analytics, always-on microphone recording or camera streaming is included.");content.addView(button("STOP TABLET REMOTE"){server?.stopServer();server=null;settings()})}
  private fun loadEntries():List<Entry> = try{val a=JSONArray(assets.open("catalog.json").bufferedReader().use{it.readText()});(0 until a.length()).mapNotNull{index->try{val o=a.getJSONObject(index);val name=o.getString("name").trim();val url=o.getString("url").trim();if(name.isBlank()||!url.startsWith("https://"))null else Entry(name,url,o.optString("category","Other"),o.optString("pricing","Check site"),o.optString("description",""))}catch(_:Exception){null}}.distinctBy{it.url.lowercase()}}catch(_:Exception){emptyList()}
 }
