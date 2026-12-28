@@ -11,6 +11,7 @@ import java.nio.charset.StandardCharsets
 import java.security.MessageDigest
 import java.util.concurrent.ConcurrentHashMap
 import java.util.concurrent.Executors
+import java.util.concurrent.ExecutorService
 import java.util.concurrent.TimeUnit
 import java.util.concurrent.atomic.AtomicBoolean
 
@@ -21,12 +22,14 @@ import java.util.concurrent.atomic.AtomicBoolean
 class RemoteServer(private val pairingCode: String, private val onCommand: (String, Float, Float) -> Unit) {
     @Volatile private var socket: ServerSocket? = null
     private val running = AtomicBoolean(false)
-    private val clients = Executors.newFixedThreadPool(4)
+    @Volatile private var clients: ExecutorService? = null
     private val failures = ConcurrentHashMap<String, MutableList<Long>>()
 
     fun start(): Boolean {
         if (running.get()) return true
         return try {
+        val pool = Executors.newFixedThreadPool(4)
+        clients = pool
         val server = ServerSocket()
         server.reuseAddress = true
         server.bind(java.net.InetSocketAddress("0.0.0.0", 8765), 12)
@@ -36,7 +39,7 @@ class RemoteServer(private val pairingCode: String, private val onCommand: (Stri
             while (running.get()) {
                 try {
                     val client = server.accept()
-                    clients.execute { serve(client) }
+                    pool.execute { serve(client) }
                 } catch (_: Exception) {
                     if (!running.get()) break
                 }
@@ -200,8 +203,10 @@ function toggleDrag(){dragging=!dragging;document.getElementById('drag').textCon
         running.set(false)
         try { socket?.close() } catch (_: Exception) {}
         socket = null
-        clients.shutdownNow()
-        try { clients.awaitTermination(250, TimeUnit.MILLISECONDS) } catch (_: Exception) {}
+        val pool = clients
+        clients = null
+        pool?.shutdownNow()
+        try { pool?.awaitTermination(250, TimeUnit.MILLISECONDS) } catch (_: Exception) {}
     }
 
     companion object {
