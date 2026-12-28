@@ -253,7 +253,7 @@ class MainActivity:Activity(){
   content.addView(search,LinearLayout.LayoutParams(-1,48).apply{bottomMargin=10})
   val body=LinearLayout(this).apply{orientation=0}
   content.addView(body,LinearLayout.LayoutParams(-1,520))
-  val categories=listOf("All Categories","Favourites","Study","Science","Maths","English","Books","Coding","Design","Geography","History","Social Studies","Games","Puzzle & Logic","Board & Strategy","Geography & Trivia","Word & Quiz","Casual & Arcade","Learning Games","Game Platforms")
+  val categories=listOf("All Categories","Favourites","Recently Opened","Study","Science","Maths","English","Books","Coding","Design","Geography","History","Social Studies","Games","Puzzle & Logic","Board & Strategy","Geography & Trivia","Word & Quiz","Casual & Arcade","Learning Games","Game Platforms")
   var selected="All Categories"
   var renderDirectory:(String)->Unit = {}
   val side=LinearLayout(this).apply{orientation=1}
@@ -264,7 +264,7 @@ class MainActivity:Activity(){
   val results=scrollList(body)
   renderDirectory = { q ->
    results.removeAllViews()
-   val found=entries.filter{((selected=="Favourites"&&it.url in savedUrls())||(selected!="Favourites"&&(selected=="All Categories"||it.category.equals(selected,true))))&&(it.name.contains(q,true)||it.category.contains(q,true)||it.description.contains(q,true))}
+   val base=entries.filter{((selected=="Favourites"&&it.url in savedUrls())||(selected=="Recently Opened"&&it.url in recentUrls())||(selected!="Favourites"&&selected!="Recently Opened"&&(selected=="All Categories"||it.category.equals(selected,true))))&&(it.name.contains(q,true)||it.category.contains(q,true)||it.description.contains(q,true))};val found=if(selected=="Recently Opened")base.sortedBy{val i=recentUrls().indexOf(it.url);if(i<0)Int.MAX_VALUE else i}else base
    results.addView(label(found.size.toString()+" VERIFIED-LISTING CANDIDATES  •  "+selected.uppercase(),11f,cyan,true))
    if(found.isEmpty())results.addView(label("No matching websites. Choose another category or search term.",14f,muted))
    found.forEach{entryCard(results,it)}
