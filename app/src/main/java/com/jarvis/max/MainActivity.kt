@@ -197,7 +197,7 @@ class MainActivity:Activity(){
   top.addView(orb,LinearLayout.LayoutParams(55,55).apply{rightMargin=14})
   val brand=LinearLayout(this).apply{orientation=1}
   brand.addView(label("J.A.R.V.I.S.  /  MAX",25f,cyan,true))
-  brand.addView(label("V10.0  •  ANDROID TV + MULTI-DEVICE  •  LOCAL-FIRST",10f,muted,true))
+  brand.addView(label("V12.0  •  ANDROID TV + MULTI-DEVICE  •  LOCAL-FIRST",10f,muted,true))
   top.addView(brand,LinearLayout.LayoutParams(0,-2,1f))
   val status=LinearLayout(this).apply{orientation=0;gravity=Gravity.CENTER_VERTICAL;setPadding(12,8,14,8);background=box(Color.rgb(10,42,39))}
   status.addView(label("●",10f,Color.rgb(93,232,175),true))
@@ -218,7 +218,7 @@ class MainActivity:Activity(){
    navPanel.addView(item,LinearLayout.LayoutParams(if(resources.configuration.screenWidthDp>=900)205 else 168,53).apply{bottomMargin=7})
   }
   navPanel.addView(android.view.View(this).apply{setBackgroundColor(Color.rgb(24,61,82))},LinearLayout.LayoutParams(-1,1).apply{topMargin=12;bottomMargin=10})
-  navPanel.addView(label("BUILD  •  V10.0",9f,muted,true))
+  navPanel.addView(label("BUILD  •  V12.0",9f,muted,true))
   body.addView(navPanel,LinearLayout.LayoutParams(if(resources.configuration.screenWidthDp>=900)220 else 184,-1))
   content=LinearLayout(this).apply{orientation=1;setPadding(24,22,24,24);background=box(Color.rgb(10,20,34))}
   contentScroll=ScrollView(this).apply{isFillViewport=true;clipToPadding=false;overScrollMode=ScrollView.OVER_SCROLL_IF_CONTENT_SCROLLS}
@@ -227,7 +227,7 @@ class MainActivity:Activity(){
   root.addView(body,LinearLayout.LayoutParams(-1,0,1f))
   val footer=LinearLayout(this).apply{orientation=0;gravity=Gravity.CENTER_VERTICAL;setPadding(4,11,4,0)}
   footer.addView(label("J.A.R.V.I.S. MAX",9f,muted,true),LinearLayout.LayoutParams(0,-2,1f))
-  footer.addView(label("V8.0  •  ANDROID TV + MULTI-DEVICE  •  LOCAL-FIRST",9f,Color.rgb(88,141,164),true))
+  footer.addView(label("V12.0  •  ANDROID TV + MULTI-DEVICE  •  LOCAL-FIRST",9f,Color.rgb(88,141,164),true))
   root.addView(footer)
   rootFrame=FrameLayout(this)
   rootFrame.addView(root,FrameLayout.LayoutParams(-1,-1))
@@ -289,7 +289,7 @@ class MainActivity:Activity(){
   heroText.addView(label("WELCOME TO YOUR DIGITAL WORKSPACE",10f,Color.rgb(151,235,255),true))
   heroText.addView(label("LEARN. PLAY.\nCONNECT.",29f,Color.WHITE,true),LinearLayout.LayoutParams(-1,-2).apply{topMargin=5})
   heroText.addView(label("Study tools, games, creative resources and device controls — together in one place.",13f,Color.rgb(211,232,243)))
-  heroText.addView(label("J.A.R.V.I.S. MAX  •  V10.0",10f,cyan,true),LinearLayout.LayoutParams(-1,-2).apply{topMargin=8})
+  heroText.addView(label("J.A.R.V.I.S. MAX  •  V12.0",10f,cyan,true),LinearLayout.LayoutParams(-1,-2).apply{topMargin=8})
   hero.addView(heroText,LinearLayout.LayoutParams(0,-2,1f))
   val emblem=TextView(this).apply{text="◉";textSize=56f;gravity=Gravity.CENTER;setTextColor(cyan);background=GradientDrawable(GradientDrawable.Orientation.TL_BR,intArrayOf(Color.rgb(14,91,121),Color.rgb(7,31,52))).apply{shape=GradientDrawable.OVAL;setStroke(2,Color.rgb(65,208,241))}}
   hero.addView(emblem,LinearLayout.LayoutParams(104,104).apply{leftMargin=18})
@@ -435,13 +435,19 @@ private fun webverse(){
   }
   taskScroll.addView(taskRow)
   content.addView(taskScroll,LinearLayout.LayoutParams(-1,48).apply{bottomMargin=6})
-  var accessFilter="All Access"
+  var accessFilter=prefs.getString("webverse_access_filter","All Access")?.takeIf{it in setOf("All Access","Free","Free tier / varies")} ?: "All Access"
   var renderDirectory:((String)->Unit)? = null
   val filterScroll=HorizontalScrollView(this).apply{isHorizontalScrollBarEnabled=false;overScrollMode=android.view.View.OVER_SCROLL_NEVER}
   val filterRow=LinearLayout(this).apply{orientation=0}
   val filterButtons=linkedMapOf<String,TextView>()
   listOf("All Access","Free","Free tier / varies").forEach{filter->
-   val chip=button(filter,filter==accessFilter){accessFilter=filter;filterButtons.forEach{(key,view)->view.background=box(if(key==accessFilter)Color.rgb(12,76,101) else Color.rgb(14,27,44))};renderDirectory?.invoke(search.text.toString())}
+   val chip=button(filter,filter==accessFilter){
+    accessFilter=filter
+    prefs.edit().putString("webverse_access_filter",accessFilter).apply()
+    filterButtons.forEach{(key,view)->view.background=box(if(key==accessFilter)Color.rgb(12,76,101) else Color.rgb(14,27,44))}
+    renderDirectory?.invoke(search.text.toString())
+   }
+   chip.setOnFocusChangeListener{view,focused->view.background=box(if(focused)Color.rgb(18,94,121) else if(filter==accessFilter)Color.rgb(12,76,101) else Color.rgb(14,27,44))}
    filterButtons[filter]=chip
    filterRow.addView(chip,LinearLayout.LayoutParams(-2,40).apply{rightMargin=7})
   }
@@ -451,9 +457,19 @@ private fun webverse(){
   content.addView(body,LinearLayout.LayoutParams(-1,(resources.configuration.screenHeightDp-235).coerceAtLeast(320)))
   val categories=listOf("All Websites","Favourites","Recently Opened","Student Learning","Science & Experiments","Maths & Practice","Reading & English","Coding & AI","Design & Editing","Video & Editing","Thumbnails & Graphics","Script & Planning","Creator Tools","Business & Crafts","Geography & History","Games & Puzzles","Other Resources")
   var selected="All Websites"
+  val categoryButtons=linkedMapOf<String,TextView>()
   val side=LinearLayout(this).apply{orientation=1}
   side.addView(label("DISCOVER BY PURPOSE",10f,cyan,true),LinearLayout.LayoutParams(-1,34))
-  categories.forEach{c->side.addView(button(c,c==selected){selected=c;renderDirectory?.invoke(search.text.toString())},LinearLayout.LayoutParams(if(resources.configuration.screenWidthDp>=900)190 else 158,48).apply{bottomMargin=5})}
+  categories.forEach{c->
+   val item=button(c,c==selected){
+    selected=c
+    categoryButtons.forEach{(key,view)->view.background=box(if(key==selected)Color.rgb(12,76,101) else Color.rgb(14,27,44))}
+    renderDirectory?.invoke(search.text.toString())
+   }
+   item.setOnFocusChangeListener{view,focused->view.background=box(if(focused)Color.rgb(18,94,121) else if(c==selected)Color.rgb(12,76,101) else Color.rgb(14,27,44))}
+   categoryButtons[c]=item
+   side.addView(item,LinearLayout.LayoutParams(if(resources.configuration.screenWidthDp>=900)190 else 158,48).apply{bottomMargin=5})
+  }
   val sideScroll=ScrollView(this).apply{isFocusable=false}
   sideScroll.addView(side)
   body.addView(sideScroll,LinearLayout.LayoutParams(if(resources.configuration.screenWidthDp>=900)202 else 168,-1))
@@ -545,7 +561,7 @@ private fun webverse(){
  }
  private fun command(){
   clear("COMMAND CENTRE","A live overview of app features, local library activity and connection status, with useful shortcuts.")
-  card("BUILD & VERSION","J.A.R.V.I.S. MAX V10.0 • Android TV / Google TV app • versionCode 10.","APPLICATION")
+  card("BUILD & VERSION","J.A.R.V.I.S. MAX V12.0 • Android TV / Google TV app • versionCode 12.","APPLICATION")
   card("WEBVERSE LIBRARY",entries.size.toString()+" bundled website destinations. Search, category filters, favourites and recent history are available. This is not yet a 2,000+ catalogue.","DIRECTORY")
   card("SAVED RESOURCES",savedUrls().size.toString()+" favourites stored locally on this TV. Open Webverse or Study Centre to manage them.","PERSONAL")
   card("RECENT DESTINATIONS",recentUrls().size.toString()+" recently opened websites stored locally.","HISTORY")
@@ -561,7 +577,7 @@ private fun webverse(){
  private fun settings(){
   clear("SYSTEM SETTINGS","Control the app's local features and understand their limits.")
   card("TV COMPATIBILITY","Targets Android TV and Google TV devices with Leanback launcher support and D-pad navigation, including compatible Xiaomi Mi TV models. Exact TV firmware and hardware still need testing.","ANDROID TV")
-  card("INTERFACE","V10.0 adds task shortcuts and relevance-ranked, multi-word Webverse search.")
+  card("INTERFACE","V12.0 adds task shortcuts and relevance-ranked, multi-word Webverse search.")
   card("VOICE PRIVACY","Microphone recognition runs only while the app is in the foreground and automatic listening is enabled. Pause it at any time from Voice. Android microphone permission is required.")
   card("AI PROVIDER","No cloud AI provider or API key is configured in this build.")
   card("DEVICE REMOTE","Browser controllers work over the same trusted local Wi-Fi. They control J.A.R.V.I.S. only, not TV system functions.")

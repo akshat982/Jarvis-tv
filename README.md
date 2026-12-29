@@ -1,4 +1,13 @@
-# J.A.R.V.I.S. MAX V11.0
+# J.A.R.V.I.S. MAX V12.0
+
+## V12.0 highlights
+
+- Webverse remembers the selected access filter on this device, so the preferred view is restored when the section is reopened.
+- Purpose collections and access filters now show clearer selected and keyboard-focus states for TV remote navigation.
+- Updated visible app build labels to V12.0 and Android version to 12.0.0.
+- Preserves V11 access filtering, V10 task shortcuts and relevance-ranked search, and the 210-entry directory.
+
+
 
 A TV-first Kotlin Android app with a mixed study, gaming and device dashboard, a contextual Command Centre, foreground voice navigation and a responsive multi-device browser remote.
 
