@@ -1,4 +1,13 @@
-# J.A.R.V.I.S. MAX V23.0
+# J.A.R.V.I.S. MAX V24.0
+
+## V24.0 — Release Notes & Update Details
+
+- Update checks now verify that the latest GitHub release includes an APK asset before offering the download.
+- Update prompts include a concise preview of the published release notes.
+- Settings manual checks distinguish an available update, an up-to-date install and a failed network check.
+- Preserves the V23 release checker and normal Android installation confirmation; no silent install is claimed.
+- Updated Android version to 24.0.0 / versionCode 24.
+
 
 ## V23.0 — Update Centre
 
