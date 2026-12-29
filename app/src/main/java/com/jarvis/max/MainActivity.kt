@@ -197,7 +197,7 @@ class MainActivity:Activity(){
   top.addView(orb,LinearLayout.LayoutParams(55,55).apply{rightMargin=14})
   val brand=LinearLayout(this).apply{orientation=1}
   brand.addView(label("J.A.R.V.I.S.  /  MAX",25f,cyan,true))
-  brand.addView(label("V17.0  •  ANDROID TV + MULTI-DEVICE  •  LOCAL-FIRST",10f,muted,true))
+  brand.addView(label("V18.0  •  ANDROID TV + MULTI-DEVICE  •  LOCAL-FIRST",10f,muted,true))
   top.addView(brand,LinearLayout.LayoutParams(0,-2,1f))
   val status=LinearLayout(this).apply{orientation=0;gravity=Gravity.CENTER_VERTICAL;setPadding(12,8,14,8);background=box(Color.rgb(10,42,39))}
   status.addView(label("●",10f,Color.rgb(93,232,175),true))
@@ -218,7 +218,7 @@ class MainActivity:Activity(){
    navPanel.addView(item,LinearLayout.LayoutParams(if(resources.configuration.screenWidthDp>=900)205 else 168,53).apply{bottomMargin=7})
   }
   navPanel.addView(android.view.View(this).apply{setBackgroundColor(Color.rgb(24,61,82))},LinearLayout.LayoutParams(-1,1).apply{topMargin=12;bottomMargin=10})
-  navPanel.addView(label("BUILD  •  V17.0",9f,muted,true))
+  navPanel.addView(label("BUILD  •  V18.0",9f,muted,true))
   body.addView(navPanel,LinearLayout.LayoutParams(if(resources.configuration.screenWidthDp>=900)220 else 184,-1))
   content=LinearLayout(this).apply{orientation=1;setPadding(24,22,24,24);background=box(Color.rgb(10,20,34))}
   contentScroll=ScrollView(this).apply{isFillViewport=true;clipToPadding=false;overScrollMode=ScrollView.OVER_SCROLL_IF_CONTENT_SCROLLS}
@@ -227,7 +227,7 @@ class MainActivity:Activity(){
   root.addView(body,LinearLayout.LayoutParams(-1,0,1f))
   val footer=LinearLayout(this).apply{orientation=0;gravity=Gravity.CENTER_VERTICAL;setPadding(4,11,4,0)}
   footer.addView(label("J.A.R.V.I.S. MAX",9f,muted,true),LinearLayout.LayoutParams(0,-2,1f))
-  footer.addView(label("V17.0  •  ANDROID TV + MULTI-DEVICE  •  LOCAL-FIRST",9f,Color.rgb(88,141,164),true))
+  footer.addView(label("V18.0  •  ANDROID TV + MULTI-DEVICE  •  LOCAL-FIRST",9f,Color.rgb(88,141,164),true))
   root.addView(footer)
   rootFrame=FrameLayout(this)
   rootFrame.addView(root,FrameLayout.LayoutParams(-1,-1))
@@ -289,7 +289,7 @@ class MainActivity:Activity(){
   heroText.addView(label("WELCOME TO YOUR DIGITAL WORKSPACE",10f,Color.rgb(151,235,255),true))
   heroText.addView(label("LEARN. PLAY.\nCONNECT.",29f,Color.WHITE,true),LinearLayout.LayoutParams(-1,-2).apply{topMargin=5})
   heroText.addView(label("Study tools, games, creative resources and device controls — together in one place.",13f,Color.rgb(211,232,243)))
-  heroText.addView(label("J.A.R.V.I.S. MAX  •  V17.0",10f,cyan,true),LinearLayout.LayoutParams(-1,-2).apply{topMargin=8})
+  heroText.addView(label("J.A.R.V.I.S. MAX  •  V18.0",10f,cyan,true),LinearLayout.LayoutParams(-1,-2).apply{topMargin=8})
   hero.addView(heroText,LinearLayout.LayoutParams(0,-2,1f))
   val emblem=TextView(this).apply{text="◉";textSize=56f;gravity=Gravity.CENTER;setTextColor(cyan);background=GradientDrawable(GradientDrawable.Orientation.TL_BR,intArrayOf(Color.rgb(14,91,121),Color.rgb(7,31,52))).apply{shape=GradientDrawable.OVAL;setStroke(2,Color.rgb(65,208,241))}}
   hero.addView(emblem,LinearLayout.LayoutParams(104,104).apply{leftMargin=18})
@@ -298,7 +298,7 @@ class MainActivity:Activity(){
   val hour=java.util.Calendar.getInstance().get(java.util.Calendar.HOUR_OF_DAY)
   val greeting=when(hour){in 5..11->"GOOD MORNING";in 12..16->"GOOD AFTERNOON";in 17..21->"GOOD EVENING";else->"WELCOME BACK"}
   heroText.getChildAt(0).let{(it as? TextView)?.text=greeting+" • YOUR WORKSPACE"}
-  heroText.getChildAt(3).let{(it as? TextView)?.text="J.A.R.V.I.S. MAX  •  V17.0"}
+  heroText.getChildAt(3).let{(it as? TextView)?.text="J.A.R.V.I.S. MAX  •  V18.0"}
 
   section("SMART COMMAND BAR  /  SEARCH YOUR WORKSPACE")
   card("ONE SEARCH • MANY DESTINATIONS","Search for a workspace or describe what you want to do. J.A.R.V.I.S. matches local app sections and the bundled Webverse catalogue on this device. No cloud AI or API key is required.","LOCAL COMMAND")
@@ -340,23 +340,27 @@ class MainActivity:Activity(){
   })
   renderSmartCommand("")
 
-  section("THE THREE WORLDS  /  STUDY • GAMES • DEVICES")
+  section("YOUR THREE WORLDS  /  SELECT A WORLD TO OPEN IT")
   val worlds=GridLayout(this).apply{columnCount=if(resources.configuration.screenWidthDp>=1100)3 else if(resources.configuration.screenWidthDp>=720)2 else 1;useDefaultMargins=false}
-  fun world(icon:String,title:String,detail:String,accent:Int):LinearLayout=LinearLayout(this).apply{
+  fun world(icon:String,title:String,detail:String,accent:Int,target:String):LinearLayout=LinearLayout(this).apply{
    orientation=1;gravity=Gravity.CENTER_VERTICAL;setPadding(17,14,15,14)
    background=GradientDrawable(GradientDrawable.Orientation.TL_BR,intArrayOf(accent,Color.rgb(10,25,42))).apply{cornerRadius=20f;setStroke(1,Color.rgb(47,106,136))}
+   isFocusable=true;isClickable=true;contentDescription="$title. $detail. Open $target."
+   setOnClickListener{open(target)}
+   setOnFocusChangeListener{view,focused->view.background=GradientDrawable(GradientDrawable.Orientation.TL_BR,intArrayOf(if(focused)Color.rgb(22,99,129) else accent,Color.rgb(10,25,42))).apply{cornerRadius=20f;setStroke(if(focused)2 else 1,if(focused)cyan else Color.rgb(47,106,136))};view.setElevation(if(focused)6f else 1f)}
    addView(label(icon,35f,Color.WHITE,true))
    addView(label(title,15f,cyan,true),LinearLayout.LayoutParams(-1,-2).apply{topMargin=5})
    addView(label(detail,10f,muted),LinearLayout.LayoutParams(-1,-2).apply{topMargin=4})
+   addView(label("OPEN $target  →",9f,Color.rgb(151,235,255),true),LinearLayout.LayoutParams(-1,-2).apply{topMargin=7})
   }
   listOf(
-   world("✏️  📐  🧭","STUDY LAB","Pencil • ruler • compass • learning tools",Color.rgb(23,62,77)),
-   world("🖥️  🎮  🏓","PLAY ARENA","PC gaming • game library • table games",Color.rgb(35,49,78)),
-   world("📱  ⌨️  📡","DEVICE HUB","Phone • tablet • laptop • TV remote",Color.rgb(25,57,70))
+   world("✏️  📐  🧭","STUDY LAB","Pencil • ruler • compass • learning tools",Color.rgb(23,62,77),"STUDY"),
+   world("🖥️  🎮  🏓","PLAY ARENA","PC gaming • game library • table games",Color.rgb(35,49,78),"GAMES"),
+   world("📱  ⌨️  📡","DEVICE HUB","Phone • tablet • laptop • TV remote",Color.rgb(25,57,70),"REMOTE")
   ).forEach{v->worlds.addView(v,GridLayout.LayoutParams().apply{width=0;height=-2;columnSpec=GridLayout.spec(GridLayout.UNDEFINED,1f);setMargins(0,0,9,9)})}
   content.addView(worlds)
 
-  section("MISSION CONTROL  /  QUICK LAUNCH")
+  section("MISSION CONTROL  /  TV-REMOTE FRIENDLY QUICK LAUNCH")
   val modules=listOf(
    Triple("✏️  01","STUDY CENTRE","STUDY"),
    Triple("🎮  02","GAMES LIBRARY","GAMES"),
@@ -386,6 +390,16 @@ class MainActivity:Activity(){
   val gameCount=entries.count{it.category in gameCategories}
   listOf(metric(entries.size.toString(),"WEB RESOURCES"),metric(gameCount.toString(),"GAME LINKS"),metric(if(!voiceEnabled)"VOICE PAUSED" else if(!hasMicPermission()||!SpeechRecognizer.isRecognitionAvailable(this))"VOICE CHECK" else "AUTO VOICE ON","VOICE MODE")).forEach{stats.addView(it,GridLayout.LayoutParams().apply{width=0;height=-2;columnSpec=GridLayout.spec(GridLayout.UNDEFINED,1f);setMargins(0,0,8,0)})}
   content.addView(stats)
+
+  section("YOUR FAVOURITES  /  QUICK RETURN")
+  val favouriteEntries=savedUrls().mapNotNull{url->entries.firstOrNull{it.url==url}}.take(4)
+  if(favouriteEntries.isEmpty()){
+   card("YOUR SHORTLIST STARTS HERE","Save a website with the SAVE button in Study Centre or Webverse. Your favourite destinations will appear here for quick access on this TV.","LOCAL COLLECTION")
+  }else{
+   favouriteEntries.forEach{entry->content.addView(button("★  "+entry.name+"   •   "+entry.category){openEntry(entry)},LinearLayout.LayoutParams(-1,46).apply{bottomMargin=6})}
+   content.addView(button("OPEN ALL SAVED RESOURCES"){open("WEBVERSE")},LinearLayout.LayoutParams(-1,42).apply{bottomMargin=8})
+  }
+
   section("RECENT ACTIVITY  /  PICK UP WHERE YOU LEFT OFF")
   val recentEntries=recentUrls().mapNotNull{url->entries.firstOrNull{it.url==url}}.take(3)
   if(recentEntries.isEmpty()){
@@ -673,7 +687,7 @@ private fun webverse(){
  }
  private fun command(){
   clear("COMMAND CENTRE","A live overview of app features, local library activity and connection status, with useful shortcuts.")
-  card("BUILD & VERSION","J.A.R.V.I.S. MAX V17.0 • Android TV / Google TV app • versionCode 17.","APPLICATION")
+  card("BUILD & VERSION","J.A.R.V.I.S. MAX V18.0 • Android TV / Google TV app • versionCode 18.","APPLICATION")
   card("WEBVERSE LIBRARY",entries.size.toString()+" bundled website destinations. Search, category filters, favourites and recent history are available. This is not yet a 2,000+ catalogue.","DIRECTORY")
   card("SAVED RESOURCES",savedUrls().size.toString()+" favourites stored locally on this TV. Open Webverse or Study Centre to manage them.","PERSONAL")
   card("RECENT DESTINATIONS",recentUrls().size.toString()+" recently opened websites stored locally.","HISTORY")
@@ -689,7 +703,7 @@ private fun webverse(){
  private fun settings(){
   clear("SYSTEM SETTINGS","Personal controls for local search, saved Webverse data, voice privacy and connected features.")
   card("TV COMPATIBILITY","Targets Android TV and Google TV devices with Leanback launcher support and D-pad navigation, including compatible Xiaomi Mi TV models. Exact TV firmware and hardware still need physical testing.","ANDROID TV")
-  card("INTERFACE","V17.0 adds a local Smart Command Bar on Overview, recent-activity shortcuts and a time-aware welcome. Search stays on this device.")
+  card("INTERFACE","V18.0 upgrades the Overview dashboard with tappable Study, Games and Device worlds, a quick-return Favourites strip, clearer TV focus states and updated workspace labels. Search stays on this device.")
   card("LOCAL WEBVERSE DATA",savedUrls().size.toString()+" saved favourites • "+recentUrls().size.toString()+" recent destinations. This data stays in this app's local storage.","ON THIS DEVICE")
   card("VOICE PRIVACY","Microphone recognition runs only while the app is in the foreground and automatic listening is enabled. Pause it at any time from Voice. Android microphone permission is required.")
   card("SMART COMMAND SEARCH","Matches workspace names and the bundled catalogue locally. It is a lightweight search assistant, not a generative AI model; no cloud provider or API key is configured.")
