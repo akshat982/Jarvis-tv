@@ -1468,5 +1468,124 @@
     "category": "Creator Tools",
     "pricing": "Free / varies",
     "description": "Community sound library; review the licence and attribution terms for each recording."
+  },
+  {
+    "name": "Chess.com",
+    "url": "https://www.chess.com/play",
+    "category": "Games",
+    "pricing": "Free / varies",
+    "description": "Online chess, puzzles and casual games."
+  },
+  {
+    "name": "Seterra Geography",
+    "url": "https://www.geoguessr.com/quiz/seterra",
+    "category": "Games",
+    "pricing": "Free / varies",
+    "description": "Geography quizzes for countries, capitals, maps and flags."
+  },
+  {
+    "name": "Sudoku.com",
+    "url": "https://sudoku.com/",
+    "category": "Games",
+    "pricing": "Free / ads",
+    "description": "Sudoku puzzles with different difficulty levels."
+  },
+  {
+    "name": "Solitaire Paradise",
+    "url": "https://www.solitaireparadise.com/",
+    "category": "Games",
+    "pricing": "Free / ads",
+    "description": "Classic solitaire and related card games."
+  },
+  {
+    "name": "PrimaryGames",
+    "url": "https://www.primarygames.com/",
+    "category": "Learning Games",
+    "pricing": "Free / ads",
+    "description": "Learning games, puzzles and classroom-friendly activities."
+  },
+  {
+    "name": "PBS KIDS Games",
+    "url": "https://pbskids.org/games",
+    "category": "Learning Games",
+    "pricing": "Free",
+    "description": "Educational games based on PBS KIDS learning themes."
+  },
+  {
+    "name": "Scratch Games",
+    "url": "https://scratch.mit.edu/explore/projects/games/",
+    "category": "Games",
+    "pricing": "Free",
+    "description": "Community-created games that can be played and remixed."
+  },
+  {
+    "name": "Puzzle Game",
+    "url": "https://www.puzzle-game.com/",
+    "category": "Games",
+    "pricing": "Free / ads",
+    "description": "Collection of browser-based puzzles and brain games."
+  },
+  {
+    "name": "The New York Times Games",
+    "url": "https://www.nytimes.com/crosswords",
+    "category": "Games",
+    "pricing": "Free / varies",
+    "description": "Word and logic puzzles; some games or archives require a subscription."
+  },
+  {
+    "name": "Sporcle Games",
+    "url": "https://www.sporcle.com/games/",
+    "category": "Games",
+    "pricing": "Free / ads",
+    "description": "Trivia and knowledge games across many topics."
+  },
+  {
+    "name": "GamesGames",
+    "url": "https://www.gamesgames.com/",
+    "category": "Games",
+    "pricing": "Free / ads",
+    "description": "Casual browser games across puzzles, arcade and other genres."
+  },
+  {
+    "name": "Addicting Games",
+    "url": "https://www.addictinggames.com/",
+    "category": "Games",
+    "pricing": "Free / ads",
+    "description": "Browser game collection with puzzle, action and casual titles."
+  },
+  {
+    "name": "SilverGames",
+    "url": "https://www.silvergames.com/",
+    "category": "Games",
+    "pricing": "Free / ads",
+    "description": "Online browser games across arcade, sports and puzzle genres."
+  },
+  {
+    "name": "Free Online Games",
+    "url": "https://www.freeonlinegames.com/",
+    "category": "Games",
+    "pricing": "Free / ads",
+    "description": "Browser games across multiple casual and arcade categories."
+  },
+  {
+    "name": "Play Retro Games",
+    "url": "https://www.playretrogames.com/",
+    "category": "Games",
+    "pricing": "Free / varies",
+    "description": "Retro-style browser gaming catalogue; availability and rights vary."
+  },
+  {
+    "name": "Mousebreaker",
+    "url": "https://www.mousebreaker.com/",
+    "category": "Games",
+    "pricing": "Free / ads",
+    "description": "Casual browser games and sports-themed challenges."
+  },
+  {
+    "name": "GameTop",
+    "url": "https://www.gametop.com/",
+    "category": "Games",
+    "pricing": "Free / varies",
+    "description": "PC and casual game catalogue; review each download and licence."
   }
 ]

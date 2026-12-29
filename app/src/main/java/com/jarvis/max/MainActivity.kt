@@ -23,7 +23,7 @@ import org.json.JSONArray
 private data class Entry(val name:String,val url:String,val category:String,val pricing:String,val description:String)
 
 class MainActivity:Activity(){
- private val bg=Color.rgb(4,9,18); private val cyan=Color.rgb(64,222,255); private val muted=Color.rgb(151,174,197); private val card=Color.rgb(16,30,48)
+ private val bg=Color.rgb(10,7,13); private val cyan=Color.rgb(255,55,78); private val muted=Color.rgb(174,177,194); private val card=Color.rgb(24,19,29)
  private lateinit var content:LinearLayout
  private lateinit var rootFrame:FrameLayout
  private lateinit var remoteCursor:TextView
@@ -133,14 +133,17 @@ class MainActivity:Activity(){
        if(phrase.isNotBlank())handleVoicePhrase(phrase)
        queueVoiceRestart()
       }
-      override fun onPartialResults(partialResults:Bundle?){}
+      override fun onPartialResults(partialResults:Bundle?){val partial=partialResults?.getStringArrayList(SpeechRecognizer.RESULTS_RECOGNITION)?.firstOrNull();if(!partial.isNullOrBlank())setVoiceStatus("HEARING • "+partial.take(55))}
       override fun onEvent(eventType:Int,params:Bundle?){}
      })
     }
    }
    val intent=Intent(RecognizerIntent.ACTION_RECOGNIZE_SPEECH).apply{
     putExtra(RecognizerIntent.EXTRA_LANGUAGE_MODEL,RecognizerIntent.LANGUAGE_MODEL_FREE_FORM)
-    putExtra(RecognizerIntent.EXTRA_PARTIAL_RESULTS,false)
+    putExtra(RecognizerIntent.EXTRA_LANGUAGE,"en-IN")
+    putExtra(RecognizerIntent.EXTRA_LANGUAGE_PREFERENCE,"en-IN")
+    putExtra(RecognizerIntent.EXTRA_PREFER_OFFLINE,false)
+    putExtra(RecognizerIntent.EXTRA_PARTIAL_RESULTS,true)
     putExtra(RecognizerIntent.EXTRA_MAX_RESULTS,3)
     putExtra(RecognizerIntent.EXTRA_CALLING_PACKAGE,packageName)
    }
@@ -199,7 +202,7 @@ class MainActivity:Activity(){
   top.addView(orb,LinearLayout.LayoutParams(55,55).apply{rightMargin=14})
   val brand=LinearLayout(this).apply{orientation=1}
   brand.addView(label("J.A.R.V.I.S.  /  MAX",25f,cyan,true))
-  brand.addView(label("V20.0  •  ANDROID TV + MULTI-DEVICE  •  LOCAL-FIRST",10f,muted,true))
+  brand.addView(label("V26.0  •  REDLINE GAMER EDITION  •  LOCAL-FIRST",10f,muted,true))
   top.addView(brand,LinearLayout.LayoutParams(0,-2,1f))
   val status=LinearLayout(this).apply{orientation=0;gravity=Gravity.CENTER_VERTICAL;setPadding(12,8,14,8);background=box(Color.rgb(10,42,39))}
   status.addView(label("●",10f,Color.rgb(93,232,175),true))
@@ -220,7 +223,7 @@ class MainActivity:Activity(){
    navPanel.addView(item,LinearLayout.LayoutParams(if(resources.configuration.screenWidthDp>=900)205 else 168,53).apply{bottomMargin=7})
   }
   navPanel.addView(android.view.View(this).apply{setBackgroundColor(Color.rgb(24,61,82))},LinearLayout.LayoutParams(-1,1).apply{topMargin=12;bottomMargin=10})
-  navPanel.addView(label("BUILD  •  V25.0",9f,muted,true))
+  navPanel.addView(label("BUILD  •  V26.0",9f,muted,true))
   body.addView(navPanel,LinearLayout.LayoutParams(if(resources.configuration.screenWidthDp>=900)220 else 184,-1))
   content=LinearLayout(this).apply{orientation=1;setPadding(24,22,24,24);background=box(Color.rgb(10,20,34))}
   contentScroll=ScrollView(this).apply{isFillViewport=true;clipToPadding=false;overScrollMode=ScrollView.OVER_SCROLL_IF_CONTENT_SCROLLS}
@@ -229,7 +232,7 @@ class MainActivity:Activity(){
   root.addView(body,LinearLayout.LayoutParams(-1,0,1f))
   val footer=LinearLayout(this).apply{orientation=0;gravity=Gravity.CENTER_VERTICAL;setPadding(4,11,4,0)}
   footer.addView(label("J.A.R.V.I.S. MAX",9f,muted,true),LinearLayout.LayoutParams(0,-2,1f))
-  footer.addView(label("V25.0  •  ANDROID TV + MULTI-DEVICE  •  LOCAL-FIRST",9f,Color.rgb(88,141,164),true))
+  footer.addView(label("V26.0  •  REDLINE GAMER EDITION  •  LOCAL-FIRST",9f,Color.rgb(88,141,164),true))
   root.addView(footer)
   rootFrame=FrameLayout(this)
   rootFrame.addView(root,FrameLayout.LayoutParams(-1,-1))
@@ -282,16 +285,16 @@ class MainActivity:Activity(){
   return l
  }
  private fun home(){
-  clear("OVERVIEW  /  YOUR COMMAND SPACE","A combined learning, gaming and connected-device hub. Pick a workspace or jump straight into a module.")
+  clear("GAMER COMMAND HUB","A bold gaming-style dashboard for play, study, discovery and connected devices. Choose a mode and jump straight in.")
   val hero=LinearLayout(this).apply{
    orientation=0;gravity=Gravity.CENTER_VERTICAL;setPadding(24,22,24,22)
-   background=GradientDrawable(GradientDrawable.Orientation.TL_BR,intArrayOf(Color.rgb(5,91,119),Color.rgb(12,42,68),Color.rgb(8,20,37))).apply{cornerRadius=26f;setStroke(2,Color.rgb(42,169,205))}
+   background=GradientDrawable(GradientDrawable.Orientation.TL_BR,intArrayOf(Color.rgb(112,12,34),Color.rgb(31,23,43),Color.rgb(8,22,42))).apply{cornerRadius=26f;setStroke(2,Color.rgb(255,55,78))}
   }
   val heroText=LinearLayout(this).apply{orientation=1}
-  heroText.addView(label("WELCOME TO YOUR DIGITAL WORKSPACE",10f,Color.rgb(151,235,255),true))
+  heroText.addView(label("WELCOME TO YOUR GAMING COMMAND HUB",10f,Color.rgb(255,145,160),true))
   heroText.addView(label("LEARN. PLAY.\nCONNECT.",29f,Color.WHITE,true),LinearLayout.LayoutParams(-1,-2).apply{topMargin=5})
   heroText.addView(label("Study tools, games, creative resources and device controls — together in one place.",13f,Color.rgb(211,232,243)))
-  heroText.addView(label("J.A.R.V.I.S. MAX  •  V25.0",10f,cyan,true),LinearLayout.LayoutParams(-1,-2).apply{topMargin=8})
+  heroText.addView(label("J.A.R.V.I.S. MAX  •  V26.0",10f,cyan,true),LinearLayout.LayoutParams(-1,-2).apply{topMargin=8})
   hero.addView(heroText,LinearLayout.LayoutParams(0,-2,1f))
   val emblem=TextView(this).apply{text="◉";textSize=56f;gravity=Gravity.CENTER;setTextColor(cyan);background=GradientDrawable(GradientDrawable.Orientation.TL_BR,intArrayOf(Color.rgb(14,91,121),Color.rgb(7,31,52))).apply{shape=GradientDrawable.OVAL;setStroke(2,Color.rgb(65,208,241))}}
   hero.addView(emblem,LinearLayout.LayoutParams(104,104).apply{leftMargin=18})
@@ -300,7 +303,7 @@ class MainActivity:Activity(){
   val hour=java.util.Calendar.getInstance().get(java.util.Calendar.HOUR_OF_DAY)
   val greeting=when(hour){in 5..11->"GOOD MORNING";in 12..16->"GOOD AFTERNOON";in 17..21->"GOOD EVENING";else->"WELCOME BACK"}
   heroText.getChildAt(0).let{(it as? TextView)?.text=greeting+" • YOUR WORKSPACE"}
-  heroText.getChildAt(3).let{(it as? TextView)?.text="J.A.R.V.I.S. MAX  •  V25.0"}
+  heroText.getChildAt(3).let{(it as? TextView)?.text="J.A.R.V.I.S. MAX  •  V26.0"}
 
   section("SMART COMMAND BAR  /  SEARCH YOUR WORKSPACE")
   card("ONE SEARCH • MANY DESTINATIONS","Search for a workspace or describe what you want to do. J.A.R.V.I.S. matches local app sections and the bundled Webverse catalogue on this device. No cloud AI or API key is required.","LOCAL COMMAND")
@@ -509,8 +512,8 @@ class MainActivity:Activity(){
   search.addTextChangedListener(object:TextWatcher{override fun beforeTextChanged(s:CharSequence?,st:Int,c:Int,a:Int){};override fun onTextChanged(s:CharSequence?,st:Int,b:Int,c:Int){render(s.toString())};override fun afterTextChanged(e:Editable?){}});render("")
  }
  private fun games(){
-  clear("GAMES LIBRARY 2.0","Discover browser games by genre, search across titles and descriptions, save favourites and return to recent picks.")
-  card("YOUR PLAY ARENA","Browse the curated game directory by genre. Search supports multiple words, results are relevance-ranked, and Saved Games uses your local favourites. Games open in a browser; they are not installed or bundled offline.","LIBRARY GUIDE")
+  clear("GAMES ARENA  /  GAME ON","A bigger browser-game hub with puzzle, strategy, arcade, word, geography and creative game destinations.")
+  card("YOUR PLAY ARENA","Explore the expanded game directory. Search titles and genres, save favourites and launch games in your browser. Online games need internet; some sites show ads or offer optional purchases.","LIBRARY GUIDE")
   val search=searchField("Search games — e.g. chess, space puzzle, geography quiz")
   content.addView(search,LinearLayout.LayoutParams(-1,48).apply{bottomMargin=9})
   val categories=listOf("All Games","Saved Games","Puzzle & Logic","Board & Strategy","Geography & Trivia","Word & Quiz","Casual & Arcade","Learning Games","STEM & Learning","Game Platforms","Classic Games")
@@ -734,14 +737,15 @@ private fun webverse(){
   content.addView(button("REVOKE CODE & STOP REMOTE"){server?.stopServer();server=null;code="";remote()})
  }
  private fun voice(){
-  clear("VOICE ASSISTANT","Automatic listening while J.A.R.V.I.S. MAX is open and active. The microphone indicator and pause control are visible here.")
+  clear("VOICE CONTROL","Speak in English (India) to navigate. Keep the app in the foreground and ensure the TV or connected microphone is capturing audio.")
   val status=label("VOICE STARTING…",14f,Color.rgb(151,235,196),true)
   voiceStatusText=status
   content.addView(status,LinearLayout.LayoutParams(-1,-2).apply{bottomMargin=12})
   card("HOW IT WORKS","Voice listens for short navigation commands while this app is in the foreground. It does not run as a hidden background recorder. Leaving the app pauses recognition; returning to J.A.R.V.I.S. resumes it if enabled.","MICROPHONE")
-  card("SAY A COMMAND","“Open Overview” • “Open Study Centre” • “Open Games” • “Open Webverse” • “Open Device Remote” • “Open Command Centre” • “Open Settings” • “Stop listening”.","COMMANDS")
+  card("SAY A COMMAND","Try “open games”, “open study centre”, “open Webverse”, “open science”, “open settings”, “go home” or “stop listening”.","COMMANDS")
+  card("VOICE TROUBLESHOOTING","If LISTENING never appears, check microphone permission and connect a supported microphone. If it listens but hears nothing, check the TV microphone mute/input and Android speech-recognition service. Some TV remotes have no microphone.","DEVICE CHECK")
   content.addView(button(if(voiceEnabled)"PAUSE AUTOMATIC LISTENING" else "RESUME AUTOMATIC LISTENING"){toggleVoice()})
-  content.addView(button("TEST MICROPHONE PERMISSION"){if(android.os.Build.VERSION.SDK_INT>=23&&!hasMicPermission())requestPermissions(arrayOf(android.Manifest.permission.RECORD_AUDIO),90)else{voiceEnabled=true;prefs.edit().putBoolean("voice_enabled",true).apply();startVoiceLoop()}})
+  content.addView(button("START LISTENING NOW"){if(android.os.Build.VERSION.SDK_INT>=23&&!hasMicPermission())requestPermissions(arrayOf(android.Manifest.permission.RECORD_AUDIO),90)else{voiceEnabled=true;prefs.edit().putBoolean("voice_enabled",true).apply();setVoiceStatus("VOICE STARTING • Speak a command after the listening indicator appears.");startVoiceLoop()}})
   if(!voiceEnabled)setVoiceStatus("VOICE PAUSED • Microphone listening is off.")
   else if(!hasMicPermission())setVoiceStatus("MICROPHONE PERMISSION NEEDED • Allow microphone access when Android asks.")
   else if(!SpeechRecognizer.isRecognitionAvailable(this))setVoiceStatus("VOICE SERVICE UNAVAILABLE • Enable a compatible speech-recognition service on this TV.")
@@ -750,7 +754,7 @@ private fun webverse(){
  }
  private fun command(){
   clear("COMMAND CENTRE","A live overview of app features, local library activity and connection status, with useful shortcuts.")
-  card("BUILD & VERSION","J.A.R.V.I.S. MAX V25.0 • Android TV / Google TV app • versionCode 25.","APPLICATION")
+  card("BUILD & VERSION","J.A.R.V.I.S. MAX V26.0 • Android TV / Google TV app • versionCode 26.","APPLICATION")
   card("WEBVERSE LIBRARY",entries.size.toString()+" bundled website destinations. Search, category filters, favourites and recent history are available. This is not yet a 2,000+ catalogue.","DIRECTORY")
   card("SAVED RESOURCES",savedUrls().size.toString()+" favourites stored locally on this TV. Open Webverse or Study Centre to manage them.","PERSONAL")
   card("RECENT DESTINATIONS",recentUrls().size.toString()+" recently opened websites stored locally.","HISTORY")
@@ -865,8 +869,8 @@ private fun webverse(){
  }
 
  private fun about(){
-  clear("ABOUT  /  THE CREATOR","A profile of the person and ideas behind this J.A.R.V.I.S. MAX workspace.")
-  card("THE CREATOR","A curious student creator who enjoys turning ideas into practical digital projects. Learning, experimenting and building are at the centre of this workspace.","PROFILE")
+  clear("ABOUT  /  THE CREATOR","Meet the creator behind this J.A.R.V.I.S. MAX gaming and learning workspace.")
+  card("AKSHAT ARORA","Creator of J.A.R.V.I.S. MAX. A student builder exploring games, software, AI, science, creative tools and practical technology projects.","PROFILE")
   section("INTERESTS & CURIOSITY")
   card("SCIENCE & SPACE","Exploring physics, mathematics, science discoveries, astronomy, planets, missions and the wider universe.","INTEREST")
   card("CODING, AI & TECHNOLOGY","Interested in software, artificial intelligence, automation, useful websites and creating tools that solve real problems.","INTEREST")
@@ -882,12 +886,12 @@ private fun webverse(){
  private fun settings(){
   clear("SYSTEM SETTINGS","Personal controls for local search, saved Webverse data, voice privacy and connected features.")
   card("TV COMPATIBILITY","Targets Android TV and Google TV devices with Leanback launcher support and D-pad navigation, including compatible Xiaomi Mi TV models. Exact TV firmware and hardware still need physical testing.","ANDROID TV")
-  card("INTERFACE","V20.0 adds a locally stored Science Research reading list with save, open and remove actions, alongside the V19 live NASA feeds and creator About page.")
+  card("INTERFACE","V26.0 Redline Gamer Edition brings a dark gamer interface with red highlights and restrained electric-blue details.")
   card("LOCAL WEBVERSE DATA",savedUrls().size.toString()+" saved favourites • "+recentUrls().size.toString()+" recent destinations. This data stays in this app's local storage.","ON THIS DEVICE")
   card("VOICE PRIVACY","Microphone recognition runs only while the app is in the foreground and automatic listening is enabled. Pause it at any time from Voice. Android microphone permission is required.")
   card("SMART COMMAND SEARCH","Matches workspace names and the bundled catalogue locally. It is a lightweight search assistant, not a generative AI model; no cloud provider or API key is configured.")
   card("PERMANENT TV APK DOWNLOAD","This direct address always points to the newest published J.A.R.V.I.S. MAX release: https://github.com/akshat982/Jarvis-tv/releases/latest/download/JARVIS-MAX-latest.apk. The same link is kept for V17, V18, V19, V20 and later versions.","STABLE LINK")
-  card("AUTOMATIC UPDATE CHECK","J.A.R.V.I.S. checks GitHub Releases when the app opens and can notify you when a newer version is published. Android still asks you to confirm APK installation; silent installation is blocked for ordinary apps.","UPDATE CENTRE")
+  card("AUTOMATIC UPDATE CHECK","J.A.R.V.I.S. checks GitHub Releases when the app opens and can notify you when a newer APK is published. Android still asks you to confirm installation.","UPDATE CENTRE")
   content.addView(button("CHECK FOR UPDATES NOW"){UpdateChecker.check(this,true)})
   content.addView(button("DOWNLOAD LATEST TV APK"){try{startActivity(Intent(Intent.ACTION_VIEW,Uri.parse("https://github.com/akshat982/Jarvis-tv/releases/latest/download/JARVIS-MAX-latest.apk")))}catch(_:Exception){Toast.makeText(this,"No compatible browser is available on this TV.",Toast.LENGTH_LONG).show()}})
     card("DEVICE REMOTE","Browser controllers work over the same trusted local Wi-Fi. They control J.A.R.V.I.S. only, not TV system functions.")
