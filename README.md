@@ -1,6 +1,13 @@
-# J.A.R.V.I.S. MAX V5.0
+# J.A.R.V.I.S. MAX V7.0
 
 A TV-first Kotlin Android app with a mixed study, gaming and device dashboard, a contextual Command Centre, foreground voice navigation and a responsive multi-device browser remote.
+
+## V7.0 highlights
+
+- **Expanded Webverse:** 197 curated website destinations, up from 177, including additional India-focused study resources, science simulations, AI/coding learning, creator software and STEM games.
+- **Study Centre pathways:** added Physics & Experiments, AI & Robotics and Exam & Textbooks collections, with URL-aware search and alphabetical results.
+- **Games Library:** added a STEM & Learning collection for science and educational game destinations.
+- **Quality:** existing favourites, recent history, voice navigation and Device Remote are retained.
 
 ## V5.0 highlights
 
@@ -9,7 +16,7 @@ A TV-first Kotlin Android app with a mixed study, gaming and device dashboard, a
 - **Foreground voice assistant:** requests microphone permission and automatically listens while the app is open and active, when enabled and when a compatible Android speech-recognition service is available. It supports spoken navigation for Overview, Study Centre, Games, Webverse, Device Remote, Voice, Command Centre and Settings. It pauses when the app leaves the foreground and can be paused manually.
 - **Device Remote:** renamed from Tablet Remote. The built-in browser remote is designed for phones, tablets, laptops and desktops with a modern browser on the same trusted Wi-Fi network.
 - **Responsive remote page:** redesigned pairing screen, device-aware layout, quick navigation, D-pad, touchpad pointer and keyboard support. D-pad/OK is the fallback when pointer injection is not supported by a TV.
-- **Webverse:** 177 bundled destinations, purpose-led collections, search, favourites and recently opened history.
+- **Webverse:** 197 bundled destinations, purpose-led collections, search, favourites and recently opened history.
 - **TV navigation:** Android TV Leanback launcher entry, optional touchscreen and microphone features, D-pad focus navigation and adaptive layouts.
 
 ## Android TV / Xiaomi Mi TV compatibility
@@ -19,7 +26,7 @@ The APK targets Android 5.0 (API 21) and includes the Android TV Leanback launch
 ## Important limits and privacy
 
 - Voice requires microphone permission and a compatible speech-recognition service. Recognition runs only while the app is in the foreground and voice is enabled; it is not a hidden background recorder. Some TVs have no supported microphone or speech service.
-- The catalogue contains **177 entries**, not 2,000+. Some destinations are free-tier, ad-supported or freemium; pricing, accounts, regional availability and features can change.
+- The catalogue contains **197 entries**, not 2,000+. Some destinations are free-tier, ad-supported or freemium; pricing, accounts, regional availability and features can change.
 - Game listings are browser destinations, not native games bundled in the APK.
 - The Device Remote controls the J.A.R.V.I.S. MAX app UI only. It does not control TV power, volume, channels, system settings or other apps.
 - The local remote uses HTTP on the home LAN. Use trusted Wi-Fi only; never expose port 8765 to the public internet.
