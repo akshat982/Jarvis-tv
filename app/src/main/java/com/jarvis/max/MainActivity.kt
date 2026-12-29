@@ -197,7 +197,7 @@ class MainActivity:Activity(){
   top.addView(orb,LinearLayout.LayoutParams(55,55).apply{rightMargin=14})
   val brand=LinearLayout(this).apply{orientation=1}
   brand.addView(label("J.A.R.V.I.S.  /  MAX",25f,cyan,true))
-  brand.addView(label("V16.0  •  ANDROID TV + MULTI-DEVICE  •  LOCAL-FIRST",10f,muted,true))
+  brand.addView(label("V17.0  •  ANDROID TV + MULTI-DEVICE  •  LOCAL-FIRST",10f,muted,true))
   top.addView(brand,LinearLayout.LayoutParams(0,-2,1f))
   val status=LinearLayout(this).apply{orientation=0;gravity=Gravity.CENTER_VERTICAL;setPadding(12,8,14,8);background=box(Color.rgb(10,42,39))}
   status.addView(label("●",10f,Color.rgb(93,232,175),true))
@@ -218,7 +218,7 @@ class MainActivity:Activity(){
    navPanel.addView(item,LinearLayout.LayoutParams(if(resources.configuration.screenWidthDp>=900)205 else 168,53).apply{bottomMargin=7})
   }
   navPanel.addView(android.view.View(this).apply{setBackgroundColor(Color.rgb(24,61,82))},LinearLayout.LayoutParams(-1,1).apply{topMargin=12;bottomMargin=10})
-  navPanel.addView(label("BUILD  •  V16.0",9f,muted,true))
+  navPanel.addView(label("BUILD  •  V17.0",9f,muted,true))
   body.addView(navPanel,LinearLayout.LayoutParams(if(resources.configuration.screenWidthDp>=900)220 else 184,-1))
   content=LinearLayout(this).apply{orientation=1;setPadding(24,22,24,24);background=box(Color.rgb(10,20,34))}
   contentScroll=ScrollView(this).apply{isFillViewport=true;clipToPadding=false;overScrollMode=ScrollView.OVER_SCROLL_IF_CONTENT_SCROLLS}
@@ -227,7 +227,7 @@ class MainActivity:Activity(){
   root.addView(body,LinearLayout.LayoutParams(-1,0,1f))
   val footer=LinearLayout(this).apply{orientation=0;gravity=Gravity.CENTER_VERTICAL;setPadding(4,11,4,0)}
   footer.addView(label("J.A.R.V.I.S. MAX",9f,muted,true),LinearLayout.LayoutParams(0,-2,1f))
-  footer.addView(label("V16.0  •  ANDROID TV + MULTI-DEVICE  •  LOCAL-FIRST",9f,Color.rgb(88,141,164),true))
+  footer.addView(label("V17.0  •  ANDROID TV + MULTI-DEVICE  •  LOCAL-FIRST",9f,Color.rgb(88,141,164),true))
   root.addView(footer)
   rootFrame=FrameLayout(this)
   rootFrame.addView(root,FrameLayout.LayoutParams(-1,-1))
@@ -289,7 +289,7 @@ class MainActivity:Activity(){
   heroText.addView(label("WELCOME TO YOUR DIGITAL WORKSPACE",10f,Color.rgb(151,235,255),true))
   heroText.addView(label("LEARN. PLAY.\nCONNECT.",29f,Color.WHITE,true),LinearLayout.LayoutParams(-1,-2).apply{topMargin=5})
   heroText.addView(label("Study tools, games, creative resources and device controls — together in one place.",13f,Color.rgb(211,232,243)))
-  heroText.addView(label("J.A.R.V.I.S. MAX  •  V16.0",10f,cyan,true),LinearLayout.LayoutParams(-1,-2).apply{topMargin=8})
+  heroText.addView(label("J.A.R.V.I.S. MAX  •  V17.0",10f,cyan,true),LinearLayout.LayoutParams(-1,-2).apply{topMargin=8})
   hero.addView(heroText,LinearLayout.LayoutParams(0,-2,1f))
   val emblem=TextView(this).apply{text="◉";textSize=56f;gravity=Gravity.CENTER;setTextColor(cyan);background=GradientDrawable(GradientDrawable.Orientation.TL_BR,intArrayOf(Color.rgb(14,91,121),Color.rgb(7,31,52))).apply{shape=GradientDrawable.OVAL;setStroke(2,Color.rgb(65,208,241))}}
   hero.addView(emblem,LinearLayout.LayoutParams(104,104).apply{leftMargin=18})
@@ -298,7 +298,7 @@ class MainActivity:Activity(){
   val hour=java.util.Calendar.getInstance().get(java.util.Calendar.HOUR_OF_DAY)
   val greeting=when(hour){in 5..11->"GOOD MORNING";in 12..16->"GOOD AFTERNOON";in 17..21->"GOOD EVENING";else->"WELCOME BACK"}
   heroText.getChildAt(0).let{(it as? TextView)?.text=greeting+" • YOUR WORKSPACE"}
-  heroText.getChildAt(3).let{(it as? TextView)?.text="J.A.R.V.I.S. MAX  •  V16.0"}
+  heroText.getChildAt(3).let{(it as? TextView)?.text="J.A.R.V.I.S. MAX  •  V17.0"}
 
   section("SMART COMMAND BAR  /  SEARCH YOUR WORKSPACE")
   card("ONE SEARCH • MANY DESTINATIONS","Search for a workspace or describe what you want to do. J.A.R.V.I.S. matches local app sections and the bundled Webverse catalogue on this device. No cloud AI or API key is required.","LOCAL COMMAND")
@@ -432,47 +432,87 @@ class MainActivity:Activity(){
   search.addTextChangedListener(object:TextWatcher{override fun beforeTextChanged(s:CharSequence?,st:Int,c:Int,a:Int){};override fun onTextChanged(s:CharSequence?,st:Int,b:Int,c:Int){render(s.toString())};override fun afterTextChanged(e:Editable?){}});render("")
  }
  private fun games(){
-  clear("GAMES LIBRARY","Explore browser games, brain challenges, quizzes and board games by type. Each listing opens its own website.")
-  val search=searchField("Search titles, genres or game platforms")
-  content.addView(search,LinearLayout.LayoutParams(-1,48).apply{bottomMargin=10})
-  val body=LinearLayout(this).apply{orientation=0}
-  content.addView(body,LinearLayout.LayoutParams(-1,(resources.configuration.screenHeightDp-220).coerceAtLeast(320)))
+  clear("GAMES LIBRARY 2.0","Discover browser games by genre, search across titles and descriptions, save favourites and return to recent picks.")
+  card("YOUR PLAY ARENA","Browse the curated game directory by genre. Search supports multiple words, results are relevance-ranked, and Saved Games uses your local favourites. Games open in a browser; they are not installed or bundled offline.","LIBRARY GUIDE")
+  val search=searchField("Search games — e.g. chess, space puzzle, geography quiz")
+  content.addView(search,LinearLayout.LayoutParams(-1,48).apply{bottomMargin=9})
   val categories=listOf("All Games","Saved Games","Puzzle & Logic","Board & Strategy","Geography & Trivia","Word & Quiz","Casual & Arcade","Learning Games","STEM & Learning","Game Platforms","Classic Games")
-  var selected="All Games"
-  var renderGames:(String)->Unit = {}
+  var selected=prefs.getString("games_category","All Games")?.takeIf{it in categories} ?: "All Games"
+  val quick=HorizontalScrollView(this).apply{isHorizontalScrollBarEnabled=false;overScrollMode=android.view.View.OVER_SCROLL_NEVER}
+  val quickRow=LinearLayout(this).apply{orientation=0}
+  listOf("All Games","Saved Games","STEM & Learning","Classic Games").forEach{group->
+   quickRow.addView(button(group,group==selected){
+    selected=group;prefs.edit().putString("games_category",selected).apply()
+    renderGames(search.text.toString())
+   },LinearLayout.LayoutParams(-2,42).apply{rightMargin=7})
+  }
+  quick.addView(quickRow)
+  content.addView(quick,LinearLayout.LayoutParams(-1,48).apply{bottomMargin=8})
+  val body=LinearLayout(this).apply{orientation=0}
+  content.addView(body,LinearLayout.LayoutParams(-1,(resources.configuration.screenHeightDp-270).coerceAtLeast(300)))
   val side=LinearLayout(this).apply{orientation=1}
   side.addView(label("EXPLORE BY TYPE",10f,cyan,true),LinearLayout.LayoutParams(-1,30))
-  categories.forEach{c->side.addView(button(c,c==selected){selected=c;renderGames(search.text.toString())},LinearLayout.LayoutParams(176,47).apply{bottomMargin=5})}
-  val sideScroll=ScrollView(this);sideScroll.addView(side)
-  body.addView(sideScroll,LinearLayout.LayoutParams(if(resources.configuration.screenWidthDp>=900)210 else 176,-1))
+  val categoryButtons=linkedMapOf<String,TextView>()
   val results=scrollList(body)
-  fun matches(e:Entry):Boolean{
-   if(selected=="All Games")return true
-   val legacy=(e.name+" "+e.description).lowercase()
-   return when(selected){
-    "Classic Games"->listOf("chess","sudoku","minesweeper","2048","tetris","solitaire","checkers","mahjong","crossword").any{legacy.contains(it)}
-    "STEM & Learning"->e.category=="Learning Games"||listOf("science","space","nasa","math","learning").any{legacy.contains(it)}
-    else->e.category.equals(selected,true)||(e.category=="Games"&&when(selected){
-     "Puzzle & Logic"->listOf("puzzle","sudoku","minesweeper","nonogram","jigsaw","2048","logic","kakuro").any{legacy.contains(it)}
-     "Board & Strategy"->listOf("chess","strategy","board","checkers","othello","reversi").any{legacy.contains(it)}
-     "Geography & Trivia"->listOf("geography","map","worldle","globle","seterra","trivia","quiz","flagle").any{legacy.contains(it)}
-     "Word & Quiz"->listOf("word","quiz","crossword","spelling","nerdle","mathler").any{legacy.contains(it)}
-     "Casual & Arcade"->listOf("casual","arcade","gamepix","miniclip","2048","alchemy","tetris","dino").any{legacy.contains(it)}
-     "Learning Games"->listOf("learning","math","educational","arcademics","coolmath","toy theater","abcya").any{legacy.contains(it)}
-     "STEM & Learning"->listOf("science","space","nasa","math","learning").any{legacy.contains(it)}
-     "Game Platforms"->listOf("platform","itch.io","crazygames","poki","armor games","kongregate","y8","kizi","friv").any{legacy.contains(it)}
+  fun belongs(e:Entry,group:String):Boolean{
+   val legacy=(e.name+" "+e.description+" "+e.category+" "+e.url).lowercase()
+   return when(group){
+    "All Games"->true
+    "Saved Games"->e.url in savedUrls()
+    "Classic Games"->listOf("chess","sudoku","minesweeper","2048","tetris","solitaire","checkers","mahjong","crossword","snake").any{it in legacy}
+    "STEM & Learning"->e.category=="Learning Games"||listOf("science","space","nasa","math","learning","robotics","physics").any{it in legacy}
+    else->e.category.equals(group,true)||(e.category=="Games"&&when(group){
+     "Puzzle & Logic"->listOf("puzzle","sudoku","minesweeper","nonogram","jigsaw","2048","logic","kakuro","brain").any{it in legacy}
+     "Board & Strategy"->listOf("chess","strategy","board","checkers","othello","reversi","go game").any{it in legacy}
+     "Geography & Trivia"->listOf("geography","map","worldle","globle","seterra","trivia","quiz","flagle","country").any{it in legacy}
+     "Word & Quiz"->listOf("word","quiz","crossword","spelling","nerdle","mathler","wordle").any{it in legacy}
+     "Casual & Arcade"->listOf("casual","arcade","gamepix","miniclip","2048","alchemy","tetris","dino","runner").any{it in legacy}
+     "Learning Games"->listOf("learning","math","educational","arcademics","coolmath","toy theater","abcya","school").any{it in legacy}
+     "Game Platforms"->listOf("platform","itch.io","crazygames","poki","armor games","kongregate","y8","kizi","friv").any{it in legacy}
      else->false
-    })}
+    })
+   }
   }
-  renderGames = { q ->
+  categories.forEach{group->
+   val count=entries.count{it.category in gameCategories&&belongs(it,group)}
+   val labelText=if(group=="Saved Games")group+"  ·  "+savedUrls().count{url->entries.any{it.url==url&&it.category in gameCategories}} else group+"  ·  "+count
+   val item=button(labelText,group==selected){
+    selected=group;prefs.edit().putString("games_category",selected).apply()
+    renderGames(search.text.toString())
+   }
+   categoryButtons[group]=item
+   side.addView(item,LinearLayout.LayoutParams(if(resources.configuration.screenWidthDp>=900)196 else 164,47).apply{bottomMargin=5})
+  }
+  val sideScroll=ScrollView(this).apply{isFocusable=false}
+  sideScroll.addView(side)
+  body.addView(sideScroll,LinearLayout.LayoutParams(if(resources.configuration.screenWidthDp>=900)210 else 176,-1))
+  var renderGames:(String)->Unit = {}
+  renderGames = { raw ->
+   val q=raw.trim().lowercase()
+   val tokens=q.split(Regex("\\s+")).filter{it.isNotBlank()}
+   val found=entries.filter{it.category in gameCategories&&belongs(it,selected)&&tokens.all{token->(it.name+" "+it.description+" "+it.category+" "+it.url).contains(token)}}
+   fun score(e:Entry):Int{
+    val name=e.name.lowercase();val category=e.category.lowercase();val description=e.description.lowercase();val url=e.url.lowercase()
+    var total=0
+    tokens.forEach{token->if(name.contains(token))total+=14;if(category.contains(token))total+=9;if(description.contains(token))total+=5;if(url.contains(token))total+=2}
+    if(q.isNotBlank()&&name==q)total+=30 else if(q.isNotBlank()&&name.startsWith(q))total+=18
+    return total
+   }
+   val ordered=if(tokens.isEmpty())found.sortedBy{it.name.lowercase()} else found.sortedWith(compareByDescending<Entry>{score(it)}.thenBy{it.name.lowercase()})
    results.removeAllViews()
-   val found=entries.filter{(it.category=="Games"||it.category in categories.drop(2))&&(if(selected=="Saved Games")it.url in savedUrls() else matches(it))&&(it.name.contains(q,true)||it.description.contains(q,true)||it.category.contains(q,true))}
-   results.addView(label(found.size.toString()+" LISTINGS  •  "+selected.uppercase(),11f,cyan,true))
-   results.addView(label("Curated web destinations, not installed native games. Availability, ads and age ratings belong to each destination.",10f,muted))
-   if(found.isEmpty())results.addView(label("No matching listings. Try another category or search term.",14f,muted))
-   found.forEach{entryCard(results,it)}
+   categoryButtons.forEach{(group,view)->view.background=box(if(group==selected)Color.rgb(12,76,101) else Color.rgb(14,27,44))}
+   results.addView(label(ordered.size.toString()+" MATCHING GAMES  •  "+selected.uppercase(),12f,cyan,true))
+   results.addView(label("Search checks every word across game names, descriptions, genres and website addresses. Saved Games is stored locally on this TV.",10f,muted),LinearLayout.LayoutParams(-1,-2).apply{bottomMargin=8})
+   if(ordered.isEmpty()){
+    results.addView(label(if(selected=="Saved Games")"No saved games yet. Use SAVE on any game listing to add it here." else "No games matched every search word. Try a shorter search or choose another genre.",14f,muted),LinearLayout.LayoutParams(-1,-2).apply{topMargin=12})
+    results.addView(button("SHOW ALL GAMES"){selected="All Games";prefs.edit().putString("games_category",selected).apply();search.setText("")},LinearLayout.LayoutParams(-1,46).apply{topMargin=8})
+   }else ordered.forEach{entryCard(results,it)}
   }
-  search.addTextChangedListener(object:TextWatcher{override fun beforeTextChanged(s:CharSequence?,st:Int,c:Int,a:Int){};override fun onTextChanged(s:CharSequence?,st:Int,b:Int,c:Int){renderGames(s.toString())};override fun afterTextChanged(e:Editable?){}})
+  search.addTextChangedListener(object:TextWatcher{
+   override fun beforeTextChanged(s:CharSequence?,st:Int,c:Int,a:Int){}
+   override fun onTextChanged(s:CharSequence?,st:Int,b:Int,c:Int){renderGames(s.toString())}
+   override fun afterTextChanged(e:Editable?){}
+  })
   renderGames("")
  }
   private fun relevanceScore(e:Entry,query:String):Int{
@@ -627,7 +667,7 @@ private fun webverse(){
  }
  private fun command(){
   clear("COMMAND CENTRE","A live overview of app features, local library activity and connection status, with useful shortcuts.")
-  card("BUILD & VERSION","J.A.R.V.I.S. MAX V16.0 • Android TV / Google TV app • versionCode 16.","APPLICATION")
+  card("BUILD & VERSION","J.A.R.V.I.S. MAX V17.0 • Android TV / Google TV app • versionCode 16.","APPLICATION")
   card("WEBVERSE LIBRARY",entries.size.toString()+" bundled website destinations. Search, category filters, favourites and recent history are available. This is not yet a 2,000+ catalogue.","DIRECTORY")
   card("SAVED RESOURCES",savedUrls().size.toString()+" favourites stored locally on this TV. Open Webverse or Study Centre to manage them.","PERSONAL")
   card("RECENT DESTINATIONS",recentUrls().size.toString()+" recently opened websites stored locally.","HISTORY")
@@ -643,7 +683,7 @@ private fun webverse(){
  private fun settings(){
   clear("SYSTEM SETTINGS","Personal controls for local search, saved Webverse data, voice privacy and connected features.")
   card("TV COMPATIBILITY","Targets Android TV and Google TV devices with Leanback launcher support and D-pad navigation, including compatible Xiaomi Mi TV models. Exact TV firmware and hardware still need physical testing.","ANDROID TV")
-  card("INTERFACE","V16.0 adds a local Smart Command Bar on Overview, recent-activity shortcuts and a time-aware welcome. Search stays on this device.")
+  card("INTERFACE","V17.0 adds a local Smart Command Bar on Overview, recent-activity shortcuts and a time-aware welcome. Search stays on this device.")
   card("LOCAL WEBVERSE DATA",savedUrls().size.toString()+" saved favourites • "+recentUrls().size.toString()+" recent destinations. This data stays in this app's local storage.","ON THIS DEVICE")
   card("VOICE PRIVACY","Microphone recognition runs only while the app is in the foreground and automatic listening is enabled. Pause it at any time from Voice. Android microphone permission is required.")
   card("SMART COMMAND SEARCH","Matches workspace names and the bundled catalogue locally. It is a lightweight search assistant, not a generative AI model; no cloud provider or API key is configured.")
