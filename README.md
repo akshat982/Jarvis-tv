@@ -3,7 +3,7 @@
 ## V26.0 — Redline Gamer Edition
 
 - New dark gamer interface with red highlights and restrained electric-blue details.
-- Expanded Games Library with 20 additional browser-game destinations across chess, board games, arcade, geography, puzzles, maths and creative play.
+- Expanded Games Library with 18 additional browser-game destinations across chess, board games, arcade, geography, puzzles, maths and creative play.
 - About page identifies the creator as Akshat Arora.
 - Voice navigation adds an English (India) recognition hint, partial-result feedback, a manual Start Listening action and clearer microphone/speech-service troubleshooting.
 - Corrected stale V20/V25 labels and updated Android version to 26.0.0 / versionCode 26.
