@@ -3,7 +3,7 @@ name: Build JARVIS MAX Android APK
 on:
   workflow_dispatch:
   push:
-    branches: [main, master, jarvis-max-phase9-upgrade, jarvis-max-v4, jarvis-max-v5, jarvis-max-v11, jarvis-max-v11-release, jarvis-max-v12, jarvis-max-v13, jarvis-max-v14-final, jarvis-max-v15-intelligence, jarvis-max-v16-study-tv-download, jarvis-max-v17-games-library-2, jarvis-max-v18-command-dashboard]
+    branches: [main, master, jarvis-max-phase9-upgrade, jarvis-max-v4, jarvis-max-v5, jarvis-max-v11, jarvis-max-v11-release, jarvis-max-v12, jarvis-max-v13, jarvis-max-v14-final, jarvis-max-v15-intelligence, jarvis-max-v16-study-tv-download, jarvis-max-v17-games-library-2, jarvis-max-v18-command-dashboard, jarvis-max-v19-science-research-about]
     paths:
       - 'app/**'
       - '*.gradle.kts'
