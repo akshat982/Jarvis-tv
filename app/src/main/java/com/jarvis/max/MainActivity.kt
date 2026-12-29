@@ -647,7 +647,9 @@ private fun webverse(){
   card("LOCAL WEBVERSE DATA",savedUrls().size.toString()+" saved favourites • "+recentUrls().size.toString()+" recent destinations. This data stays in this app's local storage.","ON THIS DEVICE")
   card("VOICE PRIVACY","Microphone recognition runs only while the app is in the foreground and automatic listening is enabled. Pause it at any time from Voice. Android microphone permission is required.")
   card("SMART COMMAND SEARCH","Matches workspace names and the bundled catalogue locally. It is a lightweight search assistant, not a generative AI model; no cloud provider or API key is configured.")
-  card("DEVICE REMOTE","Browser controllers work over the same trusted local Wi-Fi. They control J.A.R.V.I.S. only, not TV system functions.")
+  card("DIRECT TV DOWNLOAD","Open the public GitHub Releases page in a browser on your Android TV / Google TV. Choose the latest J.A.R.V.I.S. MAX APK, download it, then open it from Downloads to install. USB is not required when the TV browser and installer support APK downloads.")
+  content.addView(button("OPEN TV APK DOWNLOAD PAGE"){try{startActivity(Intent(Intent.ACTION_VIEW,Uri.parse("https://github.com/akshat982/Jarvis-tv/releases/latest")))}catch(_:Exception){Toast.makeText(this,"No compatible browser is available on this TV.",Toast.LENGTH_LONG).show()}})
+    card("DEVICE REMOTE","Browser controllers work over the same trusted local Wi-Fi. They control J.A.R.V.I.S. only, not TV system functions.")
   content.addView(button(if(voiceEnabled)"PAUSE VOICE ASSISTANT" else "ENABLE VOICE ASSISTANT"){toggleVoice();settings()})
   content.addView(button("CLEAR WEBVERSE FAVOURITES & HISTORY"){
    android.app.AlertDialog.Builder(this)
