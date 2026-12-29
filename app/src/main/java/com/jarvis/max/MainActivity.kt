@@ -303,7 +303,7 @@ class MainActivity:Activity(){
   val hour=java.util.Calendar.getInstance().get(java.util.Calendar.HOUR_OF_DAY)
   val greeting=when(hour){in 5..11->"GOOD MORNING";in 12..16->"GOOD AFTERNOON";in 17..21->"GOOD EVENING";else->"WELCOME BACK"}
   heroText.getChildAt(0).let{(it as? TextView)?.text=greeting+" • YOUR WORKSPACE"}
-  heroText.getChildAt(3).let{(it as? TextView)?.text="J.A.R.V.I.S. MAX  •  V25.0"}
+  heroText.getChildAt(3).let{(it as? TextView)?.text="J.A.R.V.I.S. MAX  •  V26.0"}
 
   section("SMART COMMAND BAR  /  SEARCH YOUR WORKSPACE")
   card("ONE SEARCH • MANY DESTINATIONS","Search for a workspace or describe what you want to do. J.A.R.V.I.S. matches local app sections and the bundled Webverse catalogue on this device. No cloud AI or API key is required.","LOCAL COMMAND")
