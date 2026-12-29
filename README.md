@@ -1,4 +1,11 @@
-# J.A.R.V.I.S. MAX V13.0
+# J.A.R.V.I.S. MAX V14.0
+
+## V14.0 final-release highlights
+
+- Added a confirmation-protected local data reset in Settings for Webverse favourites, recent destinations, remembered purpose collection and access filter.
+- Settings shows the current number of saved favourites and recent destinations.
+- The reset preserves the bundled website catalogue and microphone preference.
+- Updated visible build labels and Android version to 14.0.0 / versionCode 14.
 
 ## V13.0 highlights
 
