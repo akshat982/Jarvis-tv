@@ -6,7 +6,7 @@ A TV-first Kotlin Android app with a mixed study, gaming and device dashboard, a
 
 - Webverse task shortcuts let users start searches for thumbnails, video editing, animation, coding, science study and business planning.
 - Search now ranks matches by relevance across names, categories, descriptions and website addresses, and supports multi-word queries.
-- Added 14 reviewed destinations for vector design, drawing, video/motion editing, interactive stories, animation, pixel art, coding practice and licensed media.
+- Added 13 reviewed destinations for vector design, drawing, video/motion editing, interactive stories, animation, pixel art, coding practice and licensed media.
 - Pricing labels distinguish fully free resources from free tiers or resources with varying licence/access terms.
 - Android app version 10.0.0.
 
