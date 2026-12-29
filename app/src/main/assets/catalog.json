@@ -1496,5 +1496,47 @@
     "category": "Games",
     "pricing": "Free / ads",
     "description": "Classic solitaire and related card games."
+  },
+  {
+    "name": "PrimaryGames",
+    "url": "https://www.primarygames.com/",
+    "category": "Learning Games",
+    "pricing": "Free / ads",
+    "description": "Learning games, puzzles and classroom-friendly activities."
+  },
+  {
+    "name": "NASA Space Place Games",
+    "url": "https://spaceplace.nasa.gov/games/",
+    "category": "Learning Games",
+    "pricing": "Free",
+    "description": "NASA space and science games for learners."
+  },
+  {
+    "name": "PBS KIDS Games",
+    "url": "https://pbskids.org/games",
+    "category": "Learning Games",
+    "pricing": "Free",
+    "description": "Educational games based on PBS KIDS learning themes."
+  },
+  {
+    "name": "Scratch Games",
+    "url": "https://scratch.mit.edu/explore/projects/games/",
+    "category": "Games",
+    "pricing": "Free",
+    "description": "Community-created games that can be played and remixed."
+  },
+  {
+    "name": "Puzzle Game",
+    "url": "https://www.puzzle-game.com/",
+    "category": "Games",
+    "pricing": "Free / ads",
+    "description": "Collection of browser-based puzzles and brain games."
+  },
+  {
+    "name": "The New York Times Games",
+    "url": "https://www.nytimes.com/crosswords",
+    "category": "Games",
+    "pricing": "Free / varies",
+    "description": "Word and logic puzzles; some games or archives require a subscription."
   }
 ]
