@@ -67,7 +67,7 @@ class MainActivity:Activity(){
   super.onCreate(savedInstanceState)
   window.statusBarColor=bg;window.navigationBarColor=bg
   voiceEnabled=prefs.getBoolean("voice_enabled",true)
-  shell();home()
+  shell();home();Handler(Looper.getMainLooper()).postDelayed({UpdateChecker.check(this,false)},2500L)
   if(voiceEnabled&&!hasMicPermission()&&android.os.Build.VERSION.SDK_INT>=23){
    requestPermissions(arrayOf(android.Manifest.permission.RECORD_AUDIO),90)
   }
@@ -220,7 +220,7 @@ class MainActivity:Activity(){
    navPanel.addView(item,LinearLayout.LayoutParams(if(resources.configuration.screenWidthDp>=900)205 else 168,53).apply{bottomMargin=7})
   }
   navPanel.addView(android.view.View(this).apply{setBackgroundColor(Color.rgb(24,61,82))},LinearLayout.LayoutParams(-1,1).apply{topMargin=12;bottomMargin=10})
-  navPanel.addView(label("BUILD  •  V22.0",9f,muted,true))
+  navPanel.addView(label("BUILD  •  V23.0",9f,muted,true))
   body.addView(navPanel,LinearLayout.LayoutParams(if(resources.configuration.screenWidthDp>=900)220 else 184,-1))
   content=LinearLayout(this).apply{orientation=1;setPadding(24,22,24,24);background=box(Color.rgb(10,20,34))}
   contentScroll=ScrollView(this).apply{isFillViewport=true;clipToPadding=false;overScrollMode=ScrollView.OVER_SCROLL_IF_CONTENT_SCROLLS}
@@ -736,7 +736,7 @@ private fun webverse(){
  }
  private fun command(){
   clear("COMMAND CENTRE","A live overview of app features, local library activity and connection status, with useful shortcuts.")
-  card("BUILD & VERSION","J.A.R.V.I.S. MAX V22.0 • Android TV / Google TV app • versionCode 21.","APPLICATION")
+  card("BUILD & VERSION","J.A.R.V.I.S. MAX V22.0 • Android TV / Google TV app • versionCode 23.","APPLICATION")
   card("WEBVERSE LIBRARY",entries.size.toString()+" bundled website destinations. Search, category filters, favourites and recent history are available. This is not yet a 2,000+ catalogue.","DIRECTORY")
   card("SAVED RESOURCES",savedUrls().size.toString()+" favourites stored locally on this TV. Open Webverse or Study Centre to manage them.","PERSONAL")
   card("RECENT DESTINATIONS",recentUrls().size.toString()+" recently opened websites stored locally.","HISTORY")
@@ -873,6 +873,8 @@ private fun webverse(){
   card("VOICE PRIVACY","Microphone recognition runs only while the app is in the foreground and automatic listening is enabled. Pause it at any time from Voice. Android microphone permission is required.")
   card("SMART COMMAND SEARCH","Matches workspace names and the bundled catalogue locally. It is a lightweight search assistant, not a generative AI model; no cloud provider or API key is configured.")
   card("PERMANENT TV APK DOWNLOAD","This direct address always points to the newest published J.A.R.V.I.S. MAX release: https://github.com/akshat982/Jarvis-tv/releases/latest/download/JARVIS-MAX-latest.apk. The same link is kept for V17, V18, V19, V20 and later versions.","STABLE LINK")
+  card("AUTOMATIC UPDATE CHECK","J.A.R.V.I.S. checks GitHub Releases when the app opens and can notify you when a newer version is published. Android still asks you to confirm APK installation; silent installation is blocked for ordinary apps.","UPDATE CENTRE")
+  content.addView(button("CHECK FOR UPDATES NOW"){UpdateChecker.check(this,true)})
   content.addView(button("DOWNLOAD LATEST TV APK"){try{startActivity(Intent(Intent.ACTION_VIEW,Uri.parse("https://github.com/akshat982/Jarvis-tv/releases/latest/download/JARVIS-MAX-latest.apk")))}catch(_:Exception){Toast.makeText(this,"No compatible browser is available on this TV.",Toast.LENGTH_LONG).show()}})
     card("DEVICE REMOTE","Browser controllers work over the same trusted local Wi-Fi. They control J.A.R.V.I.S. only, not TV system functions.")
   content.addView(button(if(voiceEnabled)"PAUSE VOICE ASSISTANT" else "ENABLE VOICE ASSISTANT"){toggleVoice();settings()})
