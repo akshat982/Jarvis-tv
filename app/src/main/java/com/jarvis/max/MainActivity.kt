@@ -459,8 +459,8 @@ private fun webverse(){
   }
   renderDirectory = { q ->
    results.removeAllViews()
-   val found=entries.filter{belongs(it,selected)&&(it.name.contains(q,true)||it.category.contains(q,true)||it.description.contains(q,true)||it.url.contains(q,true))}
-   val ordered=if(selected=="Recently Opened")found.sortedBy{val i=recentUrls().indexOf(it.url);if(i<0)Int.MAX_VALUE else i}else found.sortedBy{it.name.lowercase()}
+   val found=entries.filter{belongs(it,selected)&&(q.isBlank()||relevanceScore(it,q)>=0)}
+   val ordered=when{selected=="Recently Opened"->found.sortedBy{val i=recentUrls().indexOf(it.url);if(i<0)Int.MAX_VALUE else i};q.isNotBlank()->found.sortedByDescending{relevanceScore(it,q)};else->found.sortedBy{it.name.lowercase()}}
    results.addView(label(ordered.size.toString()+" DESTINATIONS  •  "+selected.uppercase(),12f,cyan,true))
    results.addView(label(when(selected){
     "Favourites"->"Your saved destinations on this device."
