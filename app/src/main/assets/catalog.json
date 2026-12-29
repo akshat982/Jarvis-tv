@@ -1468,5 +1468,33 @@
     "category": "Creator Tools",
     "pricing": "Free / varies",
     "description": "Community sound library; review the licence and attribution terms for each recording."
+  },
+  {
+    "name": "Chess.com",
+    "url": "https://www.chess.com/play",
+    "category": "Games",
+    "pricing": "Free / varies",
+    "description": "Online chess, puzzles and casual games."
+  },
+  {
+    "name": "Seterra Geography",
+    "url": "https://www.geoguessr.com/quiz/seterra",
+    "category": "Games",
+    "pricing": "Free / varies",
+    "description": "Geography quizzes for countries, capitals, maps and flags."
+  },
+  {
+    "name": "Sudoku.com",
+    "url": "https://sudoku.com/",
+    "category": "Games",
+    "pricing": "Free / ads",
+    "description": "Sudoku puzzles with different difficulty levels."
+  },
+  {
+    "name": "Solitaire Paradise",
+    "url": "https://www.solitaireparadise.com/",
+    "category": "Games",
+    "pricing": "Free / ads",
+    "description": "Classic solitaire and related card games."
   }
 ]
