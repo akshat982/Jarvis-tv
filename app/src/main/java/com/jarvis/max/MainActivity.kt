@@ -3,6 +3,12 @@ package com.jarvis.max
 import android.app.Activity
 import android.os.Bundle
 import android.content.Intent
+import android.content.pm.PackageManager
+import android.os.Handler
+import android.os.Looper
+import android.speech.SpeechRecognizer
+import android.speech.RecognizerIntent
+import android.speech.RecognitionListener
 import android.net.Uri
 import android.graphics.Color
 import android.graphics.Typeface
@@ -26,6 +32,12 @@ class MainActivity:Activity(){
  private var activeSection="HOME"
  private val navControls=linkedMapOf<String,TextView>()
  private var server:RemoteServer?=null; private var code=""
+ private var voiceEnabled=true
+ private var voiceListening=false
+ private var speechRecognizer:SpeechRecognizer?=null
+ private var voiceStatusText:TextView?=null
+ private val voiceHandler=Handler(Looper.getMainLooper())
+ private val voiceRestart=Runnable{startVoiceLoop()}
  private val entries by lazy{loadEntries()}
  private val prefs by lazy{getSharedPreferences("jarvis_max_v3",MODE_PRIVATE)} // Preserve V3 favourites and history
  private fun savedUrls():Set<String> = prefs.getStringSet("saved_urls", emptySet())?.toSet() ?: emptySet()
@@ -36,8 +48,32 @@ class MainActivity:Activity(){
  private val subjects=listOf("All Subjects","Saved Resources","Mathematics","Science","English","Social Studies","Computer Science","Geography","Books & Reading","Design & Making")
  private val gameCategories=setOf("Games","Puzzle & Logic","Board & Strategy","Geography & Trivia","Word & Quiz","Casual & Arcade","Learning Games","Game Platforms")
  private val nonStudyCategories=setOf("Creator Tools","Business & Crafts")
- override fun onCreate(savedInstanceState:Bundle?){super.onCreate(savedInstanceState);window.statusBarColor=bg;window.navigationBarColor=bg;shell();home()}
- override fun onDestroy(){server?.stopServer();server=null;super.onDestroy()}
+ override fun onCreate(savedInstanceState:Bundle?){
+  super.onCreate(savedInstanceState)
+  window.statusBarColor=bg;window.navigationBarColor=bg
+  voiceEnabled=prefs.getBoolean("voice_enabled",true)
+  shell();home()
+  if(voiceEnabled&&!hasMicPermission()&&android.os.Build.VERSION.SDK_INT>=23){
+   requestPermissions(arrayOf(android.Manifest.permission.RECORD_AUDIO),90)
+  }
+ }
+ override fun onResume(){super.onResume();if(voiceEnabled)startVoiceLoop()}
+ override fun onPause(){stopVoiceLoop();super.onPause()}
+ override fun onDestroy(){stopVoiceLoop();speechRecognizer?.destroy();speechRecognizer=null;server?.stopServer();server=null;super.onDestroy()}
+ private fun hasMicPermission():Boolean=android.os.Build.VERSION.SDK_INT<23||checkSelfPermission(android.Manifest.permission.RECORD_AUDIO)==PackageManager.PERMISSION_GRANTED
+ override fun onRequestPermissionsResult(requestCode:Int,permissions:Array<out String>,grantResults:IntArray){
+  super.onRequestPermissionsResult(requestCode,permissions,grantResults)
+  if(requestCode==90){
+   if(grantResults.firstOrNull()==PackageManager.PERMISSION_GRANTED){voiceEnabled=true;startVoiceLoop()}
+   else{voiceEnabled=false;prefs.edit().putBoolean("voice_enabled",false).apply();setVoiceStatus("Microphone permission not granted. Enable it in Settings to use voice.")}
+  }
+ }
+ private fun setVoiceStatus(message:String){voiceStatusText?.text=message}
+ private fun stopVoiceLoop(){
+  voiceHandler.removeCallbacks(voiceRestart)
+  voiceListening=false
+  try{speechRecognizer?.cancel()}catch(_:Exception){}
+ }
  private fun box(c:Int=card)=GradientDrawable(GradientDrawable.Orientation.TL_BR,intArrayOf(c,Color.rgb(maxOf(0,Color.red(c)-5),maxOf(0,Color.green(c)-7),maxOf(0,Color.blue(c)-9)))).apply{cornerRadius=22f;setStroke(1,Color.argb(48,100,210,240))}
  private fun label(s:String,n:Float=14f,c:Int=Color.WHITE,b:Boolean=false)=TextView(this).apply{text=s;textSize=n;setTextColor(c);if(b)typeface=Typeface.DEFAULT_BOLD;setPadding(0,3,0,3);includeFontPadding=true}
  private fun button(s:String,selected:Boolean=false,fn:()->Unit)=TextView(this).apply{text=s;textSize=13f;gravity=Gravity.CENTER_VERTICAL;setPadding(14,0,10,0);setTextColor(if(selected)Color.WHITE else muted);background=box(if(selected)Color.rgb(12,76,101) else Color.rgb(14,27,44));isFocusable=true;isClickable=true;minHeight=48;setElevation(1.5f);setOnClickListener{fn()};setOnFocusChangeListener{v,f->v.background=box(if(f)Color.rgb(18,94,121) else if(selected)Color.rgb(12,76,101) else Color.rgb(14,27,44));v.setElevation(if(f)5f else 1.5f)}}
@@ -61,7 +97,7 @@ class MainActivity:Activity(){
   val body=LinearLayout(this).apply{orientation=0}
   val navPanel=LinearLayout(this).apply{orientation=1;setPadding(0,4,15,0)}
   navPanel.addView(label("COMMAND DECK",10f,cyan,true),LinearLayout.LayoutParams(-1,30).apply{bottomMargin=8})
-  val names=listOf("⌂   OVERVIEW","▤   STUDY CENTRE","◈   GAMES LIBRARY","◎   WEBVERSE","⌘   TABLET REMOTE","◉   VOICE","▦   COMMAND CENTRE","⚙   SETTINGS")
+  val names=listOf("⌂   OVERVIEW","▤   STUDY CENTRE","◈   GAMES LIBRARY","◎   WEBVERSE","⌘   DEVICE REMOTE","◉   VOICE","▦   COMMAND CENTRE","⚙   SETTINGS")
   val keys=listOf("HOME","STUDY","GAMES","WEBVERSE","REMOTE","VOICE","COMMAND","SETTINGS")
   keys.forEachIndexed{i,k->
    val item=button(names[i],k==activeSection){open(k)}
@@ -69,7 +105,7 @@ class MainActivity:Activity(){
    navPanel.addView(item,LinearLayout.LayoutParams(if(resources.configuration.screenWidthDp>=900)205 else 168,53).apply{bottomMargin=7})
   }
   navPanel.addView(android.view.View(this).apply{setBackgroundColor(Color.rgb(24,61,82))},LinearLayout.LayoutParams(-1,1).apply{topMargin=12;bottomMargin=10})
-  navPanel.addView(label("BUILD  •  V4.0",9f,muted,true))
+  navPanel.addView(label("BUILD  •  V5.0",9f,muted,true))
   body.addView(navPanel,LinearLayout.LayoutParams(if(resources.configuration.screenWidthDp>=900)220 else 184,-1))
   content=LinearLayout(this).apply{orientation=1;setPadding(24,22,24,24);background=box(Color.rgb(10,20,34))}
   contentScroll=ScrollView(this).apply{isFillViewport=true;clipToPadding=false;overScrollMode=ScrollView.OVER_SCROLL_IF_CONTENT_SCROLLS}
@@ -78,7 +114,7 @@ class MainActivity:Activity(){
   root.addView(body,LinearLayout.LayoutParams(-1,0,1f))
   val footer=LinearLayout(this).apply{orientation=0;gravity=Gravity.CENTER_VERTICAL;setPadding(4,11,4,0)}
   footer.addView(label("J.A.R.V.I.S. MAX",9f,muted,true),LinearLayout.LayoutParams(0,-2,1f))
-  footer.addView(label("V4.0  •  ANDROID TV READY  •  LOCAL-FIRST",9f,Color.rgb(88,141,164),true))
+  footer.addView(label("V5.0  •  ANDROID TV + MULTI-DEVICE  •  LOCAL-FIRST",9f,Color.rgb(88,141,164),true))
   root.addView(footer)
   rootFrame=FrameLayout(this)
   rootFrame.addView(root,FrameLayout.LayoutParams(-1,-1))
