@@ -164,6 +164,8 @@ class MainActivity:Activity(){
    "device remote" in spoken||"remote" in spoken->"REMOTE"
    "voice" in spoken||"microphone" in spoken->"VOICE"
    "command deck" in spoken||"command centre" in spoken||"command center" in spoken->"COMMAND"
+   "science" in spoken||"research" in spoken||"nasa" in spoken||"space news" in spoken->"SCIENCE"
+   "about" in spoken||"about me" in spoken||"creator profile" in spoken->"ABOUT"
    "setting" in spoken->"SETTINGS"
    "overview" in spoken||"home" in spoken||"dashboard" in spoken->"HOME"
    "back" in spoken->"BACK"
@@ -197,7 +199,7 @@ class MainActivity:Activity(){
   top.addView(orb,LinearLayout.LayoutParams(55,55).apply{rightMargin=14})
   val brand=LinearLayout(this).apply{orientation=1}
   brand.addView(label("J.A.R.V.I.S.  /  MAX",25f,cyan,true))
-  brand.addView(label("V18.0  •  ANDROID TV + MULTI-DEVICE  •  LOCAL-FIRST",10f,muted,true))
+  brand.addView(label("V19.0  •  ANDROID TV + MULTI-DEVICE  •  LOCAL-FIRST",10f,muted,true))
   top.addView(brand,LinearLayout.LayoutParams(0,-2,1f))
   val status=LinearLayout(this).apply{orientation=0;gravity=Gravity.CENTER_VERTICAL;setPadding(12,8,14,8);background=box(Color.rgb(10,42,39))}
   status.addView(label("●",10f,Color.rgb(93,232,175),true))
@@ -210,15 +212,15 @@ class MainActivity:Activity(){
   val body=LinearLayout(this).apply{orientation=0}
   val navPanel=LinearLayout(this).apply{orientation=1;setPadding(0,4,15,0)}
   navPanel.addView(label("COMMAND DECK",10f,cyan,true),LinearLayout.LayoutParams(-1,30).apply{bottomMargin=8})
-  val names=listOf("⌂   OVERVIEW","▤   STUDY CENTRE","◈   GAMES LIBRARY","◎   WEBVERSE","⌘   DEVICE REMOTE","◉   VOICE","▦   COMMAND CENTRE","⚙   SETTINGS")
-  val keys=listOf("HOME","STUDY","GAMES","WEBVERSE","REMOTE","VOICE","COMMAND","SETTINGS")
+  val names=listOf("⌂   OVERVIEW","▤   STUDY CENTRE","◈   GAMES LIBRARY","◎   WEBVERSE","⌘   DEVICE REMOTE","◉   VOICE","▦   COMMAND CENTRE","✦   SCIENCE RESEARCH","☷   ABOUT","⚙   SETTINGS")
+  val keys=listOf("HOME","STUDY","GAMES","WEBVERSE","REMOTE","VOICE","COMMAND","SCIENCE","ABOUT","SETTINGS")
   keys.forEachIndexed{i,k->
    val item=button(names[i],k==activeSection){open(k)}.apply{contentDescription=names[i].replace("   "," ");importantForAccessibility=android.view.View.IMPORTANT_FOR_ACCESSIBILITY_YES}
    navControls[k]=item
    navPanel.addView(item,LinearLayout.LayoutParams(if(resources.configuration.screenWidthDp>=900)205 else 168,53).apply{bottomMargin=7})
   }
   navPanel.addView(android.view.View(this).apply{setBackgroundColor(Color.rgb(24,61,82))},LinearLayout.LayoutParams(-1,1).apply{topMargin=12;bottomMargin=10})
-  navPanel.addView(label("BUILD  •  V18.0",9f,muted,true))
+  navPanel.addView(label("BUILD  •  V19.0",9f,muted,true))
   body.addView(navPanel,LinearLayout.LayoutParams(if(resources.configuration.screenWidthDp>=900)220 else 184,-1))
   content=LinearLayout(this).apply{orientation=1;setPadding(24,22,24,24);background=box(Color.rgb(10,20,34))}
   contentScroll=ScrollView(this).apply{isFillViewport=true;clipToPadding=false;overScrollMode=ScrollView.OVER_SCROLL_IF_CONTENT_SCROLLS}
@@ -227,7 +229,7 @@ class MainActivity:Activity(){
   root.addView(body,LinearLayout.LayoutParams(-1,0,1f))
   val footer=LinearLayout(this).apply{orientation=0;gravity=Gravity.CENTER_VERTICAL;setPadding(4,11,4,0)}
   footer.addView(label("J.A.R.V.I.S. MAX",9f,muted,true),LinearLayout.LayoutParams(0,-2,1f))
-  footer.addView(label("V18.0  •  ANDROID TV + MULTI-DEVICE  •  LOCAL-FIRST",9f,Color.rgb(88,141,164),true))
+  footer.addView(label("V19.0  •  ANDROID TV + MULTI-DEVICE  •  LOCAL-FIRST",9f,Color.rgb(88,141,164),true))
   root.addView(footer)
   rootFrame=FrameLayout(this)
   rootFrame.addView(root,FrameLayout.LayoutParams(-1,-1))
@@ -252,7 +254,7 @@ class MainActivity:Activity(){
     when(action){"POINTER_TAP"->{inject(MotionEvent.ACTION_DOWN);inject(MotionEvent.ACTION_UP)};"POINTER_DOWN"->{remotePointerDown=true;inject(MotionEvent.ACTION_DOWN)};"POINTER_UP"->{if(remotePointerDown)inject(MotionEvent.ACTION_UP);remotePointerDown=false};"POINTER_MOVE"->{if(remotePointerDown)inject(MotionEvent.ACTION_MOVE)}}
    }
   }
- } private fun open(s:String){val target=if(s=="BACK")"HOME" else s;activeSection=target;navControls.forEach{(key,view)->view.background=box(if(key==activeSection)Color.rgb(12,76,101) else Color.rgb(14,27,44))};when(target){"HOME"->home();"STUDY"->study("All Subjects");"GAMES"->games();"WEBVERSE"->webverse();"REMOTE"->remote();"VOICE"->voice();"COMMAND"->command();"SETTINGS"->settings()}}
+ } private fun open(s:String){val target=if(s=="BACK")"HOME" else s;activeSection=target;navControls.forEach{(key,view)->view.background=box(if(key==activeSection)Color.rgb(12,76,101) else Color.rgb(14,27,44))};when(target){"HOME"->home();"STUDY"->study("All Subjects");"GAMES"->games();"WEBVERSE"->webverse();"REMOTE"->remote();"VOICE"->voice();"COMMAND"->command();"SCIENCE"->scienceResearch();"ABOUT"->about();"SETTINGS"->settings()}}
  private fun clear(t:String,sub:String){content.removeAllViews();content.addView(label(t,23f,Color.WHITE,true));content.addView(label(sub,12f,muted),LinearLayout.LayoutParams(-1,-2).apply{bottomMargin=15})}
  private fun section(s:String){content.addView(label(s.uppercase(),11f,cyan,true),LinearLayout.LayoutParams(-1,-2).apply{topMargin=10;bottomMargin=8})}
  private fun card(t:String,d:String,tag:String=""){
@@ -289,7 +291,7 @@ class MainActivity:Activity(){
   heroText.addView(label("WELCOME TO YOUR DIGITAL WORKSPACE",10f,Color.rgb(151,235,255),true))
   heroText.addView(label("LEARN. PLAY.\nCONNECT.",29f,Color.WHITE,true),LinearLayout.LayoutParams(-1,-2).apply{topMargin=5})
   heroText.addView(label("Study tools, games, creative resources and device controls — together in one place.",13f,Color.rgb(211,232,243)))
-  heroText.addView(label("J.A.R.V.I.S. MAX  •  V18.0",10f,cyan,true),LinearLayout.LayoutParams(-1,-2).apply{topMargin=8})
+  heroText.addView(label("J.A.R.V.I.S. MAX  •  V19.0",10f,cyan,true),LinearLayout.LayoutParams(-1,-2).apply{topMargin=8})
   hero.addView(heroText,LinearLayout.LayoutParams(0,-2,1f))
   val emblem=TextView(this).apply{text="◉";textSize=56f;gravity=Gravity.CENTER;setTextColor(cyan);background=GradientDrawable(GradientDrawable.Orientation.TL_BR,intArrayOf(Color.rgb(14,91,121),Color.rgb(7,31,52))).apply{shape=GradientDrawable.OVAL;setStroke(2,Color.rgb(65,208,241))}}
   hero.addView(emblem,LinearLayout.LayoutParams(104,104).apply{leftMargin=18})
@@ -298,7 +300,7 @@ class MainActivity:Activity(){
   val hour=java.util.Calendar.getInstance().get(java.util.Calendar.HOUR_OF_DAY)
   val greeting=when(hour){in 5..11->"GOOD MORNING";in 12..16->"GOOD AFTERNOON";in 17..21->"GOOD EVENING";else->"WELCOME BACK"}
   heroText.getChildAt(0).let{(it as? TextView)?.text=greeting+" • YOUR WORKSPACE"}
-  heroText.getChildAt(3).let{(it as? TextView)?.text="J.A.R.V.I.S. MAX  •  V18.0"}
+  heroText.getChildAt(3).let{(it as? TextView)?.text="J.A.R.V.I.S. MAX  •  V19.0"}
 
   section("SMART COMMAND BAR  /  SEARCH YOUR WORKSPACE")
   card("ONE SEARCH • MANY DESTINATIONS","Search for a workspace or describe what you want to do. J.A.R.V.I.S. matches local app sections and the bundled Webverse catalogue on this device. No cloud AI or API key is required.","LOCAL COMMAND")
@@ -687,7 +689,7 @@ private fun webverse(){
  }
  private fun command(){
   clear("COMMAND CENTRE","A live overview of app features, local library activity and connection status, with useful shortcuts.")
-  card("BUILD & VERSION","J.A.R.V.I.S. MAX V18.0 • Android TV / Google TV app • versionCode 18.","APPLICATION")
+  card("BUILD & VERSION","J.A.R.V.I.S. MAX V19.0 • Android TV / Google TV app • versionCode 19.","APPLICATION")
   card("WEBVERSE LIBRARY",entries.size.toString()+" bundled website destinations. Search, category filters, favourites and recent history are available. This is not yet a 2,000+ catalogue.","DIRECTORY")
   card("SAVED RESOURCES",savedUrls().size.toString()+" favourites stored locally on this TV. Open Webverse or Study Centre to manage them.","PERSONAL")
   card("RECENT DESTINATIONS",recentUrls().size.toString()+" recently opened websites stored locally.","HISTORY")
@@ -700,10 +702,96 @@ private fun webverse(){
   listOf("DEVICE REMOTE" to "REMOTE","VOICE" to "VOICE","WEBVERSE" to "WEBVERSE","SETTINGS" to "SETTINGS").forEach{(title,target)->actions.addView(button(title){open(target)},LinearLayout.LayoutParams(0,48,1f).apply{rightMargin=6})}
   content.addView(actions)
  }
+
+ private data class ScienceStory(val title:String,val link:String,val summary:String,val published:String,val source:String)
+ private fun scienceResearch(){
+  clear("SCIENCE RESEARCH  /  NASA & SPACE UPDATES","A live reading desk for science, astronomy, missions and discoveries. Stories are fetched from official NASA and NASA JPL feeds; J.A.R.V.I.S. does not invent headlines.")
+  card("LIVE SOURCE FEEDS","NASA Science • NASA News • NASA Jet Propulsion Laboratory. Internet access is required. Updates are fetched when you open this page and when you press refresh; publishers control when new stories appear.","OFFICIAL FEEDS")
+  val status=label("Checking NASA feeds…",12f,Color.rgb(151,235,196),true)
+  content.addView(status,LinearLayout.LayoutParams(-1,-2).apply{bottomMargin=8})
+  val results=LinearLayout(this).apply{orientation=1}
+  content.addView(results,LinearLayout.LayoutParams(-1,-2))
+  fun refresh(){
+   status.text="CONNECTING • Fetching the latest published stories…"
+   results.removeAllViews()
+   results.addView(label("Loading official feed entries. This can take a few seconds on a TV connection.",12f,muted))
+   Thread {
+    val stories=mutableListOf<ScienceStory>()
+    val feeds=listOf(Triple("NASA SCIENCE","https://science.nasa.gov/feed/","science.nasa.gov"),Triple("NASA NEWS","https://www.nasa.gov/feed/","www.nasa.gov"),Triple("NASA JPL","https://www.jpl.nasa.gov/feeds/news/","www.jpl.nasa.gov"))
+    var failures=0
+    feeds.forEach{(source,url,host)->
+     try{
+      val connection=(java.net.URL(url).openConnection() as java.net.HttpURLConnection).apply{
+       requestMethod="GET";connectTimeout=9000;readTimeout=12000;setRequestProperty("User-Agent","JARVIS-MAX-ScienceResearch/19.0");setRequestProperty("Accept","application/rss+xml, application/atom+xml, application/xml, text/xml")
+      }
+      try{
+       if(connection.responseCode !in 200..299)throw java.io.IOException("Feed HTTP "+connection.responseCode)
+       val xml=connection.inputStream.bufferedReader(Charsets.UTF_8).use{it.readText().take(2_000_000)}
+       val factory=javax.xml.parsers.DocumentBuilderFactory.newInstance()
+       try{factory.setFeature("http://apache.org/xml/features/disallow-doctype-decl",true);factory.setFeature("http://xml.org/sax/features/external-general-entities",false);factory.setFeature("http://xml.org/sax/features/external-parameter-entities",false);factory.isXIncludeAware=false;factory.isExpandEntityReferences=false}catch(_:Exception){}
+       val doc=factory.newDocumentBuilder().parse(org.xml.sax.InputSource(java.io.StringReader(xml)))
+       val nodes=doc.getElementsByTagName("item")
+       val list=if(nodes.length>0)nodes else doc.getElementsByTagName("entry")
+       for(i in 0 until minOf(list.length,12)){
+        val node=list.item(i)
+        fun field(tag:String)=node.childNodes.let{children->(0 until children.length).map{children.item(it)}.firstOrNull{it.nodeName.substringAfter(":").equals(tag,true)}?.textContent?.trim().orEmpty()}
+        val title=field("title").replace(Regex("\\s+")," ").take(180)
+        val rawLink=field("link")
+        val atomLink=if(rawLink.isBlank())(0 until node.childNodes.length).map{node.childNodes.item(it)}.firstOrNull{it.nodeName.substringAfter(":")=="link"}?.attributes?.getNamedItem("href")?.nodeValue.orEmpty() else rawLink
+        val parsed=android.net.Uri.parse(atomLink)
+        val valid=parsed.scheme=="https"&&(parsed.host?.endsWith("nasa.gov")==true||parsed.host?.endsWith("jpl.nasa.gov")==true)
+        val summary=field("description").ifBlank{field("summary")}.replace(Regex("<[^>]*>")," ").replace("&nbsp;"," ").replace("&amp;","&").replace(Regex("\\s+")," ").take(260)
+        if(title.isNotBlank()&&valid)stories.add(ScienceStory(title,atomLink,summary,field("pubDate").ifBlank{field("published")}.ifBlank{field("updated")},source))
+       }
+      }finally{connection.disconnect()}
+     }catch(_:Exception){failures++}
+    }
+    val unique=stories.distinctBy{it.link}.take(24)
+    runOnUiThread{
+     if(isFinishing)return@runOnUiThread
+     results.removeAllViews()
+     if(unique.isEmpty()){
+      status.text="COULD NOT LOAD • Check the TV internet connection and try again."
+      results.addView(label("No feed entries could be loaded. The source links below still open NASA directly.",13f,muted))
+     }else{
+      val now=java.text.SimpleDateFormat("dd MMM yyyy, hh:mm a",java.util.Locale.getDefault()).format(java.util.Date())
+      prefs.edit().putString("science_last_refresh",now).apply()
+      status.text="UPDATED $now  •  ${unique.size} STORIES"+if(failures>0)"  •  SOME FEEDS UNAVAILABLE" else "  •  ALL FEEDS RESPONDED"
+      unique.forEach{story->
+       card(story.title,story.summary.ifBlank{"Open the original NASA story to read the full report."}+"\n\n"+story.published+"\nSOURCE: "+story.source,"NASA UPDATE")
+       results.addView(button("READ ORIGINAL STORY  ↗"){try{startActivity(Intent(Intent.ACTION_VIEW,Uri.parse(story.link)))}catch(_:Exception){Toast.makeText(this,"No browser is available.",Toast.LENGTH_SHORT).show()}},LinearLayout.LayoutParams(-1,44).apply{bottomMargin=10})
+      }
+     }
+    }
+   }.start()
+  }
+  content.addView(button("↻  REFRESH NASA UPDATES",true){refresh()},LinearLayout.LayoutParams(-1,48).apply{bottomMargin=12})
+  section("OFFICIAL RESEARCH SOURCES")
+  content.addView(button("NASA SCIENCE  ↗"){startActivity(Intent(Intent.ACTION_VIEW,Uri.parse("https://science.nasa.gov/")))})
+  content.addView(button("NASA NEWS  ↗"){startActivity(Intent(Intent.ACTION_VIEW,Uri.parse("https://www.nasa.gov/news/")))})
+  content.addView(button("NASA JPL  ↗"){startActivity(Intent(Intent.ACTION_VIEW,Uri.parse("https://www.jpl.nasa.gov/news/")))})
+  card("EDITORIAL NOTE","J.A.R.V.I.S. MAX displays headlines and short feed summaries supplied by NASA/JPL. It links to original articles for full context. It is an automated feed reader, not a NASA service, and does not claim NASA endorsement.","TRANSPARENCY")
+  refresh()
+ }
+ private fun about(){
+  clear("ABOUT  /  THE CREATOR","A profile of the person and ideas behind this J.A.R.V.I.S. MAX workspace.")
+  card("THE CREATOR","A curious student creator who enjoys turning ideas into practical digital projects. Learning, experimenting and building are at the centre of this workspace.","PROFILE")
+  section("INTERESTS & CURIOSITY")
+  card("SCIENCE & SPACE","Exploring physics, mathematics, science discoveries, astronomy, planets, missions and the wider universe.","INTEREST")
+  card("CODING, AI & TECHNOLOGY","Interested in software, artificial intelligence, automation, useful websites and creating tools that solve real problems.","INTEREST")
+  card("ROBOTICS & MAKING","Enjoys planning hands-on builds, experimenting with components and learning how hardware and software work together.","INTEREST")
+  card("GAMES & CREATIVE WORK","Enjoys games, digital creativity, storytelling, video ideas and designing polished interfaces.","INTEREST")
+  section("PROJECTS & BUILDER MINDSET")
+  card("J.A.R.V.I.S. MAX","A personal Android TV workspace bringing study resources, games, Webverse discovery, device controls and a NASA-powered Science Research desk together.","PROJECT")
+  card("WEBVERSE","A growing directory concept for useful websites across learning, creative work, coding and everyday projects.","PROJECT")
+  card("ASTRA & ROVER-X","Ideas exploring personal AI assistance and a budget-friendly student robotics build.","PROJECT")
+  card("PROFILE PRIVACY","This page describes interests and projects shared in the project context. It leaves out private contact details, school information and other personal identifiers.","PRIVACY")
+ }
+
  private fun settings(){
   clear("SYSTEM SETTINGS","Personal controls for local search, saved Webverse data, voice privacy and connected features.")
   card("TV COMPATIBILITY","Targets Android TV and Google TV devices with Leanback launcher support and D-pad navigation, including compatible Xiaomi Mi TV models. Exact TV firmware and hardware still need physical testing.","ANDROID TV")
-  card("INTERFACE","V18.0 upgrades the Overview dashboard with tappable Study, Games and Device worlds, a quick-return Favourites strip, clearer TV focus states and updated workspace labels. Search stays on this device.")
+  card("INTERFACE","V19.0 upgrades the Overview dashboard with tappable Study, Games and Device worlds, a quick-return Favourites strip, clearer TV focus states and updated workspace labels. Search stays on this device.")
   card("LOCAL WEBVERSE DATA",savedUrls().size.toString()+" saved favourites • "+recentUrls().size.toString()+" recent destinations. This data stays in this app's local storage.","ON THIS DEVICE")
   card("VOICE PRIVACY","Microphone recognition runs only while the app is in the foreground and automatic listening is enabled. Pause it at any time from Voice. Android microphone permission is required.")
   card("SMART COMMAND SEARCH","Matches workspace names and the bundled catalogue locally. It is a lightweight search assistant, not a generative AI model; no cloud provider or API key is configured.")

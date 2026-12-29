@@ -1,13 +1,15 @@
-# J.A.R.V.I.S. MAX V18.0
+# J.A.R.V.I.S. MAX V19.0
 
-## V18.0 — Command Dashboard 2.0
+## V19.0 — Science Research & Creator About
 
-- Turned Study Lab, Play Arena and Device Hub into TV-focusable shortcuts that open their actual workspaces.
-- Added an Overview quick-return Favourites strip using the saved-resource collection already stored on the device.
-- Improved empty states, focus feedback, accessibility descriptions and visible V18 version labels.
-- Preserves V17 Games Library 2.0 and the permanent latest APK download address.
+- Added a dedicated Science Research page that fetches NASA Science, NASA News and NASA JPL RSS updates when opened, with manual refresh and links to original articles.
+- Added source attribution, feed availability status and privacy-conscious editorial notes. Live updates require internet access; no NASA API key is needed.
+- Added an About page describing the creator's shared interests and project themes without publishing private identifiers.
+- Added voice navigation for Science Research and About.
+- Updated Android version to 19.0.0 / versionCode 19.
+- Preserves V18 dashboard shortcuts and favourites, V17 Games Library 2.0 and the permanent latest APK URL.
 
-## V17.0 — Games Library 2.0 & Stable TV Download
+## V18.0 — Command Dashboard 2.0 — Games Library 2.0 & Stable TV Download
 
 - Reworked Games Library with multi-word, relevance-ranked search across titles, descriptions, genres and website addresses.
 - Added quick category filters, category counts, saved-game discovery and remembered category selection.
