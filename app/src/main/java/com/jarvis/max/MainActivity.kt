@@ -397,11 +397,31 @@ class MainActivity:Activity(){
   search.addTextChangedListener(object:TextWatcher{override fun beforeTextChanged(s:CharSequence?,st:Int,c:Int,a:Int){};override fun onTextChanged(s:CharSequence?,st:Int,b:Int,c:Int){renderGames(s.toString())};override fun afterTextChanged(e:Editable?){}})
   renderGames("")
  }
- private fun webverse(){
+  private fun relevanceScore(e:Entry,query:String):Int{
+  val q=query.trim().lowercase()
+  if(q.isBlank())return 0
+  val tokens=q.split(Regex("\\s+")).filter{it.isNotBlank()}
+  val name=e.name.lowercase();val category=e.category.lowercase();val description=e.description.lowercase();val url=e.url.lowercase()
+  val all="$name $category $description $url"
+  if(tokens.any{!all.contains(it)})return -1
+  var score=0
+  tokens.forEach{token->if(name.contains(token))score+=12;if(category.contains(token))score+=8;if(description.contains(token))score+=5;if(url.contains(token))score+=2}
+  if(name==q)score+=30 else if(name.startsWith(q))score+=18 else if(name.contains(q))score+=12
+  if(description.contains(q))score+=8
+  return score
+ }
+private fun webverse(){
   clear("WEBVERSE  /  DISCOVERY ENGINE","Discover resources by purpose, search by name or task, and keep useful destinations in Favourites and Recently Opened.")
   card("HOW TO USE WEBVERSE","Choose a collection on the left, search by a tool name or what you want to do, then open a site in your TV browser. Save useful sites to Favourites. Recently Opened shows the latest destinations launched from this app.","QUICK GUIDE")
-  val search=searchField("Try: learn maths, edit video, make thumbnails, coding, animation…")
-  content.addView(search,LinearLayout.LayoutParams(-1,48).apply{bottomMargin=10})
+  val search=searchField("Search by name, topic or task — e.g. make a thumbnail")
+  content.addView(search,LinearLayout.LayoutParams(-1,48).apply{bottomMargin=8})
+  val taskScroll=HorizontalScrollView(this).apply{isHorizontalScrollBarEnabled=false;overScrollMode=android.view.View.OVER_SCROLL_NEVER}
+  val taskRow=LinearLayout(this).apply{orientation=0}
+  listOf("Make a thumbnail" to "thumbnail","Edit a video" to "video","Create animation" to "animation","Learn coding" to "coding","Study science" to "science","Plan a business" to "business").forEach{(title,query)->
+   taskRow.addView(button(title){search.setText(query);search.setSelection(search.text.length)},LinearLayout.LayoutParams(-2,42).apply{rightMargin=7})
+  }
+  taskScroll.addView(taskRow)
+  content.addView(taskScroll,LinearLayout.LayoutParams(-1,48).apply{bottomMargin=10})
   val body=LinearLayout(this).apply{orientation=0}
   content.addView(body,LinearLayout.LayoutParams(-1,(resources.configuration.screenHeightDp-190).coerceAtLeast(360)))
   val categories=listOf("All Websites","Favourites","Recently Opened","Student Learning","Science & Experiments","Maths & Practice","Reading & English","Coding & AI","Design & Editing","Video & Editing","Thumbnails & Graphics","Script & Planning","Creator Tools","Business & Crafts","Geography & History","Games & Puzzles","Other Resources")
