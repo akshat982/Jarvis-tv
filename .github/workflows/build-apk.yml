@@ -86,3 +86,5 @@ jobs:
           name: jarvis-max-debug-apk
           path: app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
+
+# V25 validation: keep the study progress branch covered by the APK build workflow.
