@@ -436,12 +436,12 @@ private fun webverse(){
   taskScroll.addView(taskRow)
   content.addView(taskScroll,LinearLayout.LayoutParams(-1,48).apply{bottomMargin=6})
   var accessFilter="All Access"
-  var renderDirectory:(String)->Unit = {}
+  var renderDirectory:((String)->Unit)? = null
   val filterScroll=HorizontalScrollView(this).apply{isHorizontalScrollBarEnabled=false;overScrollMode=android.view.View.OVER_SCROLL_NEVER}
   val filterRow=LinearLayout(this).apply{orientation=0}
   val filterButtons=linkedMapOf<String,TextView>()
   listOf("All Access","Free","Free tier / varies").forEach{filter->
-   val chip=button(filter,filter==accessFilter){accessFilter=filter;filterButtons.forEach{(key,view)->view.background=box(if(key==accessFilter)Color.rgb(12,76,101) else Color.rgb(14,27,44))};renderDirectory(search.text.toString())}
+   val chip=button(filter,filter==accessFilter){accessFilter=filter;filterButtons.forEach{(key,view)->view.background=box(if(key==accessFilter)Color.rgb(12,76,101) else Color.rgb(14,27,44))};renderDirectory?.invoke(search.text.toString())}
    filterButtons[filter]=chip
    filterRow.addView(chip,LinearLayout.LayoutParams(-2,40).apply{rightMargin=7})
   }
@@ -496,8 +496,8 @@ private fun webverse(){
    if(ordered.isEmpty())results.addView(label("Nothing matched this collection. Try a broader search or another purpose.",14f,muted))
    ordered.forEach{entryCard(results,it)}
   }
-  search.addTextChangedListener(object:TextWatcher{override fun beforeTextChanged(s:CharSequence?,st:Int,c:Int,a:Int){};override fun onTextChanged(s:CharSequence?,st:Int,b:Int,c:Int){renderDirectory(s.toString())};override fun afterTextChanged(e:Editable?){}})
-  renderDirectory("")
+  search.addTextChangedListener(object:TextWatcher{override fun beforeTextChanged(s:CharSequence?,st:Int,c:Int,a:Int){};override fun onTextChanged(s:CharSequence?,st:Int,b:Int,c:Int){renderDirectory?.invoke(s.toString())};override fun afterTextChanged(e:Editable?){}})
+  renderDirectory?.invoke("")
  }
  private fun entryCard(parent:LinearLayout,e:Entry){
   val v=LinearLayout(this).apply{orientation=1;setPadding(16,14,16,14);background=box(Color.rgb(15,30,48));contentDescription=e.name+"; "+e.category+"; "+e.pricing}
