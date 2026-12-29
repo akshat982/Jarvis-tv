@@ -578,7 +578,7 @@ private fun webverse(){
  private fun settings(){
   clear("SYSTEM SETTINGS","Control the app's local features and understand their limits.")
   card("TV COMPATIBILITY","Targets Android TV and Google TV devices with Leanback launcher support and D-pad navigation, including compatible Xiaomi Mi TV models. Exact TV firmware and hardware still need testing.","ANDROID TV")
-  card("INTERFACE","V13.0 adds task shortcuts and relevance-ranked, multi-word Webverse search.")
+  card("INTERFACE","V13.0 remembers the last Webverse purpose collection selected on this device.")
   card("VOICE PRIVACY","Microphone recognition runs only while the app is in the foreground and automatic listening is enabled. Pause it at any time from Voice. Android microphone permission is required.")
   card("AI PROVIDER","No cloud AI provider or API key is configured in this build.")
   card("DEVICE REMOTE","Browser controllers work over the same trusted local Wi-Fi. They control J.A.R.V.I.S. only, not TV system functions.")
