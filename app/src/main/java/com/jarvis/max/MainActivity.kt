@@ -422,7 +422,7 @@ class MainActivity:Activity(){
     fun render(q:String){
    results.removeAllViews()
    val tokens=q.trim().lowercase().split(Regex("\\s+")).filter{it.isNotBlank()}
-   val found=entries.filter{it.category !in gameCategories&&it.category !in nonStudyCategories&&((group=="Saved Resources"&&it.url in savedUrls())||(group!="Saved Resources"&&(group=="All Subjects"||it.category in (categoryMap[group]?: emptyList()))))&&tokens.all{token->(it.name+" "+it.description+" "+it.category+" "+it.url).contains(token)}}
+   val found=entries.filter{it.category !in gameCategories&&it.category !in nonStudyCategories&&((group=="Saved Resources"&&it.url in savedUrls())||(group!="Saved Resources"&&(group=="All Subjects"||it.category in (categoryMap[group]?: emptyList()))))&&tokens.all{token->(it.name+" "+it.description+" "+it.category+" "+it.url).lowercase().contains(token)}}
    val ordered=if(tokens.isEmpty())found.sortedBy{it.name.lowercase()} else found.sortedByDescending{entry->tokens.sumOf{token->(if(entry.name.contains(token,true))12 else 0)+(if(entry.category.contains(token,true))8 else 0)+(if(entry.description.contains(token,true))4 else 0)+(if(entry.url.contains(token,true))1 else 0)}}
    results.addView(label(group.uppercase()+"  /  "+ordered.size+" RESOURCES",12f,cyan,true))
    results.addView(label(when(group){"All Subjects"->"Browse the full learning collection. Choose a subject to narrow the list.";"Saved Resources"->"Your saved study destinations on this device.";"Physics & Experiments"->"Explore science explainers, simulations and practical learning resources.";"AI & Robotics"->"Find coding documentation, AI learning tools and interactive experiments.";"Exam & Textbooks"->"Reference and textbook destinations. Check each site's syllabus and access terms.";else->"Subject resources selected from the Webverse catalogue."},10f,muted))
@@ -448,6 +448,7 @@ class MainActivity:Activity(){
     renderGames(search.text.toString())
    }
    quickButtons[group]=chip
+   chip.setOnFocusChangeListener{view,focused->view.background=box(if(focused)Color.rgb(18,94,121) else if(group==selected)Color.rgb(12,76,101) else Color.rgb(14,27,44))}
    quickRow.addView(chip,LinearLayout.LayoutParams(-2,42).apply{rightMargin=7})
   }
   quick.addView(quickRow)
@@ -484,6 +485,7 @@ class MainActivity:Activity(){
     renderGames(search.text.toString())
    }
    categoryButtons[group]=item
+   item.setOnFocusChangeListener{view,focused->view.background=box(if(focused)Color.rgb(18,94,121) else if(group==selected)Color.rgb(12,76,101) else Color.rgb(14,27,44))}
    side.addView(item,LinearLayout.LayoutParams(if(resources.configuration.screenWidthDp>=900)196 else 164,47).apply{bottomMargin=5})
   }
   val sideScroll=ScrollView(this).apply{isFocusable=false}
