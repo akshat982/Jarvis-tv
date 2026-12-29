@@ -47,7 +47,7 @@ class MainActivity:Activity(){
  private fun toggleSaved(url:String){val saved=savedUrls().toMutableSet();if(!saved.add(url))saved.remove(url);prefs.edit().putStringSet("saved_urls",saved).apply()}
  private fun recordOpened(e:Entry){val next=(listOf(e.url)+recentUrls().filterNot{it==e.url}).take(12);val a=JSONArray();next.forEach{a.put(it)};prefs.edit().putString("recent_urls",a.toString()).apply()}
  private fun openEntry(e:Entry){try{val uri=Uri.parse(e.url);if(uri.scheme !in listOf("https","http")||uri.host.isNullOrBlank())throw IllegalArgumentException("Invalid website address");startActivity(Intent(Intent.ACTION_VIEW,uri));recordOpened(e)}catch(_:Exception){Toast.makeText(this,"Could not open this website. Check the address or browser.",Toast.LENGTH_LONG).show()}}
- private val subjects=listOf("All Subjects","Saved Resources","Mathematics","Science","English","Social Studies","Computer Science","Geography","Books & Reading","Design & Making")
+ private val subjects=listOf("All Subjects","Saved Resources","Mathematics","Physics & Experiments","Science","English","Social Studies","Geography","Computer Science","AI & Robotics","Exam & Textbooks","Books & Reading","Design & Making")
  private val gameCategories=setOf("Games","Puzzle & Logic","Board & Strategy","Geography & Trivia","Word & Quiz","Casual & Arcade","Learning Games","Game Platforms")
  private val nonStudyCategories=setOf("Creator Tools","Business & Crafts")
  override fun onCreate(savedInstanceState:Bundle?){
@@ -326,8 +326,8 @@ class MainActivity:Activity(){
   val sideItems=LinearLayout(this).apply{orientation=1};subjects.forEach{g->sideItems.addView(button(g,g==group){study(g)},LinearLayout.LayoutParams(170,48).apply{bottomMargin=6})}
   val sideScroll=ScrollView(this);sideScroll.addView(sideItems);body.addView(sideScroll,LinearLayout.LayoutParams(182,-1))
   val results=scrollList(body)
-  val categoryMap=mapOf("Mathematics" to listOf("Maths"),"Science" to listOf("Science"),"English" to listOf("English"),"Social Studies" to listOf("History","Civics","Social Studies"),"Computer Science" to listOf("Coding"),"Geography" to listOf("Geography"),"Books & Reading" to listOf("Books"),"Design & Making" to listOf("Design"))
-  fun render(q:String){results.removeAllViews();val found=entries.filter{it.category !in gameCategories&&it.category !in nonStudyCategories&&((group=="Saved Resources"&&it.url in savedUrls())||(group!="Saved Resources"&&(group=="All Subjects"||it.category in (categoryMap[group]?: emptyList()))))&&(it.name.contains(q,true)||it.description.contains(q,true)||it.category.contains(q,true))};results.addView(label(group+"  •  "+found.size+" RESOURCES",12f,cyan,true));if(found.isEmpty())results.addView(label("No resources found yet. Try another subject or search.",14f,muted));found.forEach{entryCard(results,it)}}
+  val categoryMap=mapOf("Mathematics" to listOf("Maths"),"Physics & Experiments" to listOf("Science"),"Science" to listOf("Science"),"English" to listOf("English"),"Social Studies" to listOf("History","Civics","Social Studies"),"Computer Science" to listOf("Coding"),"AI & Robotics" to listOf("Coding","Science"),"Exam & Textbooks" to listOf("Study"),"Geography" to listOf("Geography"),"Books & Reading" to listOf("Books"),"Design & Making" to listOf("Design"))
+  fun render(q:String){results.removeAllViews();val found=entries.filter{it.category !in gameCategories&&it.category !in nonStudyCategories&&((group=="Saved Resources"&&it.url in savedUrls())||(group!="Saved Resources"&&(group=="All Subjects"||it.category in (categoryMap[group]?: emptyList()))))&&(it.name.contains(q,true)||it.description.contains(q,true)||it.category.contains(q,true)||it.url.contains(q,true))}.sortedBy{it.name.lowercase()};results.addView(label(group+"  •  "+found.size+" RESOURCES",12f,cyan,true));if(found.isEmpty())results.addView(label("No resources found yet. Try another subject or search.",14f,muted));found.forEach{entryCard(results,it)}}
   search.addTextChangedListener(object:TextWatcher{override fun beforeTextChanged(s:CharSequence?,st:Int,c:Int,a:Int){};override fun onTextChanged(s:CharSequence?,st:Int,b:Int,c:Int){render(s.toString())};override fun afterTextChanged(e:Editable?){}});render("")
  }
  private fun games(){
@@ -336,7 +336,7 @@ class MainActivity:Activity(){
   content.addView(search,LinearLayout.LayoutParams(-1,48).apply{bottomMargin=10})
   val body=LinearLayout(this).apply{orientation=0}
   content.addView(body,LinearLayout.LayoutParams(-1,(resources.configuration.screenHeightDp-220).coerceAtLeast(320)))
-  val categories=listOf("All Games","Saved Games","Puzzle & Logic","Board & Strategy","Geography & Trivia","Word & Quiz","Casual & Arcade","Learning Games","Game Platforms","Classic Games")
+  val categories=listOf("All Games","Saved Games","Puzzle & Logic","Board & Strategy","Geography & Trivia","Word & Quiz","Casual & Arcade","Learning Games","STEM & Learning","Game Platforms","Classic Games")
   var selected="All Games"
   var renderGames:(String)->Unit = {}
   val side=LinearLayout(this).apply{orientation=1}
@@ -350,6 +350,7 @@ class MainActivity:Activity(){
    val legacy=(e.name+" "+e.description).lowercase()
    return when(selected){
     "Classic Games"->listOf("chess","sudoku","minesweeper","2048","tetris","solitaire","checkers","mahjong","crossword").any{legacy.contains(it)}
+    "STEM & Learning"->e.category=="Learning Games"||listOf("science","space","nasa","math","learning").any{legacy.contains(it)}
     else->e.category.equals(selected,true)||(e.category=="Games"&&when(selected){
      "Puzzle & Logic"->listOf("puzzle","sudoku","minesweeper","nonogram","jigsaw","2048","logic","kakuro").any{legacy.contains(it)}
      "Board & Strategy"->listOf("chess","strategy","board","checkers","othello","reversi").any{legacy.contains(it)}
@@ -357,6 +358,7 @@ class MainActivity:Activity(){
      "Word & Quiz"->listOf("word","quiz","crossword","spelling","nerdle","mathler").any{legacy.contains(it)}
      "Casual & Arcade"->listOf("casual","arcade","gamepix","miniclip","2048","alchemy","tetris","dino").any{legacy.contains(it)}
      "Learning Games"->listOf("learning","math","educational","arcademics","coolmath","toy theater","abcya").any{legacy.contains(it)}
+     "STEM & Learning"->listOf("science","space","nasa","math","learning").any{legacy.contains(it)}
      "Game Platforms"->listOf("platform","itch.io","crazygames","poki","armor games","kongregate","y8","kizi","friv").any{legacy.contains(it)}
      else->false
     })}
@@ -379,7 +381,7 @@ class MainActivity:Activity(){
   content.addView(search,LinearLayout.LayoutParams(-1,48).apply{bottomMargin=10})
   val body=LinearLayout(this).apply{orientation=0}
   content.addView(body,LinearLayout.LayoutParams(-1,(resources.configuration.screenHeightDp-190).coerceAtLeast(360)))
-  val categories=listOf("All Websites","Favourites","Recently Opened","Student Learning","Science & Experiments","Maths & Practice","Reading & English","Coding & AI","Video & Editing","Thumbnails & Graphics","Script & Planning","Creator Tools","Business & Crafts","Geography & History","Games & Puzzles","Other Resources")
+  val categories=listOf("All Websites","Favourites","Recently Opened","Student Learning","Science & Experiments","Maths & Practice","Reading & English","Coding & AI","Design & Editing","Video & Editing","Thumbnails & Graphics","Script & Planning","Creator Tools","Business & Crafts","Geography & History","Games & Puzzles","Other Resources")
   var selected="All Websites"
   var renderDirectory:(String)->Unit = {}
   val side=LinearLayout(this).apply{orientation=1}
