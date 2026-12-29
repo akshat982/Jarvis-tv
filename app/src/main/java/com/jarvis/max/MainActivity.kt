@@ -453,7 +453,7 @@ private fun webverse(){
   var selected="All Websites"
   val side=LinearLayout(this).apply{orientation=1}
   side.addView(label("DISCOVER BY PURPOSE",10f,cyan,true),LinearLayout.LayoutParams(-1,34))
-  categories.forEach{c->side.addView(button(c,c==selected){selected=c;renderDirectory(search.text.toString())},LinearLayout.LayoutParams(if(resources.configuration.screenWidthDp>=900)190 else 158,48).apply{bottomMargin=5})}
+  categories.forEach{c->side.addView(button(c,c==selected){selected=c;renderDirectory?.invoke(search.text.toString())},LinearLayout.LayoutParams(if(resources.configuration.screenWidthDp>=900)190 else 158,48).apply{bottomMargin=5})}
   val sideScroll=ScrollView(this).apply{isFocusable=false}
   sideScroll.addView(side)
   body.addView(sideScroll,LinearLayout.LayoutParams(if(resources.configuration.screenWidthDp>=900)202 else 168,-1))
