@@ -199,7 +199,7 @@ class MainActivity:Activity(){
   top.addView(orb,LinearLayout.LayoutParams(55,55).apply{rightMargin=14})
   val brand=LinearLayout(this).apply{orientation=1}
   brand.addView(label("J.A.R.V.I.S.  /  MAX",25f,cyan,true))
-  brand.addView(label("V19.0  •  ANDROID TV + MULTI-DEVICE  •  LOCAL-FIRST",10f,muted,true))
+  brand.addView(label("V20.0  •  ANDROID TV + MULTI-DEVICE  •  LOCAL-FIRST",10f,muted,true))
   top.addView(brand,LinearLayout.LayoutParams(0,-2,1f))
   val status=LinearLayout(this).apply{orientation=0;gravity=Gravity.CENTER_VERTICAL;setPadding(12,8,14,8);background=box(Color.rgb(10,42,39))}
   status.addView(label("●",10f,Color.rgb(93,232,175),true))
@@ -689,7 +689,7 @@ private fun webverse(){
  }
  private fun command(){
   clear("COMMAND CENTRE","A live overview of app features, local library activity and connection status, with useful shortcuts.")
-  card("BUILD & VERSION","J.A.R.V.I.S. MAX V19.0 • Android TV / Google TV app • versionCode 19.","APPLICATION")
+  card("BUILD & VERSION","J.A.R.V.I.S. MAX V19.0 • Android TV / Google TV app • versionCode 20.","APPLICATION")
   card("WEBVERSE LIBRARY",entries.size.toString()+" bundled website destinations. Search, category filters, favourites and recent history are available. This is not yet a 2,000+ catalogue.","DIRECTORY")
   card("SAVED RESOURCES",savedUrls().size.toString()+" favourites stored locally on this TV. Open Webverse or Study Centre to manage them.","PERSONAL")
   card("RECENT DESTINATIONS",recentUrls().size.toString()+" recently opened websites stored locally.","HISTORY")
@@ -722,7 +722,7 @@ private fun webverse(){
     feeds.forEach{(source,url,host)->
      try{
       val connection=(java.net.URL(url).openConnection() as java.net.HttpURLConnection).apply{
-       requestMethod="GET";connectTimeout=9000;readTimeout=12000;setRequestProperty("User-Agent","JARVIS-MAX-ScienceResearch/19.0");setRequestProperty("Accept","application/rss+xml, application/atom+xml, application/xml, text/xml")
+       requestMethod="GET";connectTimeout=9000;readTimeout=12000;setRequestProperty("User-Agent","JARVIS-MAX-ScienceResearch/20.0");setRequestProperty("Accept","application/rss+xml, application/atom+xml, application/xml, text/xml")
       }
       try{
        if(connection.responseCode !in 200..299)throw java.io.IOException("Feed HTTP "+connection.responseCode)
@@ -759,13 +759,17 @@ private fun webverse(){
       status.text="UPDATED $now  •  ${unique.size} STORIES"+if(failures>0)"  •  SOME FEEDS UNAVAILABLE" else "  •  ALL FEEDS RESPONDED"
       unique.forEach{story->
        card(story.title,story.summary.ifBlank{"Open the original NASA story to read the full report."}+"\n\n"+story.published+"\nSOURCE: "+story.source,"NASA UPDATE")
-       results.addView(button("READ ORIGINAL STORY  ↗"){try{startActivity(Intent(Intent.ACTION_VIEW,Uri.parse(story.link)))}catch(_:Exception){Toast.makeText(this,"No browser is available.",Toast.LENGTH_SHORT).show()}},LinearLayout.LayoutParams(-1,44).apply{bottomMargin=10})
+       val actions=LinearLayout(this).apply{orientation=0}
+       actions.addView(button("READ STORY  ↗"){try{startActivity(Intent(Intent.ACTION_VIEW,Uri.parse(story.link)))}catch(_:Exception){Toast.makeText(this,"No browser is available.",Toast.LENGTH_SHORT).show()}},LinearLayout.LayoutParams(0,44,1f).apply{rightMargin=6})
+       actions.addView(button(if(isResearchSaved(story.link))"SAVED ✓" else "☆ SAVE"){saveResearch(story);Toast.makeText(this,if(isResearchSaved(story.link))"Research item saved on this TV." else "Saved.",Toast.LENGTH_SHORT).show();scienceResearch()},LinearLayout.LayoutParams(0,44,1f))
+       results.addView(actions,LinearLayout.LayoutParams(-1,44).apply{bottomMargin=10})
       }
      }
     }
    }.start()
   }
   content.addView(button("↻  REFRESH NASA UPDATES",true){refresh()},LinearLayout.LayoutParams(-1,48).apply{bottomMargin=12})
+  renderSavedResearch()
   section("OFFICIAL RESEARCH SOURCES")
   content.addView(button("NASA SCIENCE  ↗"){startActivity(Intent(Intent.ACTION_VIEW,Uri.parse("https://science.nasa.gov/")))})
   content.addView(button("NASA NEWS  ↗"){startActivity(Intent(Intent.ACTION_VIEW,Uri.parse("https://www.nasa.gov/news/")))})
@@ -773,6 +777,32 @@ private fun webverse(){
   card("EDITORIAL NOTE","J.A.R.V.I.S. MAX displays headlines and short feed summaries supplied by NASA/JPL. It links to original articles for full context. It is an automated feed reader, not a NASA service, and does not claim NASA endorsement.","TRANSPARENCY")
   refresh()
  }
+ private fun savedResearch():JSONArray=try{JSONArray(prefs.getString("saved_science_research","[]")?: "[]")}catch(_:Exception){JSONArray()}
+ private fun isResearchSaved(link:String):Boolean{val a=savedResearch();return (0 until a.length()).any{a.optJSONObject(it)?.optString("link")==link}}
+ private fun saveResearch(story:ScienceStory){
+  val a=savedResearch()
+  val index=(0 until a.length()).firstOrNull{a.optJSONObject(it)?.optString("link")==story.link}
+  if(index!=null){val rebuilt=JSONArray();for(i in 0 until a.length())if(i!=index)rebuilt.put(a.getJSONObject(i));prefs.edit().putString("saved_science_research",rebuilt.toString()).apply();return}
+  val item=org.json.JSONObject().put("title",story.title).put("link",story.link).put("summary",story.summary).put("published",story.published).put("source",story.source)
+  a.put(item);prefs.edit().putString("saved_science_research",a.toString()).apply()
+ }
+ private fun renderSavedResearch(){
+  section("MY SAVED RESEARCH  /  STORED ON THIS TV")
+  val items=savedResearch()
+  if(items.length()==0){card("YOUR READING LIST IS EMPTY","Use ☆ SAVE beside any NASA story to keep it here for later. Saved links remain on this device and open the original publisher page.","PERSONAL LIBRARY");return}
+  card("SAVED ITEMS",items.length().toString()+" NASA/JPL stories saved locally on this device.","PERSONAL LIBRARY")
+  for(i in 0 until items.length()){
+   val item=items.optJSONObject(i)?:continue
+   val title=item.optString("title","NASA research")
+   val link=item.optString("link","")
+   card(title,item.optString("summary","")+"\n\n"+item.optString("published","")+"\nSOURCE: "+item.optString("source","NASA"),"SAVED RESEARCH")
+   val actions=LinearLayout(this).apply{orientation=0}
+   actions.addView(button("OPEN ORIGINAL  ↗"){try{startActivity(Intent(Intent.ACTION_VIEW,Uri.parse(link)))}catch(_:Exception){Toast.makeText(this,"No browser is available.",Toast.LENGTH_SHORT).show()}},LinearLayout.LayoutParams(0,44,1f).apply{rightMargin=6})
+   actions.addView(button("REMOVE"){saveResearch(ScienceStory(title,link,"","",""));scienceResearch()},LinearLayout.LayoutParams(0,44,1f))
+   content.addView(actions,LinearLayout.LayoutParams(-1,44).apply{bottomMargin=9})
+  }
+ }
+
  private fun about(){
   clear("ABOUT  /  THE CREATOR","A profile of the person and ideas behind this J.A.R.V.I.S. MAX workspace.")
   card("THE CREATOR","A curious student creator who enjoys turning ideas into practical digital projects. Learning, experimenting and building are at the centre of this workspace.","PROFILE")
@@ -791,7 +821,7 @@ private fun webverse(){
  private fun settings(){
   clear("SYSTEM SETTINGS","Personal controls for local search, saved Webverse data, voice privacy and connected features.")
   card("TV COMPATIBILITY","Targets Android TV and Google TV devices with Leanback launcher support and D-pad navigation, including compatible Xiaomi Mi TV models. Exact TV firmware and hardware still need physical testing.","ANDROID TV")
-  card("INTERFACE","V19.0 upgrades the Overview dashboard with tappable Study, Games and Device worlds, a quick-return Favourites strip, clearer TV focus states and updated workspace labels. Search stays on this device.")
+  card("INTERFACE","V20.0 adds a locally stored Science Research reading list with save, open and remove actions, alongside the V19 live NASA feeds and creator About page.")
   card("LOCAL WEBVERSE DATA",savedUrls().size.toString()+" saved favourites • "+recentUrls().size.toString()+" recent destinations. This data stays in this app's local storage.","ON THIS DEVICE")
   card("VOICE PRIVACY","Microphone recognition runs only while the app is in the foreground and automatic listening is enabled. Pause it at any time from Voice. Android microphone permission is required.")
   card("SMART COMMAND SEARCH","Matches workspace names and the bundled catalogue locally. It is a lightweight search assistant, not a generative AI model; no cloud provider or API key is configured.")
