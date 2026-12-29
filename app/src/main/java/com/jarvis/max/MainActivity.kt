@@ -437,6 +437,7 @@ class MainActivity:Activity(){
   val search=searchField("Search games — e.g. chess, space puzzle, geography quiz")
   content.addView(search,LinearLayout.LayoutParams(-1,48).apply{bottomMargin=9})
   val categories=listOf("All Games","Saved Games","Puzzle & Logic","Board & Strategy","Geography & Trivia","Word & Quiz","Casual & Arcade","Learning Games","STEM & Learning","Game Platforms","Classic Games")
+  var renderGames:(String)->Unit = {}
   var selected=prefs.getString("games_category","All Games")?.takeIf{it in categories} ?: "All Games"
   val quick=HorizontalScrollView(this).apply{isHorizontalScrollBarEnabled=false;overScrollMode=android.view.View.OVER_SCROLL_NEVER}
   val quickRow=LinearLayout(this).apply{orientation=0}
@@ -486,7 +487,6 @@ class MainActivity:Activity(){
   val sideScroll=ScrollView(this).apply{isFocusable=false}
   sideScroll.addView(side)
   body.addView(sideScroll,LinearLayout.LayoutParams(if(resources.configuration.screenWidthDp>=900)210 else 176,-1))
-  var renderGames:(String)->Unit = {}
   renderGames = { raw ->
    val q=raw.trim().lowercase()
    val tokens=q.split(Regex("\\s+")).filter{it.isNotBlank()}
@@ -687,8 +687,8 @@ private fun webverse(){
   card("LOCAL WEBVERSE DATA",savedUrls().size.toString()+" saved favourites • "+recentUrls().size.toString()+" recent destinations. This data stays in this app's local storage.","ON THIS DEVICE")
   card("VOICE PRIVACY","Microphone recognition runs only while the app is in the foreground and automatic listening is enabled. Pause it at any time from Voice. Android microphone permission is required.")
   card("SMART COMMAND SEARCH","Matches workspace names and the bundled catalogue locally. It is a lightweight search assistant, not a generative AI model; no cloud provider or API key is configured.")
-  card("DIRECT TV DOWNLOAD","Open the public GitHub Releases page in a browser on your Android TV / Google TV. Choose the latest J.A.R.V.I.S. MAX APK, download it, then open it from Downloads to install. USB is not required when the TV browser and installer support APK downloads.")
-  content.addView(button("OPEN TV APK DOWNLOAD PAGE"){try{startActivity(Intent(Intent.ACTION_VIEW,Uri.parse("https://github.com/akshat982/Jarvis-tv/releases/latest")))}catch(_:Exception){Toast.makeText(this,"No compatible browser is available on this TV.",Toast.LENGTH_LONG).show()}})
+  card("PERMANENT TV APK DOWNLOAD","This direct address always points to the newest published J.A.R.V.I.S. MAX release: https://github.com/akshat982/Jarvis-tv/releases/latest/download/JARVIS-MAX-latest.apk. The same link is kept for V17, V18, V19, V20 and later versions.","STABLE LINK")
+  content.addView(button("DOWNLOAD LATEST TV APK"){try{startActivity(Intent(Intent.ACTION_VIEW,Uri.parse("https://github.com/akshat982/Jarvis-tv/releases/latest/download/JARVIS-MAX-latest.apk")))}catch(_:Exception){Toast.makeText(this,"No compatible browser is available on this TV.",Toast.LENGTH_LONG).show()}})
     card("DEVICE REMOTE","Browser controllers work over the same trusted local Wi-Fi. They control J.A.R.V.I.S. only, not TV system functions.")
   content.addView(button(if(voiceEnabled)"PAUSE VOICE ASSISTANT" else "ENABLE VOICE ASSISTANT"){toggleVoice();settings()})
   content.addView(button("CLEAR WEBVERSE FAVOURITES & HISTORY"){
