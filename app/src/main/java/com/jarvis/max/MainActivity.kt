@@ -756,7 +756,7 @@ private fun webverse(){
      }else{
       val now=java.text.SimpleDateFormat("dd MMM yyyy, hh:mm a",java.util.Locale.getDefault()).format(java.util.Date())
       prefs.edit().putString("science_last_refresh",now).apply()
-      status.text="UPDATED $now  •  \${unique.size} STORIES"+if(failures>0)"  •  SOME FEEDS UNAVAILABLE" else "  •  ALL FEEDS RESPONDED"
+      status.text="UPDATED $now  •  ${unique.size} STORIES"+if(failures>0)"  •  SOME FEEDS UNAVAILABLE" else "  •  ALL FEEDS RESPONDED"
       unique.forEach{story->
        card(story.title,story.summary.ifBlank{"Open the original NASA story to read the full report."}+"\n\n"+story.published+"\nSOURCE: "+story.source,"NASA UPDATE")
        results.addView(button("READ ORIGINAL STORY  ↗"){try{startActivity(Intent(Intent.ACTION_VIEW,Uri.parse(story.link)))}catch(_:Exception){Toast.makeText(this,"No browser is available.",Toast.LENGTH_SHORT).show()}},LinearLayout.LayoutParams(-1,44).apply{bottomMargin=10})
