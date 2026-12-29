@@ -1,6 +1,12 @@
-# J.A.R.V.I.S. MAX V7.0
+# J.A.R.V.I.S. MAX V8.0
 
 A TV-first Kotlin Android app with a mixed study, gaming and device dashboard, a contextual Command Centre, foreground voice navigation and a responsive multi-device browser remote.
+
+## V8.0 highlights
+
+- Premium information cards with accent rails, clearer title hierarchy and category chips.
+- Responsive Overview world cards and quick-launch grid for wide TV, medium and narrow displays.
+- Android app version 8.0.0.
 
 ## V7.0 highlights
 
