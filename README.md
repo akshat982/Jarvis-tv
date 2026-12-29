@@ -1,4 +1,14 @@
-# J.A.R.V.I.S. MAX V22.0
+# J.A.R.V.I.S. MAX V23.0
+
+## V23.0 — Update Centre
+
+- Checks the public GitHub Releases feed when the app opens and can show a notification when a newer version is available.
+- Adds a manual Check for Updates action in Settings.
+- Opens the stable latest-APK download address when the user chooses to update.
+- Android displays its normal installation confirmation; ordinary apps cannot silently install APK updates.
+- In-place updates require the new APK to use the same signing certificate as the installed app. The current CI debug signing setup is not yet a guaranteed persistent signer; see the release notes before relying on seamless updates.
+- Updated Android version to 23.0.0 / versionCode 23.
+
 
 ## V22.0 — Study Plan & Learning Progress
 
