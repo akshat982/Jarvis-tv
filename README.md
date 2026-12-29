@@ -1,4 +1,11 @@
-# J.A.R.V.I.S. MAX V17.0
+# J.A.R.V.I.S. MAX V18.0
+
+## V18.0 — Command Dashboard 2.0
+
+- Turned Study Lab, Play Arena and Device Hub into TV-focusable shortcuts that open their actual workspaces.
+- Added an Overview quick-return Favourites strip using the saved-resource collection already stored on the device.
+- Improved empty states, focus feedback, accessibility descriptions and visible V18 version labels.
+- Preserves V17 Games Library 2.0 and the permanent latest APK download address.
 
 ## V17.0 — Games Library 2.0 & Stable TV Download
 
