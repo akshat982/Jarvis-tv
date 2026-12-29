@@ -1,4 +1,10 @@
-# J.A.R.V.I.S. MAX V12.0
+# J.A.R.V.I.S. MAX V13.0
+
+## V13.0 highlights
+
+- Webverse remembers the last purpose collection selected on this device and restores it when reopened.
+- The saved collection is validated against the current collection list; unknown or outdated values safely fall back to All Websites.
+- Updated visible build labels and Android version to 13.0.0.
 
 ## V12.0 highlights
 
