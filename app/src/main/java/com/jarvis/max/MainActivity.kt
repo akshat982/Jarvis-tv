@@ -434,9 +434,20 @@ private fun webverse(){
    taskRow.addView(button(title){search.setText(query);search.setSelection(search.text.length)},LinearLayout.LayoutParams(-2,42).apply{rightMargin=7})
   }
   taskScroll.addView(taskRow)
-  content.addView(taskScroll,LinearLayout.LayoutParams(-1,48).apply{bottomMargin=10})
+  content.addView(taskScroll,LinearLayout.LayoutParams(-1,48).apply{bottomMargin=6})
+  var accessFilter="All Access"
+  val filterScroll=HorizontalScrollView(this).apply{isHorizontalScrollBarEnabled=false;overScrollMode=android.view.View.OVER_SCROLL_NEVER}
+  val filterRow=LinearLayout(this).apply{orientation=0}
+  val filterButtons=linkedMapOf<String,TextView>()
+  listOf("All Access","Free","Free tier / varies").forEach{filter->
+   val chip=button(filter,filter==accessFilter){accessFilter=filter;filterButtons.forEach{(key,view)->view.background=box(if(key==accessFilter)Color.rgb(12,76,101) else Color.rgb(14,27,44))};renderDirectory(search.text.toString())}
+   filterButtons[filter]=chip
+   filterRow.addView(chip,LinearLayout.LayoutParams(-2,40).apply{rightMargin=7})
+  }
+  filterScroll.addView(filterRow)
+  content.addView(filterScroll,LinearLayout.LayoutParams(-1,44).apply{bottomMargin=8})
   val body=LinearLayout(this).apply{orientation=0}
-  content.addView(body,LinearLayout.LayoutParams(-1,(resources.configuration.screenHeightDp-190).coerceAtLeast(360)))
+  content.addView(body,LinearLayout.LayoutParams(-1,(resources.configuration.screenHeightDp-235).coerceAtLeast(320)))
   val categories=listOf("All Websites","Favourites","Recently Opened","Student Learning","Science & Experiments","Maths & Practice","Reading & English","Coding & AI","Design & Editing","Video & Editing","Thumbnails & Graphics","Script & Planning","Creator Tools","Business & Crafts","Geography & History","Games & Puzzles","Other Resources")
   var selected="All Websites"
   var renderDirectory:(String)->Unit = {}
@@ -472,9 +483,9 @@ private fun webverse(){
   }
   renderDirectory = { q ->
    results.removeAllViews()
-   val found=entries.filter{belongs(it,selected)&&(q.isBlank()||relevanceScore(it,q)>=0)}
+   val found=entries.filter{belongs(it,selected)&&(q.isBlank()||relevanceScore(it,q)>=0)&&(accessFilter=="All Access"||(accessFilter=="Free"&&it.pricing.equals("Free",true))||(accessFilter=="Free tier / varies"&&!it.pricing.equals("Free",true)))}
    val ordered=when{selected=="Recently Opened"->found.sortedBy{val i=recentUrls().indexOf(it.url);if(i<0)Int.MAX_VALUE else i};q.isNotBlank()->found.sortedByDescending{relevanceScore(it,q)};else->found.sortedBy{it.name.lowercase()}}
-   results.addView(label(ordered.size.toString()+" DESTINATIONS  •  "+selected.uppercase(),12f,cyan,true))
+   results.addView(label(ordered.size.toString()+" MATCHING DESTINATIONS  •  "+selected.uppercase()+"  •  "+accessFilter.uppercase(),12f,cyan,true))
    results.addView(label(when(selected){
     "Favourites"->"Your saved destinations on this device."
     "Recently Opened"->"Latest websites opened from J.A.R.V.I.S. MAX."
