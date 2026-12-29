@@ -233,7 +233,14 @@ class MainActivity:Activity(){
  private fun clear(t:String,sub:String){content.removeAllViews();content.addView(label(t,23f,Color.WHITE,true));content.addView(label(sub,12f,muted),LinearLayout.LayoutParams(-1,-2).apply{bottomMargin=15})}
  private fun section(s:String){content.addView(label(s.uppercase(),11f,cyan,true),LinearLayout.LayoutParams(-1,-2).apply{topMargin=10;bottomMargin=8})}
  private fun card(t:String,d:String,tag:String=""){val v=LinearLayout(this).apply{orientation=1;setPadding(18,15,18,15);background=box(Color.rgb(14,31,49))};val row=LinearLayout(this).apply{orientation=0;gravity=Gravity.CENTER_VERTICAL};row.addView(label(t,16f,cyan,true),LinearLayout.LayoutParams(0,-2,1f));if(tag.isNotEmpty())row.addView(label(tag.uppercase(),9f,Color.rgb(139,224,197),true));v.addView(row);v.addView(label(d,12f,muted),LinearLayout.LayoutParams(-1,-2).apply{topMargin=7});content.addView(v,LinearLayout.LayoutParams(-1,-2).apply{bottomMargin=10})}
- private fun scrollList(parent:LinearLayout):LinearLayout{val l=LinearLayout(this).apply{orientation=1};val sc=ScrollView(this).apply{isFillViewport=true;isNestedScrollingEnabled=true;overScrollMode=ScrollView.OVER_SCROLL_IF_CONTENT_SCROLLS};sc.addView(l,FrameLayout.LayoutParams(-1,-2));parent.addView(sc,LinearLayout.LayoutParams(-1,0,1f));return l}
+ private fun scrollList(parent:LinearLayout):LinearLayout{
+  val l=LinearLayout(this).apply{orientation=1}
+  val sc=ScrollView(this).apply{isFillViewport=true;isNestedScrollingEnabled=true;overScrollMode=ScrollView.OVER_SCROLL_IF_CONTENT_SCROLLS}
+  sc.addView(l,FrameLayout.LayoutParams(-1,-2))
+  val lp=if(parent.orientation==LinearLayout.HORIZONTAL)LinearLayout.LayoutParams(0,-1,1f)else LinearLayout.LayoutParams(-1,0,1f)
+  parent.addView(sc,lp)
+  return l
+ }
  private fun home(){
   clear("OVERVIEW  /  YOUR COMMAND SPACE","A combined learning, gaming and connected-device hub. Pick a workspace or jump straight into a module.")
   val hero=LinearLayout(this).apply{
