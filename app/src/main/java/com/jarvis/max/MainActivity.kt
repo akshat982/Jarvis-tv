@@ -441,11 +441,14 @@ class MainActivity:Activity(){
   var selected=prefs.getString("games_category","All Games")?.takeIf{it in categories} ?: "All Games"
   val quick=HorizontalScrollView(this).apply{isHorizontalScrollBarEnabled=false;overScrollMode=android.view.View.OVER_SCROLL_NEVER}
   val quickRow=LinearLayout(this).apply{orientation=0}
+  val quickButtons=linkedMapOf<String,TextView>()
   listOf("All Games","Saved Games","STEM & Learning","Classic Games").forEach{group->
-   quickRow.addView(button(group,group==selected){
+   val chip=button(group,group==selected){
     selected=group;prefs.edit().putString("games_category",selected).apply()
     renderGames(search.text.toString())
-   },LinearLayout.LayoutParams(-2,42).apply{rightMargin=7})
+   }
+   quickButtons[group]=chip
+   quickRow.addView(chip,LinearLayout.LayoutParams(-2,42).apply{rightMargin=7})
   }
   quick.addView(quickRow)
   content.addView(quick,LinearLayout.LayoutParams(-1,48).apply{bottomMargin=8})
@@ -454,7 +457,6 @@ class MainActivity:Activity(){
   val side=LinearLayout(this).apply{orientation=1}
   side.addView(label("EXPLORE BY TYPE",10f,cyan,true),LinearLayout.LayoutParams(-1,30))
   val categoryButtons=linkedMapOf<String,TextView>()
-  val results=scrollList(body)
   fun belongs(e:Entry,group:String):Boolean{
    val legacy=(e.name+" "+e.description+" "+e.category+" "+e.url).lowercase()
    return when(group){
@@ -487,6 +489,7 @@ class MainActivity:Activity(){
   val sideScroll=ScrollView(this).apply{isFocusable=false}
   sideScroll.addView(side)
   body.addView(sideScroll,LinearLayout.LayoutParams(if(resources.configuration.screenWidthDp>=900)210 else 176,-1))
+  val results=scrollList(body)
   renderGames = { raw ->
    val q=raw.trim().lowercase()
    val tokens=q.split(Regex("\\s+")).filter{it.isNotBlank()}
@@ -501,6 +504,7 @@ class MainActivity:Activity(){
    val ordered=if(tokens.isEmpty())found.sortedBy{it.name.lowercase()} else found.sortedWith(compareByDescending<Entry>{score(it)}.thenBy{it.name.lowercase()})
    results.removeAllViews()
    categoryButtons.forEach{(group,view)->view.background=box(if(group==selected)Color.rgb(12,76,101) else Color.rgb(14,27,44))}
+   quickButtons.forEach{(group,view)->view.background=box(if(group==selected)Color.rgb(12,76,101) else Color.rgb(14,27,44))}
    results.addView(label(ordered.size.toString()+" MATCHING GAMES  •  "+selected.uppercase(),12f,cyan,true))
    results.addView(label("Search checks every word across game names, descriptions, genres and website addresses. Saved Games is stored locally on this TV.",10f,muted),LinearLayout.LayoutParams(-1,-2).apply{bottomMargin=8})
    if(ordered.isEmpty()){
