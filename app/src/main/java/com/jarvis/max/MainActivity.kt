@@ -34,6 +34,7 @@ class MainActivity:Activity(){
  private var server:RemoteServer?=null; private var code=""
  private var voiceEnabled=true
  private var voiceListening=false
+ private var appActive=false
  private var speechRecognizer:SpeechRecognizer?=null
  private var voiceStatusText:TextView?=null
  private val voiceHandler=Handler(Looper.getMainLooper())
@@ -57,8 +58,8 @@ class MainActivity:Activity(){
    requestPermissions(arrayOf(android.Manifest.permission.RECORD_AUDIO),90)
   }
  }
- override fun onResume(){super.onResume();if(voiceEnabled)startVoiceLoop()}
- override fun onPause(){stopVoiceLoop();super.onPause()}
+ override fun onResume(){super.onResume();appActive=true;if(voiceEnabled)startVoiceLoop()}
+ override fun onPause(){appActive=false;stopVoiceLoop();super.onPause()}
  override fun onDestroy(){stopVoiceLoop();speechRecognizer?.destroy();speechRecognizer=null;server?.stopServer();server=null;super.onDestroy()}
  private fun hasMicPermission():Boolean=android.os.Build.VERSION.SDK_INT<23||checkSelfPermission(android.Manifest.permission.RECORD_AUDIO)==PackageManager.PERMISSION_GRANTED
  override fun onRequestPermissionsResult(requestCode:Int,permissions:Array<out String>,grantResults:IntArray){
@@ -73,6 +74,95 @@ class MainActivity:Activity(){
   voiceHandler.removeCallbacks(voiceRestart)
   voiceListening=false
   try{speechRecognizer?.cancel()}catch(_:Exception){}
+ }
+ private fun queueVoiceRestart(delay:Long=900L){
+  voiceHandler.removeCallbacks(voiceRestart)
+  if(voiceEnabled&&appActive)voiceHandler.postDelayed(voiceRestart,delay)
+ }
+ private fun startVoiceLoop(){
+  if(!voiceEnabled||!appActive||isFinishing||!hasMicPermission())return
+  if(voiceListening)return
+  if(!SpeechRecognizer.isRecognitionAvailable(this)){
+   setVoiceStatus("VOICE UNAVAILABLE • No compatible speech-recognition service is available on this TV.")
+   return
+  }
+  try{
+   if(speechRecognizer==null){
+    speechRecognizer=SpeechRecognizer.createSpeechRecognizer(this).also{recognizer->
+     recognizer.setRecognitionListener(object:RecognitionListener{
+      override fun onReadyForSpeech(params:Bundle?){voiceListening=true;setVoiceStatus("● LISTENING • Say a section name or command.")}
+      override fun onBeginningOfSpeech(){setVoiceStatus("● HEARING YOU • Listening for a command.")}
+      override fun onRmsChanged(rmsdB:Float){}
+      override fun onBufferReceived(buffer:ByteArray?){}
+      override fun onEndOfSpeech(){setVoiceStatus("PROCESSING • Checking your command…")}
+      override fun onError(error:Int){
+       voiceListening=false
+       if(error==SpeechRecognizer.ERROR_INSUFFICIENT_PERMISSIONS){
+        voiceEnabled=false;prefs.edit().putBoolean("voice_enabled",false).apply()
+        setVoiceStatus("MICROPHONE PERMISSION REQUIRED • Enable it in Android app settings.")
+       }else{
+        setVoiceStatus("VOICE READY • Reconnecting to speech service…")
+        queueVoiceRestart(if(error==SpeechRecognizer.ERROR_RECOGNIZER_BUSY)1400L else 1000L)
+       }
+      }
+      override fun onResults(results:Bundle?){
+       voiceListening=false
+       val phrase=results?.getStringArrayList(SpeechRecognizer.RESULTS_RECOGNITION)?.firstOrNull().orEmpty()
+       if(phrase.isNotBlank())handleVoicePhrase(phrase)
+       queueVoiceRestart()
+      }
+      override fun onPartialResults(partialResults:Bundle?){}
+      override fun onEvent(eventType:Int,params:Bundle?){}
+     })
+    }
+   }
+   val intent=Intent(RecognizerIntent.ACTION_RECOGNIZE_SPEECH).apply{
+    putExtra(RecognizerIntent.EXTRA_LANGUAGE_MODEL,RecognizerIntent.LANGUAGE_MODEL_FREE_FORM)
+    putExtra(RecognizerIntent.EXTRA_PARTIAL_RESULTS,false)
+    putExtra(RecognizerIntent.EXTRA_MAX_RESULTS,3)
+    putExtra(RecognizerIntent.EXTRA_CALLING_PACKAGE,packageName)
+   }
+   setVoiceStatus("VOICE STARTING • Waiting for microphone…")
+   speechRecognizer?.startListening(intent)
+   voiceListening=true
+  }catch(_:Exception){
+   voiceListening=false
+   setVoiceStatus("VOICE SERVICE ERROR • Check microphone permission and speech services.")
+   queueVoiceRestart(1800L)
+  }
+ }
+ private fun handleVoicePhrase(phrase:String){
+  val spoken=phrase.lowercase().trim()
+  val target=when{
+   "stop listening" in spoken||"pause voice" in spoken||"mute voice" in spoken->"PAUSE"
+   "start listening" in spoken||"resume voice" in spoken->"RESUME"
+   "study" in spoken||"learning" in spoken->"STUDY"
+   "game" in spoken||"play area" in spoken->"GAMES"
+   "webverse" in spoken||"web verse" in spoken||"website" in spoken->"WEBVERSE"
+   "device remote" in spoken||"remote" in spoken->"REMOTE"
+   "voice" in spoken||"microphone" in spoken->"VOICE"
+   "command deck" in spoken||"command centre" in spoken||"command center" in spoken->"COMMAND"
+   "setting" in spoken->"SETTINGS"
+   "overview" in spoken||"home" in spoken||"dashboard" in spoken->"HOME"
+   "back" in spoken->"BACK"
+   else->""
+  }
+  when(target){
+   "PAUSE"->{voiceEnabled=false;prefs.edit().putBoolean("voice_enabled",false).apply();stopVoiceLoop();setVoiceStatus("VOICE PAUSED • Microphone listening is off.")}
+   "RESUME"->{voiceEnabled=true;prefs.edit().putBoolean("voice_enabled",true).apply();setVoiceStatus("VOICE STARTING…");startVoiceLoop()}
+   ""->setVoiceStatus("DID NOT MATCH • Heard: "+phrase.take(70)+". Try “open Study Centre” or “open Games”.")
+   else->{setVoiceStatus("COMMAND • "+phrase.take(70));open(target)}
+  }
+ }
+ private fun toggleVoice(){
+  if(voiceEnabled){
+   voiceEnabled=false;prefs.edit().putBoolean("voice_enabled",false).apply();stopVoiceLoop()
+   setVoiceStatus("VOICE PAUSED • Microphone listening is off.")
+  }else{
+   voiceEnabled=true;prefs.edit().putBoolean("voice_enabled",true).apply()
+   if(!hasMicPermission()&&android.os.Build.VERSION.SDK_INT>=23)requestPermissions(arrayOf(android.Manifest.permission.RECORD_AUDIO),90)
+   else startVoiceLoop()
+  }
  }
  private fun box(c:Int=card)=GradientDrawable(GradientDrawable.Orientation.TL_BR,intArrayOf(c,Color.rgb(maxOf(0,Color.red(c)-5),maxOf(0,Color.green(c)-7),maxOf(0,Color.blue(c)-9)))).apply{cornerRadius=22f;setStroke(1,Color.argb(48,100,210,240))}
  private fun label(s:String,n:Float=14f,c:Int=Color.WHITE,b:Boolean=false)=TextView(this).apply{text=s;textSize=n;setTextColor(c);if(b)typeface=Typeface.DEFAULT_BOLD;setPadding(0,3,0,3);includeFontPadding=true}
@@ -335,20 +425,57 @@ class MainActivity:Activity(){
   parent.addView(v,LinearLayout.LayoutParams(-1,-2).apply{bottomMargin=9})
  }
  private fun remote(){
-  clear("REALME PAD REMOTE","Pair your tablet and use it as a wireless J.A.R.V.I.S. section controller.")
+  clear("DEVICE REMOTE","Use a phone, tablet, laptop or other browser-enabled device as a wireless controller for J.A.R.V.I.S. MAX.")
   if(server==null){code=java.security.SecureRandom().nextInt(900000).plus(100000).toString();server=RemoteServer(code){action,x,y->runOnUiThread{if(action in setOf("HOME","STUDY","GAMES","WEBVERSE","REMOTE","VOICE","COMMAND","SETTINGS","BACK"))open(action)else remoteInput(action,x,y)}};if(server?.start()!=true){server=null;card("REMOTE UNAVAILABLE","The local server could not start. Check that Wi-Fi is enabled and retry.","ERROR");content.addView(button("RETRY CONNECTION"){remote()});return}}
   val address="http://"+RemoteServer.ip()+":8765/"
-  card("1  •  OPEN THIS ADDRESS",address,"LOCAL WI-FI")
-  card("2  •  PAIRING CODE",code,"PRIVATE CODE")
-  card("3  •  CONNECT","Connect your Realme Pad to the same home Wi-Fi. Open the address in Chrome and enter the six-digit code.","PAIRING")
-  card("AVAILABLE CONTROLS","Open Overview, Study Centre, Games Library, Webverse, Voice, Command Centre and Settings from the tablet.","APP NAVIGATION")
-  card("SECURITY & LIMITS","This local HTTP test remote accepts only fixed J.A.R.V.I.S. section commands. Use trusted home Wi-Fi only. Do not share the pairing code or expose port 8765 to the internet. It does not control TV volume, channels or other Sony system features.","IMPORTANT")
+  card("01  •  OPEN ON ANY DEVICE",address,"LOCAL NETWORK")
+  content.addView(button("COPY ADDRESS"){try{(getSystemService(CLIPBOARD_SERVICE) as android.content.ClipboardManager).setPrimaryClip(android.content.ClipData.newPlainText("J.A.R.V.I.S. Device Remote",address));Toast.makeText(this,"Remote address copied",Toast.LENGTH_SHORT).show()}catch(_:Exception){Toast.makeText(this,"Could not copy address",Toast.LENGTH_SHORT).show()}},true)
+  card("02  •  PAIRING CODE",code,"PRIVATE • SIX DIGITS")
+  card("03  •  CONNECT","Keep this app open on the TV. Connect the other device to the same Wi-Fi, open Chrome, Safari or Edge and type the address above. Enter the six-digit code on the remote page.","START HERE")
+  card("SUPPORTED CONTROLLERS","Phones • tablets • laptops • desktop computers • any device with a modern web browser and access to the same local Wi-Fi.","MULTI-DEVICE")
+  card("WHAT IT CONTROLS","Navigate J.A.R.V.I.S. sections, use the directional pad, select focused tiles and use the touchpad pointer where the TV supports pointer input.","IN-APP CONTROL")
+  card("IMPORTANT LIMITS","This is not a universal TV remote. It controls the J.A.R.V.I.S. app only, not TV power, volume, channels or other apps. The TV and controller must be on the same trusted Wi-Fi. Do not expose port 8765 to the internet.","LOCAL NETWORK")
   content.addView(button("REVOKE CODE & STOP REMOTE"){server?.stopServer();server=null;code="";remote()})
  }
- private fun voice(){clear("VOICE INTERFACE","Push-to-talk navigation. Speech service availability depends on the TV.");card("SUPPORTED COMMANDS","Try saying: home, study, games, webverse, remote or settings.");content.addView(button("◉   START LISTENING"){try{val i=Intent("android.speech.action.RECOGNIZE_SPEECH").putExtra("android.speech.extra.LANGUAGE_MODEL","free_form").putExtra("android.speech.extra.PROMPT","Say a JARVIS section command");startActivityForResult(i,41)}catch(_:Exception){Toast.makeText(this,"Speech recognition unavailable",Toast.LENGTH_LONG).show()}})}
- @Deprecated("Legacy result API retained for broad Android compatibility.")
- override fun onActivityResult(requestCode:Int,resultCode:Int,data:Intent?){super.onActivityResult(requestCode,resultCode,data);if(requestCode==41&&resultCode==RESULT_OK){val s=data?.getStringArrayListExtra("android.speech.extra.RESULTS")?.firstOrNull()?.lowercase().orEmpty();val target=when{"study" in s->"STUDY";"game" in s->"GAMES";"web" in s->"WEBVERSE";"remote" in s->"REMOTE";"setting" in s->"SETTINGS";"home" in s->"HOME";else->""};if(target.isNotEmpty())open(target)else Toast.makeText(this,"Command not recognized: "+s,Toast.LENGTH_LONG).show()}}
- private fun command(){clear("COMMAND CENTRE","A readable status panel for this installation. These diagnostics describe the J.A.R.V.I.S. app itself, not the TV operating system or other installed apps.");card("Application version","4.0.0 • Webverse and interface upgrade","BUILD");card("Directory size",entries.size.toString()+" bundled website listings","LOCAL");card("Saved resources",savedUrls().size.toString()+" favourites stored on this device","PERSONAL");card("Recently opened",recentUrls().size.toString()+" recent destinations stored locally","HISTORY");card("Tablet remote",if(server!=null)"Running on port 8765" else "Stopped","NETWORK");card("Feature status","D-pad and touchpad input are available in-app. Cloud AI, camera gestures and TV-wide system control are not included.","INFO")}
- private fun settings(){clear("SYSTEM SETTINGS","Understand what this build stores, what it connects to and which features are currently active. Settings here apply to J.A.R.V.I.S. MAX, not the television system settings.");card("TV compatibility","Built for Android TV and Google TV with Leanback launch support, D-pad navigation and optional touchscreen support. Xiaomi Mi TV models running Android TV/Google TV are the target; exact firmware and browser support still need device testing.","ANDROID TV");card("Interface","V4.0 dark command theme with clearer module context, TV focus navigation and layouts that adapt to screen size.");card("AI provider","Not configured. No API key is embedded.");card("Privacy","No analytics, always-on microphone recording or camera streaming is included.");content.addView(button("STOP TABLET REMOTE"){server?.stopServer();server=null;settings()})}
+ private fun voice(){
+  clear("VOICE ASSISTANT","Automatic listening while J.A.R.V.I.S. MAX is open and active. The microphone indicator and pause control are visible here.")
+  val status=label("VOICE STARTING…",14f,Color.rgb(151,235,196),true)
+  voiceStatusText=status
+  content.addView(status,LinearLayout.LayoutParams(-1,-2).apply{bottomMargin=12})
+  card("HOW IT WORKS","Voice listens for short navigation commands while this app is in the foreground. It does not run as a hidden background recorder. Leaving the app pauses recognition; returning to J.A.R.V.I.S. resumes it if enabled.","MICROPHONE")
+  card("SAY A COMMAND","“Open Overview” • “Open Study Centre” • “Open Games” • “Open Webverse” • “Open Device Remote” • “Open Command Centre” • “Open Settings” • “Stop listening”.","COMMANDS")
+  content.addView(button(if(voiceEnabled)"PAUSE AUTOMATIC LISTENING" else "RESUME AUTOMATIC LISTENING"){toggleVoice()})
+  content.addView(button("TEST MICROPHONE PERMISSION"){if(android.os.Build.VERSION.SDK_INT>=23&&!hasMicPermission())requestPermissions(arrayOf(android.Manifest.permission.RECORD_AUDIO),90)else{voiceEnabled=true;prefs.edit().putBoolean("voice_enabled",true).apply();startVoiceLoop()}})
+  if(!voiceEnabled)setVoiceStatus("VOICE PAUSED • Microphone listening is off.")
+  else if(!hasMicPermission())setVoiceStatus("MICROPHONE PERMISSION NEEDED • Allow microphone access when Android asks.")
+  else if(!SpeechRecognizer.isRecognitionAvailable(this))setVoiceStatus("VOICE SERVICE UNAVAILABLE • Enable a compatible speech-recognition service on this TV.")
+  else if(voiceListening)setVoiceStatus("● LISTENING • Say a section name or command.")
+  else setVoiceStatus("VOICE READY • Waiting for the speech service.")
+ }
+ private fun command(){
+  clear("COMMAND CENTRE","A working control and diagnostics hub. Every panel explains the current app state and gives you a useful next action.")
+  card("BUILD & VERSION","J.A.R.V.I.S. MAX V5.0 • Android TV / Google TV app • versionCode 5.","APPLICATION")
+  card("WEBVERSE LIBRARY",entries.size.toString()+" bundled website destinations. Search, category filters, favourites and recent history are available. This is not yet a 2,000+ catalogue.","DIRECTORY")
+  card("SAVED RESOURCES",savedUrls().size.toString()+" favourites stored locally on this TV. Open Webverse or Study Centre to manage them.","PERSONAL")
+  card("RECENT DESTINATIONS",recentUrls().size.toString()+" recently opened websites stored locally.","HISTORY")
+  card("DEVICE REMOTE",if(server!=null)"ACTIVE • local server on port 8765 • address http://"+RemoteServer.ip()+":8765/" else "STOPPED • open Device Remote to start the local browser controller.","NETWORK")
+  card("VOICE ASSISTANT",when{!voiceEnabled->"PAUSED • press Resume in Voice to enable listening.";!hasMicPermission()->"WAITING FOR MICROPHONE PERMISSION.";!SpeechRecognizer.isRecognitionAvailable(this)->"NO COMPATIBLE SPEECH SERVICE DETECTED ON THIS DEVICE.";voiceListening->"LISTENING • foreground voice navigation is active.";else->"ENABLED • waiting for speech service."},"VOICE")
+  card("TV INPUT","D-pad navigation and OK/Back are supported. Touchpad pointer injection depends on the TV firmware and may not work on every model.","REMOTE INPUT")
+  card("WHAT IS NOT INCLUDED","No cloud AI provider is configured. No universal TV power / volume / channel control, camera gesture recognition or native game installation is claimed.","SCOPE")
+  section("QUICK ACTIONS")
+  val actions=LinearLayout(this).apply{orientation=0}
+  listOf("DEVICE REMOTE" to "REMOTE","VOICE" to "VOICE","WEBVERSE" to "WEBVERSE","SETTINGS" to "SETTINGS").forEach{(title,target)->actions.addView(button(title){open(target)},LinearLayout.LayoutParams(0,48,1f).apply{rightMargin=6})}
+  content.addView(actions)
+ }
+ private fun settings(){
+  clear("SYSTEM SETTINGS","Control the app's local features and understand their limits.")
+  card("TV COMPATIBILITY","Targets Android TV and Google TV devices with Leanback launcher support and D-pad navigation, including compatible Xiaomi Mi TV models. Exact TV firmware and hardware still need testing.","ANDROID TV")
+  card("INTERFACE","V5.0 combines study, gaming and device imagery, clearer navigation, larger focus states and a TV-first layout.")
+  card("VOICE PRIVACY","Microphone recognition runs only while the app is in the foreground and automatic listening is enabled. Pause it at any time from Voice. Android microphone permission is required.")
+  card("AI PROVIDER","No cloud AI provider or API key is configured in this build.")
+  card("DEVICE REMOTE","Browser controllers work over the same trusted local Wi-Fi. They control J.A.R.V.I.S. only, not TV system functions.")
+  content.addView(button(if(voiceEnabled)"PAUSE VOICE ASSISTANT" else "ENABLE VOICE ASSISTANT"){toggleVoice();settings()})
+  content.addView(button("STOP DEVICE REMOTE"){server?.stopServer();server=null;settings()})
+ }
  private fun loadEntries():List<Entry> = try{val a=JSONArray(assets.open("catalog.json").bufferedReader().use{it.readText()});(0 until a.length()).mapNotNull{index->try{val o=a.getJSONObject(index);val name=o.getString("name").trim();val url=o.getString("url").trim();if(name.isBlank()||!url.startsWith("https://"))null else Entry(name,url,o.optString("category","Other"),o.optString("pricing","Check site"),o.optString("description",""))}catch(_:Exception){null}}.distinctBy{it.url.lowercase()}}catch(_:Exception){emptyList()}
 }
