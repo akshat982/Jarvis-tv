@@ -1377,5 +1377,96 @@
     "category": "Design",
     "pricing": "Free / license varies",
     "description": "Media library with reusable images, audio and video; check each file's licence and attribution requirements."
+  },
+  {
+    "name": "Vectorpea",
+    "url": "https://www.vectorpea.com/",
+    "category": "Design",
+    "pricing": "Free",
+    "description": "Browser-based vector graphics editor for creating and editing vector artwork."
+  },
+  {
+    "name": "Kleki",
+    "url": "https://kleki.com/",
+    "category": "Design",
+    "pricing": "Free",
+    "description": "Browser painting and drawing tool with layers and export options."
+  },
+  {
+    "name": "Pikimov",
+    "url": "https://pikimov.com/",
+    "category": "Creator Tools",
+    "pricing": "Free",
+    "description": "Browser timeline editor for video, motion design and 2D or 3D projects."
+  },
+  {
+    "name": "Twine",
+    "url": "https://twinery.org/",
+    "category": "Coding",
+    "pricing": "Free",
+    "description": "Open-source tool for creating interactive stories and branching narratives."
+  },
+  {
+    "name": "Bitsy",
+    "url": "https://bitsy.org/",
+    "category": "Creator Tools",
+    "pricing": "Free",
+    "description": "Small browser-based editor for making tiny games and interactive stories."
+  },
+  {
+    "name": "Brush Ninja",
+    "url": "https://brush.ninja/",
+    "category": "Creator Tools",
+    "pricing": "Free",
+    "description": "Browser tool for making simple frame-by-frame animations and animated GIFs."
+  },
+  {
+    "name": "Piskel",
+    "url": "https://www.piskelapp.com/",
+    "category": "Design",
+    "pricing": "Free",
+    "description": "Browser pixel-art editor for sprites and simple animations."
+  },
+  {
+    "name": "Flexbox Froggy",
+    "url": "https://flexboxfroggy.com/",
+    "category": "Coding",
+    "pricing": "Free",
+    "description": "Interactive game for learning CSS Flexbox layout."
+  },
+  {
+    "name": "CSS Diner",
+    "url": "https://flukeout.github.io/",
+    "category": "Coding",
+    "pricing": "Free",
+    "description": "Interactive selector game for practising CSS selectors."
+  },
+  {
+    "name": "Wick Editor",
+    "url": "https://www.wickeditor.com/",
+    "category": "Creator Tools",
+    "pricing": "Free",
+    "description": "Browser-based toolkit for creating animations and interactive projects."
+  },
+  {
+    "name": "OpenProcessing",
+    "url": "https://openprocessing.org/",
+    "category": "Coding",
+    "pricing": "Free / varies",
+    "description": "Community platform for exploring and creating creative-coding sketches; features may vary by account."
+  },
+  {
+    "name": "Mixkit",
+    "url": "https://mixkit.co/",
+    "category": "Creator Tools",
+    "pricing": "Free / varies",
+    "description": "Library of stock video, music and sound effects; check each asset's licence."
+  },
+  {
+    "name": "Freesound",
+    "url": "https://freesound.org/",
+    "category": "Creator Tools",
+    "pricing": "Free / varies",
+    "description": "Community sound library; review the licence and attribution terms for each recording."
   }
 ]
