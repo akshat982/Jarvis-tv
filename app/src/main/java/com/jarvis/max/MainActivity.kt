@@ -184,7 +184,7 @@ class MainActivity:Activity(){
   top.addView(orb,LinearLayout.LayoutParams(55,55).apply{rightMargin=14})
   val brand=LinearLayout(this).apply{orientation=1}
   brand.addView(label("J.A.R.V.I.S.  /  MAX",25f,cyan,true))
-  brand.addView(label("V7.0  •  ANDROID TV + MULTI-DEVICE  •  LOCAL-FIRST",10f,muted,true))
+  brand.addView(label("V8.0  •  ANDROID TV + MULTI-DEVICE  •  LOCAL-FIRST",10f,muted,true))
   top.addView(brand,LinearLayout.LayoutParams(0,-2,1f))
   val status=LinearLayout(this).apply{orientation=0;gravity=Gravity.CENTER_VERTICAL;setPadding(12,8,14,8);background=box(Color.rgb(10,42,39))}
   status.addView(label("●",10f,Color.rgb(93,232,175),true))
@@ -205,7 +205,7 @@ class MainActivity:Activity(){
    navPanel.addView(item,LinearLayout.LayoutParams(if(resources.configuration.screenWidthDp>=900)205 else 168,53).apply{bottomMargin=7})
   }
   navPanel.addView(android.view.View(this).apply{setBackgroundColor(Color.rgb(24,61,82))},LinearLayout.LayoutParams(-1,1).apply{topMargin=12;bottomMargin=10})
-  navPanel.addView(label("BUILD  •  V7.0",9f,muted,true))
+  navPanel.addView(label("BUILD  •  V8.0",9f,muted,true))
   body.addView(navPanel,LinearLayout.LayoutParams(if(resources.configuration.screenWidthDp>=900)220 else 184,-1))
   content=LinearLayout(this).apply{orientation=1;setPadding(24,22,24,24);background=box(Color.rgb(10,20,34))}
   contentScroll=ScrollView(this).apply{isFillViewport=true;clipToPadding=false;overScrollMode=ScrollView.OVER_SCROLL_IF_CONTENT_SCROLLS}
@@ -214,7 +214,7 @@ class MainActivity:Activity(){
   root.addView(body,LinearLayout.LayoutParams(-1,0,1f))
   val footer=LinearLayout(this).apply{orientation=0;gravity=Gravity.CENTER_VERTICAL;setPadding(4,11,4,0)}
   footer.addView(label("J.A.R.V.I.S. MAX",9f,muted,true),LinearLayout.LayoutParams(0,-2,1f))
-  footer.addView(label("V6.0  •  ANDROID TV + MULTI-DEVICE  •  LOCAL-FIRST",9f,Color.rgb(88,141,164),true))
+  footer.addView(label("V8.0  •  ANDROID TV + MULTI-DEVICE  •  LOCAL-FIRST",9f,Color.rgb(88,141,164),true))
   root.addView(footer)
   rootFrame=FrameLayout(this)
   rootFrame.addView(root,FrameLayout.LayoutParams(-1,-1))
@@ -242,7 +242,22 @@ class MainActivity:Activity(){
  } private fun open(s:String){val target=if(s=="BACK")"HOME" else s;activeSection=target;navControls.forEach{(key,view)->view.background=box(if(key==activeSection)Color.rgb(12,76,101) else Color.rgb(14,27,44))};when(target){"HOME"->home();"STUDY"->study("All Subjects");"GAMES"->games();"WEBVERSE"->webverse();"REMOTE"->remote();"VOICE"->voice();"COMMAND"->command();"SETTINGS"->settings()}}
  private fun clear(t:String,sub:String){content.removeAllViews();content.addView(label(t,23f,Color.WHITE,true));content.addView(label(sub,12f,muted),LinearLayout.LayoutParams(-1,-2).apply{bottomMargin=15})}
  private fun section(s:String){content.addView(label(s.uppercase(),11f,cyan,true),LinearLayout.LayoutParams(-1,-2).apply{topMargin=10;bottomMargin=8})}
- private fun card(t:String,d:String,tag:String=""){val v=LinearLayout(this).apply{orientation=1;setPadding(18,15,18,15);background=box(Color.rgb(14,31,49))};val row=LinearLayout(this).apply{orientation=0;gravity=Gravity.CENTER_VERTICAL};row.addView(label(t,16f,cyan,true),LinearLayout.LayoutParams(0,-2,1f));if(tag.isNotEmpty())row.addView(label(tag.uppercase(),9f,Color.rgb(139,224,197),true));v.addView(row);v.addView(label(d,12f,muted),LinearLayout.LayoutParams(-1,-2).apply{topMargin=7});content.addView(v,LinearLayout.LayoutParams(-1,-2).apply{bottomMargin=10})}
+ private fun card(t:String,d:String,tag:String=""){
+  val v=LinearLayout(this).apply{orientation=0;setPadding(0,0,0,0);background=box(Color.rgb(14,31,49))}
+  val accent=android.view.View(this).apply{setBackgroundColor(cyan)}
+  v.addView(accent,LinearLayout.LayoutParams(3,-1))
+  val inner=LinearLayout(this).apply{orientation=1;setPadding(16,14,17,15)}
+  val row=LinearLayout(this).apply{orientation=0;gravity=Gravity.CENTER_VERTICAL}
+  row.addView(label(t,16f,Color.rgb(221,245,255),true),LinearLayout.LayoutParams(0,-2,1f))
+  if(tag.isNotEmpty()){
+   val chip=TextView(this).apply{text=tag.uppercase();textSize=8f;typeface=Typeface.DEFAULT_BOLD;setTextColor(Color.rgb(145,238,213));setPadding(9,5,9,5);background=GradientDrawable(GradientDrawable.Orientation.LEFT_RIGHT,intArrayOf(Color.rgb(12,54,59),Color.rgb(13,42,54))).apply{cornerRadius=18f}}
+   row.addView(chip)
+  }
+  inner.addView(row)
+  inner.addView(label(d,12f,muted),LinearLayout.LayoutParams(-1,-2).apply{topMargin=8})
+  v.addView(inner,LinearLayout.LayoutParams(0,-2,1f))
+  content.addView(v,LinearLayout.LayoutParams(-1,-2).apply{bottomMargin=11})
+ }
  private fun scrollList(parent:LinearLayout):LinearLayout{
   val l=LinearLayout(this).apply{orientation=1}
   val sc=ScrollView(this).apply{isFillViewport=true;isNestedScrollingEnabled=true;overScrollMode=ScrollView.OVER_SCROLL_IF_CONTENT_SCROLLS}
@@ -261,14 +276,14 @@ class MainActivity:Activity(){
   heroText.addView(label("WELCOME TO YOUR DIGITAL WORKSPACE",10f,Color.rgb(151,235,255),true))
   heroText.addView(label("LEARN. PLAY.\nCONNECT.",29f,Color.WHITE,true),LinearLayout.LayoutParams(-1,-2).apply{topMargin=5})
   heroText.addView(label("Study tools, games, creative resources and device controls — together in one place.",13f,Color.rgb(211,232,243)))
-  heroText.addView(label("J.A.R.V.I.S. MAX  •  V7.0",10f,cyan,true),LinearLayout.LayoutParams(-1,-2).apply{topMargin=8})
+  heroText.addView(label("J.A.R.V.I.S. MAX  •  V8.0",10f,cyan,true),LinearLayout.LayoutParams(-1,-2).apply{topMargin=8})
   hero.addView(heroText,LinearLayout.LayoutParams(0,-2,1f))
   val emblem=TextView(this).apply{text="◉";textSize=56f;gravity=Gravity.CENTER;setTextColor(cyan);background=GradientDrawable(GradientDrawable.Orientation.TL_BR,intArrayOf(Color.rgb(14,91,121),Color.rgb(7,31,52))).apply{shape=GradientDrawable.OVAL;setStroke(2,Color.rgb(65,208,241))}}
   hero.addView(emblem,LinearLayout.LayoutParams(104,104).apply{leftMargin=18})
   content.addView(hero,LinearLayout.LayoutParams(-1,-2).apply{bottomMargin=14})
 
   section("THE THREE WORLDS  /  STUDY • GAMES • DEVICES")
-  val worlds=GridLayout(this).apply{columnCount=3;useDefaultMargins=false}
+  val worlds=GridLayout(this).apply{columnCount=if(resources.configuration.screenWidthDp>=1100)3 else if(resources.configuration.screenWidthDp>=720)2 else 1;useDefaultMargins=false}
   fun world(icon:String,title:String,detail:String,accent:Int):LinearLayout=LinearLayout(this).apply{
    orientation=1;gravity=Gravity.CENTER_VERTICAL;setPadding(17,14,15,14)
    background=GradientDrawable(GradientDrawable.Orientation.TL_BR,intArrayOf(accent,Color.rgb(10,25,42))).apply{cornerRadius=20f;setStroke(1,Color.rgb(47,106,136))}
@@ -292,7 +307,7 @@ class MainActivity:Activity(){
    Triple("🎙️  05","VOICE ASSISTANT","VOICE"),
    Triple("⚙️  06","COMMAND CENTRE","COMMAND")
   )
-  val grid=GridLayout(this).apply{columnCount=2;useDefaultMargins=false}
+  val grid=GridLayout(this).apply{columnCount=if(resources.configuration.screenWidthDp>=720)2 else 1;useDefaultMargins=false}
   modules.forEachIndexed{index,m->
    val tile=LinearLayout(this).apply{
     orientation=1;gravity=Gravity.CENTER_VERTICAL;setPadding(18,14,16,14)
@@ -473,7 +488,7 @@ class MainActivity:Activity(){
  }
  private fun command(){
   clear("COMMAND CENTRE","A live overview of app features, local library activity and connection status, with useful shortcuts.")
-  card("BUILD & VERSION","J.A.R.V.I.S. MAX V7.0 • Android TV / Google TV app • versionCode 7.","APPLICATION")
+  card("BUILD & VERSION","J.A.R.V.I.S. MAX V8.0 • Android TV / Google TV app • versionCode 8.","APPLICATION")
   card("WEBVERSE LIBRARY",entries.size.toString()+" bundled website destinations. Search, category filters, favourites and recent history are available. This is not yet a 2,000+ catalogue.","DIRECTORY")
   card("SAVED RESOURCES",savedUrls().size.toString()+" favourites stored locally on this TV. Open Webverse or Study Centre to manage them.","PERSONAL")
   card("RECENT DESTINATIONS",recentUrls().size.toString()+" recently opened websites stored locally.","HISTORY")
@@ -489,7 +504,7 @@ class MainActivity:Activity(){
  private fun settings(){
   clear("SYSTEM SETTINGS","Control the app's local features and understand their limits.")
   card("TV COMPATIBILITY","Targets Android TV and Google TV devices with Leanback launcher support and D-pad navigation, including compatible Xiaomi Mi TV models. Exact TV firmware and hardware still need testing.","ANDROID TV")
-  card("INTERFACE","V7.0 expands the curated directory and adds new Study Centre pathways and STEM learning collections.")
+  card("INTERFACE","V8.0 adds adaptive workspace layouts, stronger visual hierarchy, improved focus states and clearer status cards.")
   card("VOICE PRIVACY","Microphone recognition runs only while the app is in the foreground and automatic listening is enabled. Pause it at any time from Voice. Android microphone permission is required.")
   card("AI PROVIDER","No cloud AI provider or API key is configured in this build.")
   card("DEVICE REMOTE","Browser controllers work over the same trusted local Wi-Fi. They control J.A.R.V.I.S. only, not TV system functions.")
