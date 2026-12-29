@@ -1,6 +1,12 @@
-# J.A.R.V.I.S. MAX V8.0
+# J.A.R.V.I.S. MAX V9.0
 
 A TV-first Kotlin Android app with a mixed study, gaming and device dashboard, a contextual Command Centre, foreground voice navigation and a responsive multi-device browser remote.
+
+## V9.0 highlights
+
+- Study Centre subject navigation now shows catalogue counts and adapts its sidebar width to display size.
+- Games Library provides clearer collection descriptions, saved-game empty states and safer destination guidance.
+- Resource cards use a clearer price/access chip, improved spacing and accessibility descriptions.
 
 ## V8.0 highlights
 
