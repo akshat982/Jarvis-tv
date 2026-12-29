@@ -1,24 +1,32 @@
-# J.A.R.V.I.S. MAX V16.0 — Study Centre 2.0 & TV Download
+# J.A.R.V.I.S. MAX — TV APK Download
 
-## What's new
-- Quick learning pathways for Mathematics, Science Experiments, Physics, Coding & AI, Exam Preparation and Reading.
-- A Study Collection summary showing the number of locally saved destinations.
-- Multi-word Study Centre search across resource names, descriptions, categories and website addresses, with relevance-ranked results.
-- A Settings shortcut to the public GitHub Releases page for direct TV downloads.
-- A release workflow that builds the Android debug APK and publishes it as a public GitHub Release asset after this version is merged to main.
+## Permanent direct download link
 
-## TV installation without a USB drive
-1. On a compatible Android TV / Google TV, open its web browser.
-2. Visit https://github.com/akshat982/Jarvis-tv/releases/latest
-3. Download JARVIS-MAX-V16.0.0-debug.apk from the V16.0.0 release.
-4. Open the downloaded APK from the TV's Downloads screen or a file manager and follow Android's installation prompts.
-5. If Android asks, allow that browser or file manager to install unknown apps. Only install the APK from this official repository release.
+**Use this exact URL for V17, V18, V19, V20 and later releases:**
 
-A TV may not include a browser or file manager capable of installing APK files. In that case, a compatible installer app or another supported installation method is required. USB-free installation is not guaranteed on every TV model.
+https://github.com/akshat982/Jarvis-tv/releases/latest/download/JARVIS-MAX-latest.apk
 
-## Compatibility and safety
-- Intended for Android TV / Google TV devices. It does not support Xiaomi TVs running non-Android operating systems.
-- The APK is a debug build distributed for testing, not a signed production release.
-- The build workflow checks catalogue validity, compiles the app and verifies APK archive integrity.
-- Automated build success does not replace installation and physical testing on the user's exact TV model.
-- Existing permission-based foreground voice behaviour and local-network-only remote remain unchanged.
+Each new published release includes an APK asset named exactly `JARVIS-MAX-latest.apk`. GitHub's latest-release route points this URL to the newest published release, so the URL does not change.
+
+## Download on a laptop to a USB pen drive without opening a website
+
+Open PowerShell and replace `E:` with the actual pen-drive letter:
+
+```powershell
+Invoke-WebRequest -Uri "https://github.com/akshat982/Jarvis-tv/releases/latest/download/JARVIS-MAX-latest.apk" -OutFile "E:\JARVIS-MAX-latest.apk"
+```
+
+## Install on a compatible Android TV / Google TV
+
+1. Connect the pen drive to the TV.
+2. Open the TV's file manager and select `JARVIS-MAX-latest.apk`.
+3. If Android asks, allow that file manager to install unknown apps.
+4. Follow the installation prompts.
+
+For direct TV downloading without a pen drive, open the same URL in the TV's browser, download the APK, then open it from Downloads or the file manager.
+
+Some TVs do not provide a browser or file manager that can install APK files. Compatibility depends on the exact TV model and firmware. Xiaomi TVs running a non-Android operating system are not supported.
+
+## Version-specific releases
+
+Each release also keeps its own versioned APK asset and release notes. The permanent link above is the recommended link for day-to-day downloads.
