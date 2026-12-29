@@ -50,6 +50,19 @@ class MainActivity:Activity(){
  private val subjects=listOf("All Subjects","Saved Resources","Mathematics","Physics & Experiments","Science","English","Social Studies","Geography","Computer Science","AI & Robotics","Exam & Textbooks","Books & Reading","Design & Making")
  private val gameCategories=setOf("Games","Puzzle & Logic","Board & Strategy","Geography & Trivia","Word & Quiz","Casual & Arcade","Learning Games","Game Platforms")
  private val nonStudyCategories=setOf("Creator Tools","Business & Crafts")
+ private val categoryMap:Map<String,List<String>> = mapOf(
+  "Mathematics" to listOf("Maths"),
+  "Physics & Experiments" to listOf("Science"),
+  "Science" to listOf("Science"),
+  "English" to listOf("English"),
+  "Social Studies" to listOf("Social Studies","History","Geography"),
+  "Geography" to listOf("Geography"),
+  "Computer Science" to listOf("Coding"),
+  "AI & Robotics" to listOf("Coding","Science"),
+  "Exam & Textbooks" to listOf("Study","Books","English","Maths","Science"),
+  "Books & Reading" to listOf("Books","English"),
+  "Design & Making" to listOf("Design","Creator Tools")
+ )
  override fun onCreate(savedInstanceState:Bundle?){
   super.onCreate(savedInstanceState)
   window.statusBarColor=bg;window.navigationBarColor=bg
