@@ -338,8 +338,12 @@ class MainActivity:Activity(){
   clear("STUDY CENTRE","Choose a subject, search by topic, and open curated learning destinations. Saved resources stay on this device.")
   val search=searchField("Search subject, topic or resource");content.addView(search,LinearLayout.LayoutParams(-1,48).apply{bottomMargin=10})
   val body=LinearLayout(this).apply{orientation=0};content.addView(body,LinearLayout.LayoutParams(-1,(resources.configuration.screenHeightDp-190).coerceAtLeast(360)))
-  val sideItems=LinearLayout(this).apply{orientation=1};subjects.forEach{g->sideItems.addView(button(g,g==group){study(g)},LinearLayout.LayoutParams(170,48).apply{bottomMargin=6})}
-  val sideScroll=ScrollView(this);sideScroll.addView(sideItems);body.addView(sideScroll,LinearLayout.LayoutParams(182,-1))
+  val sideItems=LinearLayout(this).apply{orientation=1}
+  subjects.forEach{g->
+   val count=entries.count{it.category !in gameCategories&&it.category !in nonStudyCategories&&(g=="All Subjects"||(g=="Saved Resources"&&it.url in savedUrls())||it.category in (categoryMap[g]?:emptyList()))}
+   sideItems.addView(button(g+"  ·  "+count,g==group){study(g)},LinearLayout.LayoutParams(if(resources.configuration.screenWidthDp>=900)210 else 166,48).apply{bottomMargin=6})
+  }
+  val sideScroll=ScrollView(this);sideScroll.addView(sideItems);body.addView(sideScroll,LinearLayout.LayoutParams(if(resources.configuration.screenWidthDp>=900)220 else 174,-1))
   val results=scrollList(body)
   val categoryMap=mapOf("Mathematics" to listOf("Maths"),"Physics & Experiments" to listOf("Science"),"Science" to listOf("Science"),"English" to listOf("English"),"Social Studies" to listOf("History","Civics","Social Studies"),"Computer Science" to listOf("Coding"),"AI & Robotics" to listOf("Coding","Science"),"Exam & Textbooks" to listOf("Study"),"Geography" to listOf("Geography"),"Books & Reading" to listOf("Books"),"Design & Making" to listOf("Design"))
   fun render(q:String){results.removeAllViews();val found=entries.filter{it.category !in gameCategories&&it.category !in nonStudyCategories&&((group=="Saved Resources"&&it.url in savedUrls())||(group!="Saved Resources"&&(group=="All Subjects"||it.category in (categoryMap[group]?: emptyList()))))&&(it.name.contains(q,true)||it.description.contains(q,true)||it.category.contains(q,true)||it.url.contains(q,true))}.sortedBy{it.name.lowercase()};results.addView(label(group+"  •  "+found.size+" RESOURCES",12f,cyan,true));if(found.isEmpty())results.addView(label("No resources found yet. Try another subject or search.",14f,muted));found.forEach{entryCard(results,it)}}
@@ -358,7 +362,7 @@ class MainActivity:Activity(){
   side.addView(label("EXPLORE BY TYPE",10f,cyan,true),LinearLayout.LayoutParams(-1,30))
   categories.forEach{c->side.addView(button(c,c==selected){selected=c;renderGames(search.text.toString())},LinearLayout.LayoutParams(176,47).apply{bottomMargin=5})}
   val sideScroll=ScrollView(this);sideScroll.addView(side)
-  body.addView(sideScroll,LinearLayout.LayoutParams(185,-1))
+  body.addView(sideScroll,LinearLayout.LayoutParams(if(resources.configuration.screenWidthDp>=900)210 else 176,-1))
   val results=scrollList(body)
   fun matches(e:Entry):Boolean{
    if(selected=="All Games")return true
@@ -448,8 +452,13 @@ class MainActivity:Activity(){
   renderDirectory("")
  }
  private fun entryCard(parent:LinearLayout,e:Entry){
-  val v=LinearLayout(this).apply{orientation=1;setPadding(15,13,15,13);background=box(Color.rgb(15,30,48))}
-  val row=LinearLayout(this).apply{orientation=0;gravity=Gravity.CENTER_VERTICAL};row.addView(label(e.name,16f,cyan,true),LinearLayout.LayoutParams(0,-2,1f));row.addView(label(e.pricing.uppercase(),9f,if(e.pricing.equals("Free",true))Color.rgb(140,226,190) else Color.rgb(255,205,130),true));v.addView(row);v.addView(label(e.category+"  •  "+e.description,12f,muted));v.addView(label(Uri.parse(e.url).host.orEmpty()+"  •  Pricing/access can change; check the destination before relying on a feature.",10f,Color.rgb(112,151,174)))
+  val v=LinearLayout(this).apply{orientation=1;setPadding(16,14,16,14);background=box(Color.rgb(15,30,48));contentDescription=e.name+"; "+e.category+"; "+e.pricing}
+  val row=LinearLayout(this).apply{orientation=0;gravity=Gravity.CENTER_VERTICAL}
+  row.addView(label(e.name,16f,Color.rgb(220,245,255),true),LinearLayout.LayoutParams(0,-2,1f))
+  val price=TextView(this).apply{text=e.pricing.uppercase();textSize=8f;typeface=Typeface.DEFAULT_BOLD;setTextColor(if(e.pricing.equals("Free",true))Color.rgb(140,226,190) else Color.rgb(255,205,130));setPadding(8,5,8,5);background=GradientDrawable(GradientDrawable.Orientation.LEFT_RIGHT,intArrayOf(Color.rgb(17,49,57),Color.rgb(18,37,52))).apply{cornerRadius=14f}}
+  row.addView(price);v.addView(row)
+  v.addView(label(e.category+"  •  "+e.description,12f,muted),LinearLayout.LayoutParams(-1,-2).apply{topMargin=5})
+  v.addView(label(Uri.parse(e.url).host.orEmpty()+"  •  Pricing and access can change; check the destination before relying on a feature.",10f,Color.rgb(112,151,174)),LinearLayout.LayoutParams(-1,-2).apply{topMargin=5})
   val actions=LinearLayout(this).apply{orientation=0;gravity=Gravity.CENTER_VERTICAL}
   lateinit var saveButton:TextView
   saveButton=button(if(e.url in savedUrls())"★ SAVED" else "☆ SAVE"){toggleSaved(e.url);saveButton.text=if(e.url in savedUrls())"★ SAVED" else "☆ SAVE";Toast.makeText(this,if(e.url in savedUrls())"Saved to Favourites" else "Removed from Favourites",Toast.LENGTH_SHORT).show()}
