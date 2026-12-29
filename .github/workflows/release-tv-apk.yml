@@ -1,11 +1,11 @@
-name: Publish J.A.R.V.I.S. MAX V16 TV APK
+name: Publish J.A.R.V.I.S. MAX TV APK
 
 on:
   workflow_dispatch:
   push:
     branches: [main]
     paths:
-      - 'release/V16.0.0'
+      - 'release/V*.0.0'
 
 permissions:
   contents: write
@@ -14,7 +14,7 @@ jobs:
   build-and-publish:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout merged V16 source
+      - name: Checkout merged source
         uses: actions/checkout@v4
 
       - name: Set up Java 17
@@ -33,6 +33,19 @@ jobs:
         with:
           gradle-version: '8.9'
 
+      - name: Read version metadata
+        id: meta
+        shell: bash
+        run: |
+          VERSION=$(sed -nE 's/.*versionName = "([^"]+)".*/\1/p' app/build.gradle.kts | head -n1)
+          test -n "$VERSION"
+          MAJOR=$(echo "$VERSION" | cut -d. -f1)
+          echo "version=$VERSION" >> "$GITHUB_OUTPUT"
+          echo "major=$MAJOR" >> "$GITHUB_OUTPUT"
+          echo "tag=v$VERSION" >> "$GITHUB_OUTPUT"
+          echo "release_notes=V${MAJOR}.0_RELEASE_NOTES.md" >> "$GITHUB_OUTPUT"
+          echo "Building release v$VERSION"
+
       - name: Validate bundled directory
         run: |
           python3 -m json.tool app/src/main/assets/catalog.json > /dev/null
@@ -50,20 +63,23 @@ jobs:
       - name: Build debug APK
         run: gradle --no-daemon assembleDebug
 
-      - name: Verify and name TV APK
+      - name: Verify and name TV APKs
         run: |
           test -s app/build/outputs/apk/debug/app-debug.apk
           unzip -t app/build/outputs/apk/debug/app-debug.apk
-          cp app/build/outputs/apk/debug/app-debug.apk JARVIS-MAX-V16.0.0-debug.apk
+          cp app/build/outputs/apk/debug/app-debug.apk "JARVIS-MAX-V${{ steps.meta.outputs.version }}-debug.apk"
+          cp app/build/outputs/apk/debug/app-debug.apk "JARVIS-MAX-latest.apk"
 
-      - name: Publish public GitHub Release
+      - name: Publish versioned release and stable download alias
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: v16.0.0
+          tag_name: ${{ steps.meta.outputs.tag }}
           target_commitish: ${{ github.sha }}
-          name: J.A.R.V.I.S. MAX V16.0 — TV Download
-          body_path: V16.0_RELEASE_NOTES.md
-          files: JARVIS-MAX-V16.0.0-debug.apk
+          name: J.A.R.V.I.S. MAX V${{ steps.meta.outputs.major }}.0 — TV Download
+          body_path: ${{ steps.meta.outputs.release_notes }}
+          files: |
+            JARVIS-MAX-V${{ steps.meta.outputs.version }}-debug.apk
+            JARVIS-MAX-latest.apk
           fail_on_unmatched_files: true
           make_latest: true
         env:
