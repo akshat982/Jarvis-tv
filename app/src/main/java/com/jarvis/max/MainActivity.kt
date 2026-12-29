@@ -37,6 +37,7 @@ class MainActivity:Activity(){
  private var appActive=false
  private var speechRecognizer:SpeechRecognizer?=null
  private var voiceStatusText:TextView?=null
+ private var voiceHeaderStatus:TextView?=null
  private val voiceHandler=Handler(Looper.getMainLooper())
  private val voiceRestart=Runnable{startVoiceLoop()}
  private val entries by lazy{loadEntries()}
@@ -69,7 +70,15 @@ class MainActivity:Activity(){
    else{voiceEnabled=false;prefs.edit().putBoolean("voice_enabled",false).apply();setVoiceStatus("Microphone permission not granted. Enable it in Settings to use voice.")}
   }
  }
- private fun setVoiceStatus(message:String){voiceStatusText?.text=message}
+ private fun setVoiceStatus(message:String){
+  voiceStatusText?.text=message
+  voiceHeaderStatus?.text=when{
+   !voiceEnabled->"  MIC PAUSED"
+   "UNAVAILABLE" in message||"ERROR" in message||"PERMISSION" in message->"  MIC CHECK"
+   "LISTENING" in message||"HEARING" in message->"  MIC LIVE"
+   else->"  MIC READY"
+  }
+ }
  private fun stopVoiceLoop(){
   voiceHandler.removeCallbacks(voiceRestart)
   voiceListening=false
@@ -179,7 +188,8 @@ class MainActivity:Activity(){
   top.addView(brand,LinearLayout.LayoutParams(0,-2,1f))
   val status=LinearLayout(this).apply{orientation=0;gravity=Gravity.CENTER_VERTICAL;setPadding(12,8,14,8);background=box(Color.rgb(10,42,39))}
   status.addView(label("●",10f,Color.rgb(93,232,175),true))
-  status.addView(label("  LOCAL SYSTEM",10f,Color.rgb(171,232,210),true))
+  voiceHeaderStatus=label("  MIC READY",10f,Color.rgb(171,232,210),true)
+  status.addView(voiceHeaderStatus)
   top.addView(status)
   root.addView(top,LinearLayout.LayoutParams(-1,-2))
   val rule=android.view.View(this).apply{setBackgroundColor(Color.rgb(24,61,82))}
