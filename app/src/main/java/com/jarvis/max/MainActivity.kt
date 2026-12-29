@@ -311,7 +311,7 @@ class MainActivity:Activity(){
   val stats=GridLayout(this).apply{columnCount=3}
   fun metric(value:String,caption:String)=LinearLayout(this).apply{orientation=1;setPadding(14,13,10,13);background=box(Color.rgb(14,34,53));addView(label(value,22f,cyan,true));addView(label(caption,9f,muted,true))}
   val gameCount=entries.count{it.category in gameCategories}
-  listOf(metric(entries.size.toString(),"WEB RESOURCES"),metric(gameCount.toString(),"GAME LINKS"),metric(if(voiceEnabled)"AUTO VOICE ON" else "VOICE PAUSED","VOICE MODE")).forEach{stats.addView(it,GridLayout.LayoutParams().apply{width=0;height=-2;columnSpec=GridLayout.spec(GridLayout.UNDEFINED,1f);setMargins(0,0,8,0)})}
+  listOf(metric(entries.size.toString(),"WEB RESOURCES"),metric(gameCount.toString(),"GAME LINKS"),metric(if(!voiceEnabled)"VOICE PAUSED" else if(!hasMicPermission()||!SpeechRecognizer.isRecognitionAvailable(this))"VOICE CHECK" else "AUTO VOICE ON","VOICE MODE")).forEach{stats.addView(it,GridLayout.LayoutParams().apply{width=0;height=-2;columnSpec=GridLayout.spec(GridLayout.UNDEFINED,1f);setMargins(0,0,8,0)})}
   content.addView(stats)
   section("QUICK STATUS")
   card("Voice assistant",if(voiceEnabled)"Automatic listening is enabled while J.A.R.V.I.S. MAX is open and active, subject to microphone permission and speech-service support." else "Voice listening is paused. Open Voice to resume it.","VOICE")
