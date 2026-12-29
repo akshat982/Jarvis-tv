@@ -434,15 +434,26 @@ private fun webverse(){
    taskRow.addView(button(title){search.setText(query);search.setSelection(search.text.length)},LinearLayout.LayoutParams(-2,42).apply{rightMargin=7})
   }
   taskScroll.addView(taskRow)
-  content.addView(taskScroll,LinearLayout.LayoutParams(-1,48).apply{bottomMargin=10})
+  content.addView(taskScroll,LinearLayout.LayoutParams(-1,48).apply{bottomMargin=6})
+  var accessFilter="All Access"
+  var renderDirectory:((String)->Unit)? = null
+  val filterScroll=HorizontalScrollView(this).apply{isHorizontalScrollBarEnabled=false;overScrollMode=android.view.View.OVER_SCROLL_NEVER}
+  val filterRow=LinearLayout(this).apply{orientation=0}
+  val filterButtons=linkedMapOf<String,TextView>()
+  listOf("All Access","Free","Free tier / varies").forEach{filter->
+   val chip=button(filter,filter==accessFilter){accessFilter=filter;filterButtons.forEach{(key,view)->view.background=box(if(key==accessFilter)Color.rgb(12,76,101) else Color.rgb(14,27,44))};renderDirectory?.invoke(search.text.toString())}
+   filterButtons[filter]=chip
+   filterRow.addView(chip,LinearLayout.LayoutParams(-2,40).apply{rightMargin=7})
+  }
+  filterScroll.addView(filterRow)
+  content.addView(filterScroll,LinearLayout.LayoutParams(-1,44).apply{bottomMargin=8})
   val body=LinearLayout(this).apply{orientation=0}
-  content.addView(body,LinearLayout.LayoutParams(-1,(resources.configuration.screenHeightDp-190).coerceAtLeast(360)))
+  content.addView(body,LinearLayout.LayoutParams(-1,(resources.configuration.screenHeightDp-235).coerceAtLeast(320)))
   val categories=listOf("All Websites","Favourites","Recently Opened","Student Learning","Science & Experiments","Maths & Practice","Reading & English","Coding & AI","Design & Editing","Video & Editing","Thumbnails & Graphics","Script & Planning","Creator Tools","Business & Crafts","Geography & History","Games & Puzzles","Other Resources")
   var selected="All Websites"
-  var renderDirectory:(String)->Unit = {}
   val side=LinearLayout(this).apply{orientation=1}
   side.addView(label("DISCOVER BY PURPOSE",10f,cyan,true),LinearLayout.LayoutParams(-1,34))
-  categories.forEach{c->side.addView(button(c,c==selected){selected=c;renderDirectory(search.text.toString())},LinearLayout.LayoutParams(if(resources.configuration.screenWidthDp>=900)190 else 158,48).apply{bottomMargin=5})}
+  categories.forEach{c->side.addView(button(c,c==selected){selected=c;renderDirectory?.invoke(search.text.toString())},LinearLayout.LayoutParams(if(resources.configuration.screenWidthDp>=900)190 else 158,48).apply{bottomMargin=5})}
   val sideScroll=ScrollView(this).apply{isFocusable=false}
   sideScroll.addView(side)
   body.addView(sideScroll,LinearLayout.LayoutParams(if(resources.configuration.screenWidthDp>=900)202 else 168,-1))
@@ -472,9 +483,9 @@ private fun webverse(){
   }
   renderDirectory = { q ->
    results.removeAllViews()
-   val found=entries.filter{belongs(it,selected)&&(q.isBlank()||relevanceScore(it,q)>=0)}
+   val found=entries.filter{belongs(it,selected)&&(q.isBlank()||relevanceScore(it,q)>=0)&&(accessFilter=="All Access"||(accessFilter=="Free"&&it.pricing.equals("Free",true))||(accessFilter=="Free tier / varies"&&!it.pricing.equals("Free",true)))}
    val ordered=when{selected=="Recently Opened"->found.sortedBy{val i=recentUrls().indexOf(it.url);if(i<0)Int.MAX_VALUE else i};q.isNotBlank()->found.sortedByDescending{relevanceScore(it,q)};else->found.sortedBy{it.name.lowercase()}}
-   results.addView(label(ordered.size.toString()+" DESTINATIONS  •  "+selected.uppercase(),12f,cyan,true))
+   results.addView(label(ordered.size.toString()+" MATCHING DESTINATIONS  •  "+selected.uppercase()+"  •  "+accessFilter.uppercase(),12f,cyan,true))
    results.addView(label(when(selected){
     "Favourites"->"Your saved destinations on this device."
     "Recently Opened"->"Latest websites opened from J.A.R.V.I.S. MAX."
@@ -485,8 +496,8 @@ private fun webverse(){
    if(ordered.isEmpty())results.addView(label("Nothing matched this collection. Try a broader search or another purpose.",14f,muted))
    ordered.forEach{entryCard(results,it)}
   }
-  search.addTextChangedListener(object:TextWatcher{override fun beforeTextChanged(s:CharSequence?,st:Int,c:Int,a:Int){};override fun onTextChanged(s:CharSequence?,st:Int,b:Int,c:Int){renderDirectory(s.toString())};override fun afterTextChanged(e:Editable?){}})
-  renderDirectory("")
+  search.addTextChangedListener(object:TextWatcher{override fun beforeTextChanged(s:CharSequence?,st:Int,c:Int,a:Int){};override fun onTextChanged(s:CharSequence?,st:Int,b:Int,c:Int){renderDirectory?.invoke(s.toString())};override fun afterTextChanged(e:Editable?){}})
+  renderDirectory?.invoke("")
  }
  private fun entryCard(parent:LinearLayout,e:Entry){
   val v=LinearLayout(this).apply{orientation=1;setPadding(16,14,16,14);background=box(Color.rgb(15,30,48));contentDescription=e.name+"; "+e.category+"; "+e.pricing}

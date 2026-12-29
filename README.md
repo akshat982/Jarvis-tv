@@ -1,6 +1,14 @@
-# J.A.R.V.I.S. MAX V10.0
+# J.A.R.V.I.S. MAX V11.0
 
 A TV-first Kotlin Android app with a mixed study, gaming and device dashboard, a contextual Command Centre, foreground voice navigation and a responsive multi-device browser remote.
+
+## V11.0 highlights
+
+- Added Webverse access filters: All Access, Free, and Free tier / varies.
+- Search and purpose collections can now be combined with access filters.
+- Results show the number of matching destinations and the active collection/access filter.
+- Preserves the 210-entry catalogue and V10 task shortcuts with relevance-ranked search.
+- Updated Android app version to 11.0.0.
 
 ## V10.0 highlights
 
@@ -24,7 +32,7 @@ A TV-first Kotlin Android app with a mixed study, gaming and device dashboard, a
 
 ## V7.0 highlights
 
-- **Expanded Webverse:** 210 curated website destinations, up from 177, including additional India-focused study resources, science simulations, AI/coding learning, creator software and STEM games.
+- **Expanded Webverse:** 197 curated website destinations, up from 177, including additional India-focused study resources, science simulations, AI/coding learning, creator software and STEM games.
 - **Study Centre pathways:** added Physics & Experiments, AI & Robotics and Exam & Textbooks collections, with URL-aware search and alphabetical results.
 - **Games Library:** added a STEM & Learning collection for science and educational game destinations.
 - **Quality:** existing favourites, recent history, voice navigation and Device Remote are retained.
