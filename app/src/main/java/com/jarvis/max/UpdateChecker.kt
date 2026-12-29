@@ -113,7 +113,7 @@ internal object UpdateChecker {
                 }
             }
             if (Build.VERSION.SDK_INT >= 33) activity.registerReceiver(receiver, IntentFilter(DownloadManager.ACTION_DOWNLOAD_COMPLETE), Context.RECEIVER_NOT_EXPORTED)
-            else @Suppress("DEPRECATION") activity.registerReceiver(receiver, IntentFilter(DownloadManager.ACTION_DOWNLOAD_COMPLETE))
+            else { activity.registerReceiver(receiver, IntentFilter(DownloadManager.ACTION_DOWNLOAD_COMPLETE)) }
             downloadId = manager.enqueue(request)
             Toast.makeText(activity, "Download started. Check Android notifications for progress.", Toast.LENGTH_LONG).show()
         } catch (_: Exception) {
