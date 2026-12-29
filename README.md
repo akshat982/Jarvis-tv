@@ -1,4 +1,13 @@
-# J.A.R.V.I.S. MAX V24.0
+# J.A.R.V.I.S. MAX V25.0
+
+## V25.0 — Study Progress Quick Resume
+
+- Adds a Study Progress panel to Overview, showing completed pathways out of six.
+- Displays a progress bar using the existing on-device Study Plan data.
+- Adds a direct Continue Study Plan action to return to Study Centre.
+- Progress remains local to the TV; no account, cloud sync or new permission is required.
+- Updated Android version to 25.0.0 / versionCode 25.
+
 
 ## V24.0 — Release Notes & Update Details
 
