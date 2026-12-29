@@ -436,6 +436,7 @@ private fun webverse(){
   taskScroll.addView(taskRow)
   content.addView(taskScroll,LinearLayout.LayoutParams(-1,48).apply{bottomMargin=6})
   var accessFilter="All Access"
+  var renderDirectory:(String)->Unit = {}
   val filterScroll=HorizontalScrollView(this).apply{isHorizontalScrollBarEnabled=false;overScrollMode=android.view.View.OVER_SCROLL_NEVER}
   val filterRow=LinearLayout(this).apply{orientation=0}
   val filterButtons=linkedMapOf<String,TextView>()
@@ -450,7 +451,6 @@ private fun webverse(){
   content.addView(body,LinearLayout.LayoutParams(-1,(resources.configuration.screenHeightDp-235).coerceAtLeast(320)))
   val categories=listOf("All Websites","Favourites","Recently Opened","Student Learning","Science & Experiments","Maths & Practice","Reading & English","Coding & AI","Design & Editing","Video & Editing","Thumbnails & Graphics","Script & Planning","Creator Tools","Business & Crafts","Geography & History","Games & Puzzles","Other Resources")
   var selected="All Websites"
-  var renderDirectory:(String)->Unit = {}
   val side=LinearLayout(this).apply{orientation=1}
   side.addView(label("DISCOVER BY PURPOSE",10f,cyan,true),LinearLayout.LayoutParams(-1,34))
   categories.forEach{c->side.addView(button(c,c==selected){selected=c;renderDirectory(search.text.toString())},LinearLayout.LayoutParams(if(resources.configuration.screenWidthDp>=900)190 else 158,48).apply{bottomMargin=5})}
