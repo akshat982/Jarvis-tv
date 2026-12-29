@@ -1,13 +1,15 @@
-# J.A.R.V.I.S. MAX V15.0
+# J.A.R.V.I.S. MAX V16.0
 
-## V15.0 — Smart Workspace & Personalisation
+## V16.0 — Study Centre 2.0 & Direct TV Download
 
-- Added a local Smart Command Bar to Overview. It searches workspace destinations and the bundled Webverse catalogue from one field.
-- Added quick navigation matches for Study Centre, Games Library, Webverse, Device Remote, Voice Assistant, Command Centre, Settings and Overview.
-- Added relevance-ranked local website matches with the existing save/open actions; no cloud AI, API key or network search is required for command matching.
-- Added a time-aware welcome message and a Recent Activity area with one-tap return to the latest opened catalogue destinations.
-- Preserved V14's confirmation-protected local data reset and all existing TV navigation, voice privacy and remote controls.
-- Updated Android version to 15.0.0 / versionCode 15.
+- Added quick learning pathways for Mathematics, Science Experiments, Physics, Coding & AI, Exam Preparation and Reading.
+- Added a local Study Collection summary showing how many destinations are saved on this device.
+- Improved Study Centre topic search to match all words across resource names, descriptions, categories and website addresses, then rank results by relevance.
+- Added a direct TV APK download shortcut in Settings, opening the public GitHub Releases page.
+- Added an automated GitHub Release workflow that builds and publishes the V16 debug APK as a downloadable release asset after V16 is merged into main.
+- Preserved V15 Smart Command Bar, recent activity, Webverse discovery, voice privacy, Android TV navigation and Device Remote.
+- Updated Android version to 16.0.0 / versionCode 16.
+
 
 
 ## V13.0 highlights
@@ -74,7 +76,7 @@ A TV-first Kotlin Android app with a mixed study, gaming and device dashboard, a
 
 ## Android TV / Xiaomi Mi TV compatibility
 
-The APK targets Android 5.0 (API 21) and includes the Android TV Leanback launcher category. It is intended for compatible Xiaomi Mi TV models running Android TV or Google TV, and Sony BRAVIA Android/Google TV models. Actual compatibility depends on the exact model, firmware, available browser and Android TV implementation. Sideloading and physical testing on each target TV are still required. It does not run natively on Xiaomi TVs using a non-Android operating system.
+The APK targets Android 5.0 (API 21) and includes the Android TV Leanback launcher category. It is intended for compatible Xiaomi Mi TV models running Android TV or Google TV, and Sony BRAVIA Android/Google TV models. V16 publishes a public APK asset on GitHub Releases so a compatible TV browser can download it directly; a USB pen drive is not required when the TV supports browser downloads and package installation. Actual compatibility depends on the exact model, firmware, browser and Android TV implementation. It does not run natively on Xiaomi TVs using a non-Android operating system.
 
 ## Important limits and privacy
 
