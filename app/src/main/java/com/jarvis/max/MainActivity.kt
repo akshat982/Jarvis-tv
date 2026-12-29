@@ -220,7 +220,7 @@ class MainActivity:Activity(){
    navPanel.addView(item,LinearLayout.LayoutParams(if(resources.configuration.screenWidthDp>=900)205 else 168,53).apply{bottomMargin=7})
   }
   navPanel.addView(android.view.View(this).apply{setBackgroundColor(Color.rgb(24,61,82))},LinearLayout.LayoutParams(-1,1).apply{topMargin=12;bottomMargin=10})
-  navPanel.addView(label("BUILD  •  V19.0",9f,muted,true))
+  navPanel.addView(label("BUILD  •  V21.0",9f,muted,true))
   body.addView(navPanel,LinearLayout.LayoutParams(if(resources.configuration.screenWidthDp>=900)220 else 184,-1))
   content=LinearLayout(this).apply{orientation=1;setPadding(24,22,24,24);background=box(Color.rgb(10,20,34))}
   contentScroll=ScrollView(this).apply{isFillViewport=true;clipToPadding=false;overScrollMode=ScrollView.OVER_SCROLL_IF_CONTENT_SCROLLS}
@@ -229,7 +229,7 @@ class MainActivity:Activity(){
   root.addView(body,LinearLayout.LayoutParams(-1,0,1f))
   val footer=LinearLayout(this).apply{orientation=0;gravity=Gravity.CENTER_VERTICAL;setPadding(4,11,4,0)}
   footer.addView(label("J.A.R.V.I.S. MAX",9f,muted,true),LinearLayout.LayoutParams(0,-2,1f))
-  footer.addView(label("V19.0  •  ANDROID TV + MULTI-DEVICE  •  LOCAL-FIRST",9f,Color.rgb(88,141,164),true))
+  footer.addView(label("V21.0  •  ANDROID TV + MULTI-DEVICE  •  LOCAL-FIRST",9f,Color.rgb(88,141,164),true))
   root.addView(footer)
   rootFrame=FrameLayout(this)
   rootFrame.addView(root,FrameLayout.LayoutParams(-1,-1))
@@ -291,7 +291,7 @@ class MainActivity:Activity(){
   heroText.addView(label("WELCOME TO YOUR DIGITAL WORKSPACE",10f,Color.rgb(151,235,255),true))
   heroText.addView(label("LEARN. PLAY.\nCONNECT.",29f,Color.WHITE,true),LinearLayout.LayoutParams(-1,-2).apply{topMargin=5})
   heroText.addView(label("Study tools, games, creative resources and device controls — together in one place.",13f,Color.rgb(211,232,243)))
-  heroText.addView(label("J.A.R.V.I.S. MAX  •  V19.0",10f,cyan,true),LinearLayout.LayoutParams(-1,-2).apply{topMargin=8})
+  heroText.addView(label("J.A.R.V.I.S. MAX  •  V21.0",10f,cyan,true),LinearLayout.LayoutParams(-1,-2).apply{topMargin=8})
   hero.addView(heroText,LinearLayout.LayoutParams(0,-2,1f))
   val emblem=TextView(this).apply{text="◉";textSize=56f;gravity=Gravity.CENTER;setTextColor(cyan);background=GradientDrawable(GradientDrawable.Orientation.TL_BR,intArrayOf(Color.rgb(14,91,121),Color.rgb(7,31,52))).apply{shape=GradientDrawable.OVAL;setStroke(2,Color.rgb(65,208,241))}}
   hero.addView(emblem,LinearLayout.LayoutParams(104,104).apply{leftMargin=18})
@@ -300,7 +300,7 @@ class MainActivity:Activity(){
   val hour=java.util.Calendar.getInstance().get(java.util.Calendar.HOUR_OF_DAY)
   val greeting=when(hour){in 5..11->"GOOD MORNING";in 12..16->"GOOD AFTERNOON";in 17..21->"GOOD EVENING";else->"WELCOME BACK"}
   heroText.getChildAt(0).let{(it as? TextView)?.text=greeting+" • YOUR WORKSPACE"}
-  heroText.getChildAt(3).let{(it as? TextView)?.text="J.A.R.V.I.S. MAX  •  V19.0"}
+  heroText.getChildAt(3).let{(it as? TextView)?.text="J.A.R.V.I.S. MAX  •  V21.0"}
 
   section("SMART COMMAND BAR  /  SEARCH YOUR WORKSPACE")
   card("ONE SEARCH • MANY DESTINATIONS","Search for a workspace or describe what you want to do. J.A.R.V.I.S. matches local app sections and the bundled Webverse catalogue on this device. No cloud AI or API key is required.","LOCAL COMMAND")
@@ -400,6 +400,21 @@ class MainActivity:Activity(){
   }else{
    favouriteEntries.forEach{entry->content.addView(button("★  "+entry.name+"   •   "+entry.category){openEntry(entry)},LinearLayout.LayoutParams(-1,46).apply{bottomMargin=6})}
    content.addView(button("OPEN ALL SAVED RESOURCES"){open("WEBVERSE")},LinearLayout.LayoutParams(-1,42).apply{bottomMargin=8})
+  }
+
+  section("SCIENCE READING LIST  /  QUICK RESUME")
+  val dashboardResearch=savedResearch()
+  if(dashboardResearch.length()==0){
+   card("YOUR RESEARCH DESK IS READY","Save a NASA Science, NASA News or NASA JPL story in Science Research. Your reading list will appear here for a quick return.","LOCAL READING LIST")
+  }else{
+   card("CONTINUE READING",dashboardResearch.length().toString()+" stories saved on this TV. Open a saved story directly or visit the full research desk.","SCIENCE")
+   for(i in 0 until minOf(3,dashboardResearch.length())){
+    val item=dashboardResearch.optJSONObject(i)?:continue
+    val title=item.optString("title","Saved NASA story")
+    val link=item.optString("link","")
+    content.addView(button("↗  "+title.take(62)){try{val uri=Uri.parse(link);if(uri.scheme=="https"&&!uri.host.isNullOrBlank())startActivity(Intent(Intent.ACTION_VIEW,uri))else throw IllegalArgumentException("Invalid research link")}catch(_:Exception){Toast.makeText(this,"Could not open the saved research link.",Toast.LENGTH_SHORT).show()}},LinearLayout.LayoutParams(-1,46).apply{bottomMargin=6})
+   }
+   content.addView(button("OPEN SCIENCE RESEARCH DESK  →"){open("SCIENCE")},LinearLayout.LayoutParams(-1,42).apply{bottomMargin=8})
   }
 
   section("RECENT ACTIVITY  /  PICK UP WHERE YOU LEFT OFF")
@@ -689,7 +704,7 @@ private fun webverse(){
  }
  private fun command(){
   clear("COMMAND CENTRE","A live overview of app features, local library activity and connection status, with useful shortcuts.")
-  card("BUILD & VERSION","J.A.R.V.I.S. MAX V19.0 • Android TV / Google TV app • versionCode 20.","APPLICATION")
+  card("BUILD & VERSION","J.A.R.V.I.S. MAX V21.0 • Android TV / Google TV app • versionCode 21.","APPLICATION")
   card("WEBVERSE LIBRARY",entries.size.toString()+" bundled website destinations. Search, category filters, favourites and recent history are available. This is not yet a 2,000+ catalogue.","DIRECTORY")
   card("SAVED RESOURCES",savedUrls().size.toString()+" favourites stored locally on this TV. Open Webverse or Study Centre to manage them.","PERSONAL")
   card("RECENT DESTINATIONS",recentUrls().size.toString()+" recently opened websites stored locally.","HISTORY")

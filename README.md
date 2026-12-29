@@ -1,4 +1,12 @@
-# J.A.R.V.I.S. MAX V19.0
+# J.A.R.V.I.S. MAX V21.0
+
+## V21.0 — Dashboard Research Quick Resume
+
+- Added a Science Research reading-list panel to Overview.
+- Saved NASA/JPL stories can be reopened directly from the TV dashboard.
+- Shows the saved count and a shortcut to the full Science Research desk.
+- Keeps the reading list local to the device and preserves existing research and workspace features.
+- Updated Android version to 21.0.0 / versionCode 21.
 
 ## V19.0 — Science Research & Creator About
 
