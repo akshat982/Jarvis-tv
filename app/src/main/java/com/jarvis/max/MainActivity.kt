@@ -821,7 +821,7 @@ private fun webverse(){
  private fun settings(){
   clear("SYSTEM SETTINGS","Personal controls for local search, saved Webverse data, voice privacy and connected features.")
   card("TV COMPATIBILITY","Targets Android TV and Google TV devices with Leanback launcher support and D-pad navigation, including compatible Xiaomi Mi TV models. Exact TV firmware and hardware still need physical testing.","ANDROID TV")
-  card("INTERFACE","V19.0 upgrades the Overview dashboard with tappable Study, Games and Device worlds, a quick-return Favourites strip, clearer TV focus states and updated workspace labels. Search stays on this device.")
+  card("INTERFACE","V20.0 adds a locally stored Science Research reading list with save, open and remove actions, alongside the V19 live NASA feeds and creator About page.")
   card("LOCAL WEBVERSE DATA",savedUrls().size.toString()+" saved favourites • "+recentUrls().size.toString()+" recent destinations. This data stays in this app's local storage.","ON THIS DEVICE")
   card("VOICE PRIVACY","Microphone recognition runs only while the app is in the foreground and automatic listening is enabled. Pause it at any time from Voice. Android microphone permission is required.")
   card("SMART COMMAND SEARCH","Matches workspace names and the bundled catalogue locally. It is a lightweight search assistant, not a generative AI model; no cloud provider or API key is configured.")
