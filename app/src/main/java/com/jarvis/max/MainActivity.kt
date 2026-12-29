@@ -145,92 +145,73 @@ class MainActivity:Activity(){
  private fun card(t:String,d:String,tag:String=""){val v=LinearLayout(this).apply{orientation=1;setPadding(18,15,18,15);background=box(Color.rgb(14,31,49))};val row=LinearLayout(this).apply{orientation=0;gravity=Gravity.CENTER_VERTICAL};row.addView(label(t,16f,cyan,true),LinearLayout.LayoutParams(0,-2,1f));if(tag.isNotEmpty())row.addView(label(tag.uppercase(),9f,Color.rgb(139,224,197),true));v.addView(row);v.addView(label(d,12f,muted),LinearLayout.LayoutParams(-1,-2).apply{topMargin=7});content.addView(v,LinearLayout.LayoutParams(-1,-2).apply{bottomMargin=10})}
  private fun scrollList(parent:LinearLayout):LinearLayout{val l=LinearLayout(this).apply{orientation=1};val sc=ScrollView(this).apply{isFillViewport=true;isNestedScrollingEnabled=true;overScrollMode=ScrollView.OVER_SCROLL_IF_CONTENT_SCROLLS};sc.addView(l,FrameLayout.LayoutParams(-1,-2));parent.addView(sc,LinearLayout.LayoutParams(-1,0,1f));return l}
  private fun home(){
-  clear("COMMAND DECK","V4.0 • Your personal launch system for learning, games, creative discovery and connected devices. Choose a module to see its purpose, controls and practical limits.")
+  clear("OVERVIEW  /  YOUR COMMAND SPACE","A combined learning, gaming and connected-device hub. Pick a workspace or jump straight into a module.")
   val hero=LinearLayout(this).apply{
-   orientation=0;gravity=Gravity.CENTER_VERTICAL;setPadding(24,24,24,24)
-   background=GradientDrawable(GradientDrawable.Orientation.TL_BR,
-    intArrayOf(Color.rgb(5,82,112),Color.rgb(9,39,68),Color.rgb(10,24,43))).apply{
-     cornerRadius=24f;setStroke(2,Color.rgb(35,145,181))
-    }
+   orientation=0;gravity=Gravity.CENTER_VERTICAL;setPadding(24,22,24,22)
+   background=GradientDrawable(GradientDrawable.Orientation.TL_BR,intArrayOf(Color.rgb(5,91,119),Color.rgb(12,42,68),Color.rgb(8,20,37))).apply{cornerRadius=26f;setStroke(2,Color.rgb(42,169,205))}
   }
   val heroText=LinearLayout(this).apply{orientation=1}
-  heroText.addView(label("WELCOME BACK",10f,Color.rgb(130,231,255),true))
-  heroText.addView(label("YOUR WORLD.\nYOUR COMMAND.",27f,Color.WHITE,true))
-  heroText.addView(label("Launch a module, continue learning or explore something new.",13f,Color.rgb(205,229,240)))
-  heroText.addView(label("J.A.R.V.I.S. MAX  •  ANDROID TV EDITION  •  V4.0",10f,cyan,true))
+  heroText.addView(label("WELCOME TO YOUR DIGITAL WORKSPACE",10f,Color.rgb(151,235,255),true))
+  heroText.addView(label("LEARN. PLAY.\nCONNECT.",29f,Color.WHITE,true),LinearLayout.LayoutParams(-1,-2).apply{topMargin=5})
+  heroText.addView(label("Study tools, games, creative resources and device controls — together in one place.",13f,Color.rgb(211,232,243)))
+  heroText.addView(label("J.A.R.V.I.S. MAX  •  V5.0",10f,cyan,true),LinearLayout.LayoutParams(-1,-2).apply{topMargin=8})
   hero.addView(heroText,LinearLayout.LayoutParams(0,-2,1f))
-  val emblem=TextView(this).apply{
-   text="◉";textSize=54f;gravity=Gravity.CENTER;setTextColor(cyan)
-   background=GradientDrawable(GradientDrawable.Orientation.TL_BR,
-    intArrayOf(Color.rgb(12,75,101),Color.rgb(7,34,55))).apply{
-     shape=GradientDrawable.OVAL;setStroke(2,Color.rgb(57,190,224))
-    }
+  val emblem=TextView(this).apply{text="◉";textSize=56f;gravity=Gravity.CENTER;setTextColor(cyan);background=GradientDrawable(GradientDrawable.Orientation.TL_BR,intArrayOf(Color.rgb(14,91,121),Color.rgb(7,31,52))).apply{shape=GradientDrawable.OVAL;setStroke(2,Color.rgb(65,208,241))}}
+  hero.addView(emblem,LinearLayout.LayoutParams(104,104).apply{leftMargin=18})
+  content.addView(hero,LinearLayout.LayoutParams(-1,-2).apply{bottomMargin=14})
+
+  section("THE THREE WORLDS  /  STUDY • GAMES • DEVICES")
+  val worlds=GridLayout(this).apply{columnCount=3;useDefaultMargins=false}
+  fun world(icon:String,title:String,detail:String,accent:Int):LinearLayout=LinearLayout(this).apply{
+   orientation=1;gravity=Gravity.CENTER_VERTICAL;setPadding(17,14,15,14)
+   background=GradientDrawable(GradientDrawable.Orientation.TL_BR,intArrayOf(accent,Color.rgb(10,25,42))).apply{cornerRadius=20f;setStroke(1,Color.rgb(47,106,136))}
+   addView(label(icon,35f,Color.WHITE,true))
+   addView(label(title,15f,cyan,true),LinearLayout.LayoutParams(-1,-2).apply{topMargin=5})
+   addView(label(detail,10f,muted),LinearLayout.LayoutParams(-1,-2).apply{topMargin=4})
   }
-  hero.addView(emblem,LinearLayout.LayoutParams(94,94).apply{leftMargin=16})
-  content.addView(hero,LinearLayout.LayoutParams(-1,-2).apply{bottomMargin=18})
+  listOf(
+   world("✏️  📐  🧭","STUDY LAB","Pencil • ruler • compass • learning tools",Color.rgb(23,62,77)),
+   world("🖥️  🎮  🏓","PLAY ARENA","PC gaming • game library • table games",Color.rgb(35,49,78)),
+   world("📱  ⌨️  📡","DEVICE HUB","Phone • tablet • laptop • TV remote",Color.rgb(25,57,70))
+  ).forEach{v->worlds.addView(v,GridLayout.LayoutParams().apply{width=0;height=-2;columnSpec=GridLayout.spec(GridLayout.UNDEFINED,1f);setMargins(0,0,9,9)})}
+  content.addView(worlds)
+
   section("MISSION CONTROL  /  QUICK LAUNCH")
-  val grid=GridLayout(this).apply{columnCount=2;useDefaultMargins=false}
   val modules=listOf(
-   Triple("01","STUDY CENTRE","STUDY"),
-   Triple("02","GAMES LIBRARY","GAMES"),
-   Triple("03","WEBVERSE DIRECTORY","WEBVERSE"),
-   Triple("04","REALME PAD REMOTE","REMOTE")
+   Triple("✏️  01","STUDY CENTRE","STUDY"),
+   Triple("🎮  02","GAMES LIBRARY","GAMES"),
+   Triple("🌐  03","WEBVERSE","WEBVERSE"),
+   Triple("📱  04","DEVICE REMOTE","REMOTE"),
+   Triple("🎙️  05","VOICE ASSISTANT","VOICE"),
+   Triple("⚙️  06","COMMAND CENTRE","COMMAND")
   )
+  val grid=GridLayout(this).apply{columnCount=2;useDefaultMargins=false}
   modules.forEachIndexed{index,m->
    val tile=LinearLayout(this).apply{
-    orientation=1;gravity=Gravity.CENTER_VERTICAL;setPadding(18,16,16,15)
-    background=GradientDrawable(GradientDrawable.Orientation.TL_BR,
-     intArrayOf(Color.rgb(18,48,70),Color.rgb(11,27,45))).apply{
-      cornerRadius=18f;setStroke(1,Color.rgb(39,100,128))
-     }
+    orientation=1;gravity=Gravity.CENTER_VERTICAL;setPadding(18,14,16,14)
+    background=GradientDrawable(GradientDrawable.Orientation.TL_BR,intArrayOf(Color.rgb(18,49,72),Color.rgb(10,26,44))).apply{cornerRadius=18f;setStroke(1,Color.rgb(39,110,142))}
     isFocusable=true;isClickable=true;setOnClickListener{open(m.third)}
-    setOnFocusChangeListener{v,focused->
-     v.background=GradientDrawable(GradientDrawable.Orientation.TL_BR,
-      intArrayOf(if(focused)Color.rgb(22,94,122) else Color.rgb(18,48,70),
-       if(focused)Color.rgb(13,51,76) else Color.rgb(11,27,45))).apply{
-        cornerRadius=18f;setStroke(if(focused)2 else 1,if(focused)cyan else Color.rgb(39,100,128))
-       }
-     v.setElevation(if(focused)7f else 1f)
-    }
-    addView(label(m.first,10f,cyan,true))
-    addView(label(m.second,16f,Color.WHITE,true),LinearLayout.LayoutParams(-1,-2).apply{topMargin=5})
-    addView(label("ENTER MODULE   →",9f,muted,true),LinearLayout.LayoutParams(-1,-2).apply{topMargin=8})
+    setOnFocusChangeListener{v,focused->v.background=GradientDrawable(GradientDrawable.Orientation.TL_BR,intArrayOf(if(focused)Color.rgb(22,99,129) else Color.rgb(18,49,72),if(focused)Color.rgb(13,51,76) else Color.rgb(10,26,44))).apply{cornerRadius=18f;setStroke(if(focused)2 else 1,if(focused)cyan else Color.rgb(39,110,142))};v.setElevation(if(focused)7f else 1f)}
+    addView(label(m.first,11f,cyan,true))
+    addView(label(m.second,16f,Color.WHITE,true),LinearLayout.LayoutParams(-1,-2).apply{topMargin=4})
+    addView(label("OPEN WORKSPACE   →",9f,muted,true),LinearLayout.LayoutParams(-1,-2).apply{topMargin=6})
    }
-   val lp=GridLayout.LayoutParams().apply{
-    width=0;height=112;columnSpec=GridLayout.spec(GridLayout.UNDEFINED,1f)
-    setMargins(0,0,if(index%2==0)10 else 0,10)
-   }
-   grid.addView(tile,lp)
+   grid.addView(tile,GridLayout.LayoutParams().apply{width=0;height=96;columnSpec=GridLayout.spec(GridLayout.UNDEFINED,1f);setMargins(0,0,if(index%2==0)9 else 0,9)})
   }
   content.addView(grid)
-  section("LIVE DIRECTORY")
+
+  section("LOCAL LIBRARY  /  LIVE COUNTS")
   val stats=GridLayout(this).apply{columnCount=3}
-  fun metric(value:String,caption:String):LinearLayout=LinearLayout(this).apply{
-   orientation=1;setPadding(14,14,10,14)
-   background=box(Color.rgb(14,34,53))
-   addView(label(value,22f,cyan,true))
-   addView(label(caption,9f,muted,true))
-  }
-  val gameCount=entries.count{it.category in listOf("Games","Puzzle & Logic","Board & Strategy","Geography & Trivia","Word & Quiz","Casual & Arcade","Learning Games","Game Platforms")}
-  listOf(metric(entries.size.toString(),"WEB RESOURCES"),metric(gameCount.toString(),"GAME LINKS"),metric(if(server!=null)"ON" else "READY","REMOTE STATUS")).forEach{
-   stats.addView(it,GridLayout.LayoutParams().apply{
-    width=0;height=-2;columnSpec=GridLayout.spec(GridLayout.UNDEFINED,1f);setMargins(0,0,8,0)
-   })
-  }
+  fun metric(value:String,caption:String)=LinearLayout(this).apply{orientation=1;setPadding(14,13,10,13);background=box(Color.rgb(14,34,53));addView(label(value,22f,cyan,true));addView(label(caption,9f,muted,true))}
+  val gameCount=entries.count{it.category in gameCategories}
+  listOf(metric(entries.size.toString(),"WEB RESOURCES"),metric(gameCount.toString(),"GAME LINKS"),metric(if(voiceEnabled)"AUTO VOICE ON" else "VOICE PAUSED","VOICE MODE")).forEach{stats.addView(it,GridLayout.LayoutParams().apply{width=0;height=-2;columnSpec=GridLayout.spec(GridLayout.UNDEFINED,1f);setMargins(0,0,8,0)})}
   content.addView(stats)
-  section("YOUR SYSTEM")
-  card("Study Centre","Subject navigation and searchable learning resources for Mathematics, Science, English, Social Studies, Computing and more.","LEARNING")
-  card("Games Library","Browse the bundled browser-game directory by genre. These are website links, not installed native games.","DISCOVERY")
-  card("Webverse","Find learning, coding, design, creator, business and entertainment destinations. Use intent collections, search, favourites and recently opened history. The bundled list is currently "+entries.size+" entries; it is not yet a 2,000+ directory.","DIRECTORY")
-  card("Tablet Remote","Pair a Realme Pad or another browser-enabled phone/tablet on the same trusted Wi-Fi. Use its D-pad and touchpad to navigate this J.A.R.V.I.S. screen; it does not control the whole television.","CONNECTED")
-  card("Voice & automation","Use push-to-talk section commands when the TV has a compatible speech-recognition service. This is navigation, not an AI conversation engine; camera gestures and cloud AI are not included.","LIMITED")
-  section("RECENT MODULES")
-  val recent=LinearLayout(this).apply{orientation=0}
-  listOf("VOICE" to "VOICE","COMMAND CENTRE" to "COMMAND","SETTINGS" to "SETTINGS").forEach{item->
-   recent.addView(button(item.first){open(item.second)},LinearLayout.LayoutParams(0,48,1f).apply{rightMargin=7})
-  }
-  content.addView(recent)
- } private fun searchField(h:String)=EditText(this).apply{hint=h;setSingleLine(true);setTextColor(Color.WHITE);setHintTextColor(muted);setPadding(14,0,14,0);background=box(Color.rgb(25,39,56))}
+  section("QUICK STATUS")
+  card("Voice assistant",if(voiceEnabled)"Automatic listening is enabled while J.A.R.V.I.S. MAX is open and active, subject to microphone permission and speech-service support." else "Voice listening is paused. Open Voice to resume it.","VOICE")
+  card("Device Remote","Open Device Remote on the TV, then enter its local address in a browser on another device connected to the same Wi-Fi.","SECOND SCREEN")
+  card("Games & study","The libraries open curated web destinations. They are not native games or offline lessons installed inside the APK.","LIBRARIES")
+ }
+ private fun searchField(h:String)=EditText(this).apply{hint=h;setSingleLine(true);setTextColor(Color.WHITE);setHintTextColor(muted);setPadding(14,0,14,0);background=box(Color.rgb(25,39,56))}
  private fun study(group:String){
   clear("STUDY CENTRE","Choose a clearly labelled subject and explore its learning resources.")
   val search=searchField("Search subject, topic or resource");content.addView(search,LinearLayout.LayoutParams(-1,48).apply{bottomMargin=10})
