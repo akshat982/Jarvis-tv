@@ -3,7 +3,7 @@ name: Build JARVIS MAX Android APK
 on:
   workflow_dispatch:
   push:
-    branches: [main, master, jarvis-max-phase9-upgrade]
+    branches: [main, master, jarvis-max-phase9-upgrade, jarvis-max-v4, jarvis-max-v5]
     paths:
       - 'app/**'
       - '*.gradle.kts'
@@ -50,17 +50,26 @@ jobs:
           python3 - <<'PY'
           import json
           from pathlib import Path
+          from urllib.parse import urlparse
           entries = json.loads(Path("app/src/main/assets/catalog.json").read_text(encoding="utf-8"))
-          assert isinstance(entries, list) and entries, "catalog must be a non-empty JSON array"
+          assert isinstance(entries, list) and len(entries) >= 150, "catalog must retain at least 150 reviewed entries"
+          urls = set()
           names = set()
           for index, item in enumerate(entries):
               for field in ("name", "url", "category", "pricing", "description"):
                   assert isinstance(item.get(field), str) and item[field].strip(), f"entry {index} missing {field}"
-              assert item["url"].startswith("https://"), f"entry {index} is not HTTPS"
-              key = item["url"].rstrip("/").lower()
-              assert key not in names, f"duplicate catalogue URL: {item['url']}"
-              names.add(key)
-          print(f"Validated {len(entries)} catalogue entries.")
+              parsed = urlparse(item["url"])
+              assert parsed.scheme == "https" and parsed.netloc, f"entry {index} has an invalid HTTPS URL"
+              key = (parsed.netloc.lower(), parsed.path.rstrip("/").lower(), parsed.query)
+              assert key not in urls, f"duplicate catalogue URL: {item['url']}"
+              urls.add(key)
+              name_key = item["name"].strip().casefold()
+              assert name_key not in names, f"duplicate catalogue name: {item['name']}"
+              names.add(name_key)
+          categories = {item["category"] for item in entries}
+          required = {"Coding", "Science", "Maths", "English", "Design", "Games"}
+          assert required.issubset(categories), f"missing expected catalogue categories: {required - categories}"
+          print(f"Validated {len(entries)} catalogue entries across {len(categories)} categories.")
           PY
 
       - name: Build debug APK

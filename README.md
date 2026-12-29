@@ -1,26 +1,58 @@
-# J.A.R.V.I.S. MAX V3.0
+# J.A.R.V.I.S. MAX V10.0
 
-A TV-first Kotlin Android application with a premium dark command-deck interface, Study Centre, searchable Games Library, WEBVERSE directory and local Realme Pad browser remote.
+A TV-first Kotlin Android app with a mixed study, gaming and device dashboard, a contextual Command Centre, foreground voice navigation and a responsive multi-device browser remote.
 
-## V3.0 features
+## V10.0 highlights
 
-- **Persistent favourites:** save/unsave directory entries; saved resources, saved games and favourites have dedicated filters.
-- **Recently opened:** stores the last 12 successfully launched website destinations locally and displays them in WEBVERSE.
-- **TV navigation:** D-pad Up/Down/Left/Right, OK and Back commands for J.A.R.V.I.S. UI navigation.
-- **Tablet pointer:** browser touchpad supports pointer movement, tap/click and drag within the app UI.
-- **Remote reliability:** remote worker pool is recreated on each start so the local server can be stopped and restarted in one app session.
-- **Compatibility:** Android minSdk API 21. Android APK support does not extend to non-Android platforms such as Samsung Tizen, LG webOS or Roku.
-- **Safety:** external links are restricted to HTTP/HTTPS; the remote uses six-digit pairing and should remain on trusted home Wi-Fi.
+- Webverse task shortcuts let users start searches for thumbnails, video editing, animation, coding, science study and business planning.
+- Search now ranks matches by relevance across names, categories, descriptions and website addresses, and supports multi-word queries.
+- Added 13 reviewed destinations for vector design, drawing, video/motion editing, interactive stories, animation, pixel art, coding practice and licensed media.
+- Pricing labels distinguish fully free resources from free tiers or resources with varying licence/access terms.
+- Android app version 10.0.0.
 
-## Current limits
+## V9.0 highlights
 
-- The bundled catalogue has **174 entries**, not 2,000+. It is not inflated with fabricated websites.
-- Game entries are third-party browser destinations, not native games bundled in the APK. Some sites may include ads, paid features, accounts, regional restrictions or age/content restrictions.
-- The tablet remote controls the J.A.R.V.I.S. app UI only; it does not control TV power, volume, channels, settings or other apps.
-- The local remote uses HTTP. Keep the pairing code private and never expose port 8765 to the public internet.
-- Cloud AI chat, camera-based hand gestures, universal TV control and native Tizen/webOS/Roku apps are not implemented.
-- CI success verifies compilation and APK archive integrity, not physical-device testing.
+- Study Centre subject navigation now shows catalogue counts and adapts its sidebar width to display size.
+- Games Library provides clearer collection descriptions, saved-game empty states and safer destination guidance.
+- Resource cards use a clearer price/access chip, improved spacing and accessibility descriptions.
+
+## V8.0 highlights
+
+- Premium information cards with accent rails, clearer title hierarchy and category chips.
+- Responsive Overview world cards and quick-launch grid for wide TV, medium and narrow displays.
+- Android app version 8.0.0.
+
+## V7.0 highlights
+
+- **Expanded Webverse:** 210 curated website destinations, up from 177, including additional India-focused study resources, science simulations, AI/coding learning, creator software and STEM games.
+- **Study Centre pathways:** added Physics & Experiments, AI & Robotics and Exam & Textbooks collections, with URL-aware search and alphabetical results.
+- **Games Library:** added a STEM & Learning collection for science and educational game destinations.
+- **Quality:** existing favourites, recent history, voice navigation and Device Remote are retained.
+
+## V5.0 highlights
+
+- **Mixed Overview:** a combined Study Lab, Play Arena and Device Hub dashboard with pencil, ruler, compass, PC, game, ping-pong and connected-device motifs.
+- **Contextual Command Deck:** each section has an explanation and practical actions. Command Centre reports the app's version, local directory, favourites, history, voice status, remote status and supported controls.
+- **Foreground voice assistant:** requests microphone permission and automatically listens while the app is open and active, when enabled and when a compatible Android speech-recognition service is available. It supports spoken navigation for Overview, Study Centre, Games, Webverse, Device Remote, Voice, Command Centre and Settings. It pauses when the app leaves the foreground and can be paused manually.
+- **Device Remote:** renamed from Tablet Remote. The built-in browser remote is designed for phones, tablets, laptops and desktops with a modern browser on the same trusted Wi-Fi network.
+- **Responsive remote page:** redesigned pairing screen, device-aware layout, quick navigation, D-pad, touchpad pointer and keyboard support. D-pad/OK is the fallback when pointer injection is not supported by a TV.
+- **Webverse:** 210 bundled destinations, purpose-led collections, search, favourites and recently opened history.
+- **TV navigation:** Android TV Leanback launcher entry, optional touchscreen and microphone features, D-pad focus navigation and adaptive layouts.
+
+## Android TV / Xiaomi Mi TV compatibility
+
+The APK targets Android 5.0 (API 21) and includes the Android TV Leanback launcher category. It is intended for compatible Xiaomi Mi TV models running Android TV or Google TV, and Sony BRAVIA Android/Google TV models. Actual compatibility depends on the exact model, firmware, available browser and Android TV implementation. Sideloading and physical testing on each target TV are still required. It does not run natively on Xiaomi TVs using a non-Android operating system.
+
+## Important limits and privacy
+
+- Voice requires microphone permission and a compatible speech-recognition service. Recognition runs only while the app is in the foreground and voice is enabled; it is not a hidden background recorder. Some TVs have no supported microphone or speech service.
+- The catalogue contains **210 entries**, not 2,000+. Some destinations are free-tier, ad-supported or freemium; pricing, accounts, regional availability and features can change.
+- Game listings are browser destinations, not native games bundled in the APK.
+- The Device Remote controls the J.A.R.V.I.S. MAX app UI only. It does not control TV power, volume, channels, system settings or other apps.
+- The local remote uses HTTP on the home LAN. Use trusted Wi-Fi only; never expose port 8765 to the public internet.
+- Cloud AI chat, camera-based hand gestures, universal TV control and native apps for Tizen, webOS or Roku are not implemented.
+- CI success verifies compilation, catalogue validation and APK archive integrity. It does not replace physical testing on a Mi TV or BRAVIA.
 
 ## Build
 
-GitHub Actions uses Java 17 and Gradle 8.9, validates the JSON catalogue, builds the debug APK, verifies the APK archive and uploads the jarvis-max-debug-apk artifact.
+GitHub Actions uses Java 17 and Gradle 8.9, validates the JSON catalogue, builds the debug APK, verifies the APK archive and uploads the `jarvis-max-debug-apk` artifact.

@@ -151,50 +151,60 @@ class RemoteServer(private val pairingCode: String, private val onCommand: (Stri
 
     private fun html(): String {
         val body = """<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<meta name="theme-color" content="#07111f"><title>J.A.R.V.I.S. MAX Remote</title>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#07111f"><title>J.A.R.V.I.S. MAX • Device Remote</title>
 <style>
-:root{color-scheme:dark;font-family:Inter,system-ui,Arial,sans-serif;background:#060d18;color:#eaf8ff}
-*{box-sizing:border-box}body{margin:0;padding:22px;max-width:760px;margin:auto;background:radial-gradient(ellipse at 12% 0%,#12364c 0%,#081424 48%,#050a13 100%);min-height:100vh}
-header{display:flex;align-items:center;gap:14px;margin:12px 0 24px}.orb{width:52px;height:52px;border:1px solid #38d8ff;border-radius:50%;display:grid;place-items:center;color:#51ddff;font-size:27px;box-shadow:0 0 24px #0c9bc455}
-h1{font-size:20px;letter-spacing:2px;margin:0;color:#63e2ff}header p{font-size:10px;letter-spacing:1.5px;color:#88a9bd;margin:5px 0 0}
-.panel{border:1px solid #24465a;background:#0b1a2aee;border-radius:18px;padding:17px;margin:12px 0;box-shadow:0 12px 35px #0004}
-.kicker{color:#5fddff;font-weight:700;font-size:10px;letter-spacing:1.6px;margin-bottom:10px}
-input{display:block;width:100%;background:#07111f;border:1px solid #31546a;border-radius:12px;padding:15px;color:#fff;font-size:19px;letter-spacing:7px;text-align:center;outline:none}
-input:focus{border-color:#4edfff;box-shadow:0 0 0 3px #2bb8df28}
-#msg{font-size:13px;color:#9cc2d5;min-height:20px;margin:12px 2px 0}
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-button{border:1px solid #28627d;border-radius:12px;background:linear-gradient(135deg,#12435b,#0e2a40);color:#eafaff;min-height:58px;font-size:13px;font-weight:700;letter-spacing:.5px;padding:10px;cursor:pointer;touch-action:manipulation}
-button:active{background:#176584;transform:scale(.98)}button:focus-visible{outline:3px solid #55defe;outline-offset:2px}
-.dpad{display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:64px 64px 64px;gap:8px;max-width:360px;margin:auto}.dpad button{min-height:58px;font-size:21px}.dpad small{display:block;font-size:9px;letter-spacing:1px}.up{grid-column:2;grid-row:1}.left{grid-column:1;grid-row:2}.ok{grid-column:2;grid-row:2;background:linear-gradient(135deg,#17617b,#10435d)}.right{grid-column:3;grid-row:2}.down{grid-column:2;grid-row:3}#pad{height:230px;position:relative;border:1px solid #28627d;border-radius:16px;background:radial-gradient(ellipse at center,#15374c,#071321);overflow:hidden;touch-action:none;user-select:none}#cross{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-size:28px;color:#64e2ff;pointer-events:none}.padlabel{position:absolute;left:0;right:0;bottom:18px;text-align:center;font-size:10px;line-height:1.7;color:#779bb0;pointer-events:none}.mousebuttons{margin-top:10px}.note{font-size:12px;line-height:1.55;color:#8daabd}.pill{display:inline-block;border:1px solid #26584c;border-radius:99px;padding:6px 10px;color:#9be6c7;font-size:10px;letter-spacing:1px}
-@media(min-width:560px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}body{padding:30px}}
-</style></head><body>
-<header><div class="orb">◉</div><div><h1>J.A.R.V.I.S. MAX</h1><p>WIRELESS TABLET CONTROL  /  LOCAL NETWORK</p></div></header>
-<section class="panel"><div class="kicker">01 / SECURE PAIRING</div><input id="code" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="••••••" aria-label="Six digit pairing code"><p id="msg" role="status">Connect to the same trusted Wi-Fi, then enter the code shown on your TV.</p></section>
-<section class="panel"><div class="kicker">02 / COMMAND DECK</div><div class="grid">
-<button onclick="send('HOME')">⌂ &nbsp; OVERVIEW</button><button onclick="send('STUDY')">▤ &nbsp; STUDY CENTRE</button><button onclick="send('GAMES')">◈ &nbsp; GAMES LIBRARY</button>
-<button onclick="send('WEBVERSE')">◎ &nbsp; WEBVERSE</button><button onclick="send('VOICE')">◉ &nbsp; VOICE</button><button onclick="send('COMMAND')">▦ &nbsp; COMMAND CENTRE</button>
+:root{color-scheme:dark;font-family:Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,Arial,sans-serif;background:#050b15;color:#eaf8ff;--cyan:#5be1ff;--muted:#91adbf;--line:#24516a}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 12% 0%,#174b63 0%,#0b1b2c 38%,#050b15 78%);padding:clamp(14px,3vw,32px)}
+main{width:min(1120px,100%);margin:0 auto}header{display:flex;align-items:center;gap:14px;margin:8px 0 22px}.orb{width:54px;height:54px;flex:none;border:1px solid var(--cyan);border-radius:50%;display:grid;place-items:center;color:var(--cyan);font-size:28px;background:#0a2a3d;box-shadow:0 0 25px #27cfff33}h1{font-size:clamp(18px,3vw,25px);letter-spacing:2px;color:var(--cyan);margin:0}header p{font-size:10px;letter-spacing:1.4px;color:var(--muted);margin:5px 0 0}.online{margin-left:auto;border:1px solid #28614f;background:#0c2b27;color:#9de9ca;border-radius:30px;padding:8px 12px;font-size:10px;letter-spacing:1px;white-space:nowrap}
+.hero,.panel{border:1px solid #24465a;background:linear-gradient(145deg,#10263aee,#091625f5);border-radius:20px;padding:clamp(15px,2.5vw,22px);margin:12px 0;box-shadow:0 15px 38px #0003}.hero{display:grid;grid-template-columns:1fr auto;gap:15px;align-items:center}.eyebrow{font-size:10px;letter-spacing:1.7px;font-weight:800;color:var(--cyan);margin-bottom:8px}.hero h2{font-size:clamp(20px,4vw,31px);line-height:1.1;margin:0 0 8px}.hero p,.note{font-size:12px;line-height:1.6;color:var(--muted);margin:0}.hero-icon{font-size:clamp(40px,7vw,68px);padding:8px 14px;color:var(--cyan)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.grid.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.panel-title{display:flex;align-items:center;gap:9px;margin-bottom:13px;color:var(--cyan);font-size:11px;letter-spacing:1.5px;font-weight:800}.num{display:grid;place-items:center;width:25px;height:25px;border:1px solid #2d718d;border-radius:8px;background:#0d3448}
+input{display:block;width:100%;background:#07111f;border:1px solid #31546a;border-radius:13px;padding:15px;color:#fff;font-size:20px;letter-spacing:9px;text-align:center;outline:none}input:focus{border-color:var(--cyan);box-shadow:0 0 0 3px #2bb8df28}
+button{border:1px solid #28627d;border-radius:13px;background:linear-gradient(135deg,#164b64,#0e2a40);color:#eafaff;min-height:52px;font-size:12px;font-weight:800;letter-spacing:.45px;padding:11px;cursor:pointer;touch-action:manipulation;transition:transform .12s,filter .12s}button:active{filter:brightness(1.35);transform:scale(.98)}button:focus-visible{outline:3px solid var(--cyan);outline-offset:2px}.primary{background:linear-gradient(135deg,#16718e,#10425b);border-color:#4bc8e8}.subtle{background:#0a1b2b;border-color:#24465a;color:#b7d2df}
+#msg{font-size:12px;color:#a8c8d8;min-height:20px;margin:10px 2px 0}.pill{display:inline-block;border:1px solid #28614f;border-radius:99px;padding:6px 10px;color:#9de9ca;font-size:10px;letter-spacing:1px}
+.dpad{display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:62px 62px 62px;gap:8px;max-width:370px;margin:0 auto}.dpad button{min-height:58px;font-size:19px}.dpad small{display:block;font-size:9px;letter-spacing:1px;margin-top:2px}.up{grid-column:2;grid-row:1}.left{grid-column:1;grid-row:2}.ok{grid-column:2;grid-row:2;background:linear-gradient(135deg,#16718e,#10425b)}.right{grid-column:3;grid-row:2}.down{grid-column:2;grid-row:3}
+#pad{height:clamp(190px,30vh,280px);position:relative;border:1px solid #28627d;border-radius:17px;background:radial-gradient(ellipse at center,#183d53,#071321);overflow:hidden;touch-action:none;user-select:none}#cross{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-size:28px;color:var(--cyan);pointer-events:none;text-shadow:0 0 14px var(--cyan)}.padlabel{position:absolute;left:0;right:0;bottom:15px;text-align:center;font-size:10px;line-height:1.7;color:#89aabd;pointer-events:none}.foot{font-size:11px;line-height:1.6;color:#7896a9;margin-top:12px}
+@media(min-width:760px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.control-layout{display:grid;grid-template-columns:1fr 1fr;gap:12px}.control-layout .panel{margin:12px 0}}
+@media(max-width:420px){.grid.three{grid-template-columns:repeat(2,minmax(0,1fr))}.hero{grid-template-columns:1fr}.hero-icon{display:none}.online{font-size:9px;padding:7px 8px}}
+</style></head><body><main>
+<header><div class="orb">◉</div><div><h1>J.A.R.V.I.S. MAX</h1><p>DEVICE REMOTE / LOCAL NETWORK CONTROL</p></div><span class="online">● TV LINK READY</span></header>
+<section class="hero"><div><div class="eyebrow">SECOND SCREEN • MULTI-DEVICE</div><h2>Your device.<br>Your command.</h2><p>Use this page from a phone, tablet, laptop or desktop browser connected to the same Wi-Fi as the TV.</p></div><div class="hero-icon">⌘</div></section>
+<section class="panel"><div class="panel-title"><span class="num">01</span> PAIR WITH YOUR TV</div><input id="code" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="••••••" aria-label="Six digit pairing code"><p id="msg" role="status">Enter the six-digit code displayed in J.A.R.V.I.S. MAX → Device Remote.</p><p class="foot" id="device">Browser device detected • Local connection</p></section>
+<section class="panel"><div class="panel-title"><span class="num">02</span> QUICK NAVIGATION</div><div class="grid three">
+<button onclick="send('HOME')">⌂ &nbsp; OVERVIEW</button><button onclick="send('STUDY')">✎ &nbsp; STUDY CENTRE</button><button onclick="send('GAMES')">🎮 &nbsp; GAMES</button>
+<button onclick="send('WEBVERSE')">◎ &nbsp; WEBVERSE</button><button onclick="send('VOICE')">◉ &nbsp; VOICE</button><button onclick="send('COMMAND')">▦ &nbsp; COMMAND DECK</button>
 <button onclick="send('SETTINGS')">⚙ &nbsp; SETTINGS</button><button onclick="send('BACK')">← &nbsp; BACK</button><button onclick="send('REMOTE')">⌘ &nbsp; REMOTE INFO</button>
 </div></section>
-<section class="panel"><div class="kicker">03 / DIRECTIONAL CONTROL</div><div class="dpad"><button class="up" onclick="send('UP')">▲<small>UP</small></button><button class="left" onclick="send('LEFT')">◀<small>LEFT</small></button><button class="ok" onclick="send('SELECT')">OK<small>SELECT</small></button><button class="right" onclick="send('RIGHT')">▶<small>RIGHT</small></button><button class="down" onclick="send('DOWN')">▼<small>DOWN</small></button></div><p class="note">Move focus between J.A.R.V.I.S. tiles, lists and buttons. Press OK to activate.</p></section><section class="panel"><div class="kicker">04 / TOUCHPAD MOUSE</div><div id="pad"><span id="cross">⊕</span><span class="padlabel">MOVE POINTER HERE<br>Tap to click • Hold and move to drag</span></div><div class="grid mousebuttons"><button onclick="send('POINTER_TAP',lastX,lastY)">TAP / CLICK</button><button id="drag" onclick="toggleDrag()">HOLD TO DRAG</button></div><p class="note">Move the pointer over the TV app, tap to click, or hold drag mode while moving.</p></section><section class="panel"><span class="pill">LIMITED LOCAL CONTROL</span><p class="note">This remote switches J.A.R.V.I.S. MAX sections only. It is not a full Sony TV remote and does not control volume, channels, power or other TV system functions. Keep the pairing code private and use trusted home Wi-Fi only.</p></section>
+<div class="control-layout">
+<section class="panel"><div class="panel-title"><span class="num">03</span> DIRECTIONAL CONTROL</div><div class="dpad"><button class="up" onclick="send('UP')">▲<small>UP</small></button><button class="left" onclick="send('LEFT')">◀<small>LEFT</small></button><button class="ok" onclick="send('SELECT')">OK<small>SELECT</small></button><button class="right" onclick="send('RIGHT')">▶<small>RIGHT</small></button><button class="down" onclick="send('DOWN')">▼<small>DOWN</small></button></div><p class="foot">Move focus between app buttons and tiles. Press OK to activate the selected item.</p></section>
+<section class="panel"><div class="panel-title"><span class="num">04</span> TOUCHPAD POINTER</div><div id="pad"><span id="cross">⊕</span><span class="padlabel">MOVE POINTER HERE<br>Tap to click • Enable drag to hold and move</span></div><div class="grid" style="margin-top:10px"><button class="primary" onclick="send('POINTER_TAP',lastX,lastY)">TAP / CLICK</button><button class="subtle" id="drag" onclick="toggleDrag()">ENABLE DRAG</button></div><p class="foot">Pointer injection depends on the TV firmware. If it does not respond, use the directional pad and OK button.</p></section>
+</div>
+<section class="panel"><div class="panel-title"><span class="num">05</span> CONNECTION & SAFETY</div><span class="pill">LOCAL WI-FI ONLY</span><p class="note" style="margin-top:10px">Keep J.A.R.V.I.S. MAX open on the TV. Both devices must be on the same trusted Wi-Fi network. This remote controls the J.A.R.V.I.S. app only; it does not control TV power, volume, channels or other installed apps. Do not share your pairing code or expose this port to the internet.</p></section>
+</main>
 <script>
-let lastX=.5,lastY=.5,dragging=false,lastMove=0;
+let lastX=.5,lastY=.5,dragging=false,pointerActive=false,lastMove=0;
+const msg=document.getElementById('msg');
+document.getElementById('device').textContent='Connected controller: '+navigator.userAgent.slice(0,90);
 async function send(action,x,y){
- const code=document.getElementById('code').value.trim(),msg=document.getElementById('msg');
- if(!/^\d{6}$/.test(code)){msg.textContent='Enter the six-digit pairing code from your TV.';return;}
+ const code=document.getElementById('code').value.trim();
+ if(!/^\d{6}$/.test(code)){msg.textContent='Enter the six-digit pairing code shown on the TV.';return;}
  const coords=x===undefined?'':'&x='+encodeURIComponent(x)+'&y='+encodeURIComponent(y);
- try{const response=await fetch('/cmd?code='+encodeURIComponent(code)+'&action='+encodeURIComponent(action)+coords,{cache:'no-store'});let data={};try{data=await response.json()}catch(e){}
- if(!response.ok||!data.ok)msg.textContent=data.error||('Request failed ('+response.status+').');
- else if(action!=='POINTER_MOVE')msg.textContent='Connected • '+action;
- }catch(e){msg.textContent='Cannot reach the TV app. Check Wi-Fi and confirm the app is open.';}
+ try{
+  const response=await fetch('/cmd?code='+encodeURIComponent(code)+'&action='+encodeURIComponent(action)+coords,{cache:'no-store'});
+  let data={};try{data=await response.json()}catch(e){}
+  if(!response.ok||!data.ok)msg.textContent=data.error||('Command failed ('+response.status+').');
+  else if(action!=='POINTER_MOVE')msg.textContent='TV connected • '+action.replaceAll('_',' ');
+ }catch(e){msg.textContent='Cannot reach the TV. Check that J.A.R.V.I.S. is open and both devices share the same Wi-Fi.';}
 }
 const pad=document.getElementById('pad'),cross=document.getElementById('cross');
 function locate(e){const b=pad.getBoundingClientRect();lastX=Math.max(0,Math.min(1,(e.clientX-b.left)/b.width));lastY=Math.max(0,Math.min(1,(e.clientY-b.top)/b.height));cross.style.left=(lastX*100)+'%';cross.style.top=(lastY*100)+'%';}
-pad.addEventListener('pointerdown',e=>{e.preventDefault();pad.setPointerCapture(e.pointerId);locate(e);send(dragging?'POINTER_DOWN':'POINTER_TAP',lastX,lastY);});
-pad.addEventListener('pointermove',e=>{if(e.buttons||e.pointerType==='touch'||e.pointerType==='pen'){locate(e);const now=Date.now();if(now-lastMove>55){lastMove=now;send('POINTER_MOVE',lastX,lastY);}}});
-pad.addEventListener('pointerup',e=>{if(dragging)send('POINTER_UP',lastX,lastY);});
-function toggleDrag(){dragging=!dragging;document.getElementById('drag').textContent=dragging?'RELEASE DRAG':'HOLD TO DRAG';send(dragging?'POINTER_DOWN':'POINTER_UP',lastX,lastY);}
-
+pad.addEventListener('pointerdown',e=>{e.preventDefault();pad.setPointerCapture(e.pointerId);pointerActive=true;locate(e);send(dragging?'POINTER_DOWN':'POINTER_TAP',lastX,lastY);});
+pad.addEventListener('pointermove',e=>{if(pointerActive){locate(e);const now=Date.now();if(now-lastMove>65){lastMove=now;send('POINTER_MOVE',lastX,lastY);}}});
+pad.addEventListener('pointerup',e=>{if(pointerActive&&dragging)send('POINTER_UP',lastX,lastY);pointerActive=false;});
+pad.addEventListener('pointercancel',e=>{if(pointerActive&&dragging)send('POINTER_UP',lastX,lastY);pointerActive=false;});
+function toggleDrag(){dragging=!dragging;document.getElementById('drag').textContent=dragging?'DRAG ENABLED • TAP TO STOP':'ENABLE DRAG';if(!dragging&&pointerActive)send('POINTER_UP',lastX,lastY);}
+document.addEventListener('keydown',e=>{const map={ArrowUp:'UP',ArrowDown:'DOWN',ArrowLeft:'LEFT',ArrowRight:'RIGHT',Enter:'SELECT',Escape:'BACK'};if(map[e.key]){e.preventDefault();send(map[e.key]);}});
 </script></body></html>"""
         return reply(200, body, "text/html")
     }

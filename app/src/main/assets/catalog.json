@@ -1216,5 +1216,257 @@
     "category": "Board & Strategy",
     "pricing": "Free / varies",
     "description": "Chess tactics practice with optional paid features."
+  },
+  {
+    "name": "Adobe Express Free Video Editor",
+    "url": "https://www.adobe.com/express/feature/video/editor",
+    "category": "Creator Tools",
+    "pricing": "Free plan / premium features",
+    "description": "Browser-based video editing, templates, text and graphics. Adobe lists a free plan; some advanced assets and features may require payment."
+  },
+  {
+    "name": "Grow with Google India",
+    "url": "https://grow.google/intl/en_in/",
+    "category": "Business & Crafts",
+    "pricing": "Free learning / services vary",
+    "description": "India-focused digital-skills and small-business learning resources. Some linked products or services may have separate terms or costs."
+  },
+  {
+    "name": "Google Business Profile",
+    "url": "https://www.google.com/business/",
+    "category": "Business & Crafts",
+    "pricing": "Free",
+    "description": "Create and manage a business presence on Google Search and Maps. Availability and eligibility depend on business type and location."
+  },
+  {
+    "name": "National Digital Library of India",
+    "url": "https://ndl.iitkgp.ac.in/",
+    "category": "Study",
+    "pricing": "Free / varies",
+    "description": "India's digital library discovery portal for books, learning materials and academic resources; access depends on each item."
+  },
+  {
+    "name": "NROER",
+    "url": "https://nroer.gov.in/",
+    "category": "Study",
+    "pricing": "Free",
+    "description": "National Repository of Open Educational Resources with school learning materials."
+  },
+  {
+    "name": "Virtual Labs",
+    "url": "https://www.vlab.co.in/",
+    "category": "Science",
+    "pricing": "Free",
+    "description": "Remote laboratory experiments and simulations for science and engineering learning."
+  },
+  {
+    "name": "The Physics Classroom",
+    "url": "https://www.physicsclassroom.com/",
+    "category": "Science",
+    "pricing": "Free / varies",
+    "description": "Physics tutorials, concept builders and interactive learning resources."
+  },
+  {
+    "name": "Math Open Reference",
+    "url": "https://www.mathopenref.com/",
+    "category": "Maths",
+    "pricing": "Free",
+    "description": "Interactive geometry and mathematics explanations."
+  },
+  {
+    "name": "Python Documentation",
+    "url": "https://docs.python.org/3/",
+    "category": "Coding",
+    "pricing": "Free",
+    "description": "Official Python language documentation and tutorials."
+  },
+  {
+    "name": "Kotlin Documentation",
+    "url": "https://kotlinlang.org/docs/home.html",
+    "category": "Coding",
+    "pricing": "Free",
+    "description": "Official Kotlin language guides and reference."
+  },
+  {
+    "name": "Android Developers",
+    "url": "https://developer.android.com/",
+    "category": "Coding",
+    "pricing": "Free",
+    "description": "Official Android app development guides, APIs and learning resources."
+  },
+  {
+    "name": "GitHub Docs",
+    "url": "https://docs.github.com/",
+    "category": "Coding",
+    "pricing": "Free",
+    "description": "Guides for repositories, GitHub Actions, collaboration and project workflows."
+  },
+  {
+    "name": "Hugging Face Learn",
+    "url": "https://huggingface.co/learn",
+    "category": "Coding",
+    "pricing": "Free / varies",
+    "description": "Learning courses for machine learning, AI and open-source model tools; some hosted services have separate limits."
+  },
+  {
+    "name": "TensorFlow Playground",
+    "url": "https://playground.tensorflow.org/",
+    "category": "Coding",
+    "pricing": "Free",
+    "description": "Interactive visual introduction to neural networks and machine learning."
+  },
+  {
+    "name": "Teachable Machine",
+    "url": "https://teachablemachine.withgoogle.com/",
+    "category": "Coding",
+    "pricing": "Free",
+    "description": "Browser-based experiments for training simple image, sound and pose models."
+  },
+  {
+    "name": "OBS Studio",
+    "url": "https://obsproject.com/",
+    "category": "Creator Tools",
+    "pricing": "Free",
+    "description": "Free open-source software for video recording and live production; desktop installation required."
+  },
+  {
+    "name": "Shotcut",
+    "url": "https://shotcut.org/",
+    "category": "Creator Tools",
+    "pricing": "Free",
+    "description": "Free open-source video editor for desktop computers; download required."
+  },
+  {
+    "name": "OpenShot Video Editor",
+    "url": "https://www.openshot.org/",
+    "category": "Creator Tools",
+    "pricing": "Free",
+    "description": "Free open-source desktop video editor with tutorials and documentation."
+  },
+  {
+    "name": "Kdenlive",
+    "url": "https://kdenlive.org/en/",
+    "category": "Creator Tools",
+    "pricing": "Free",
+    "description": "Free open-source desktop video editor with guides and project resources."
+  },
+  {
+    "name": "Audacity",
+    "url": "https://www.audacityteam.org/",
+    "category": "Creator Tools",
+    "pricing": "Free",
+    "description": "Free open-source audio recording and editing software; desktop installation required."
+  },
+  {
+    "name": "GIMP",
+    "url": "https://www.gimp.org/",
+    "category": "Design",
+    "pricing": "Free",
+    "description": "Free open-source image editor with tutorials and documentation."
+  },
+  {
+    "name": "NASA Space Place Games",
+    "url": "https://spaceplace.nasa.gov/menu/play/",
+    "category": "Learning Games",
+    "pricing": "Free",
+    "description": "NASA space and Earth science games and activities for learners."
+  },
+  {
+    "name": "Wikimedia Commons",
+    "url": "https://commons.wikimedia.org/",
+    "category": "Design",
+    "pricing": "Free / license varies",
+    "description": "Media library with reusable images, audio and video; check each file's licence and attribution requirements."
+  },
+  {
+    "name": "Vectorpea",
+    "url": "https://www.vectorpea.com/",
+    "category": "Design",
+    "pricing": "Free",
+    "description": "Browser-based vector graphics editor for creating and editing vector artwork."
+  },
+  {
+    "name": "Kleki",
+    "url": "https://kleki.com/",
+    "category": "Design",
+    "pricing": "Free",
+    "description": "Browser painting and drawing tool with layers and export options."
+  },
+  {
+    "name": "Pikimov",
+    "url": "https://pikimov.com/",
+    "category": "Creator Tools",
+    "pricing": "Free",
+    "description": "Browser timeline editor for video, motion design and 2D or 3D projects."
+  },
+  {
+    "name": "Twine",
+    "url": "https://twinery.org/",
+    "category": "Coding",
+    "pricing": "Free",
+    "description": "Open-source tool for creating interactive stories and branching narratives."
+  },
+  {
+    "name": "Bitsy",
+    "url": "https://bitsy.org/",
+    "category": "Creator Tools",
+    "pricing": "Free",
+    "description": "Small browser-based editor for making tiny games and interactive stories."
+  },
+  {
+    "name": "Brush Ninja",
+    "url": "https://brush.ninja/",
+    "category": "Creator Tools",
+    "pricing": "Free",
+    "description": "Browser tool for making simple frame-by-frame animations and animated GIFs."
+  },
+  {
+    "name": "Piskel",
+    "url": "https://www.piskelapp.com/",
+    "category": "Design",
+    "pricing": "Free",
+    "description": "Browser pixel-art editor for sprites and simple animations."
+  },
+  {
+    "name": "Flexbox Froggy",
+    "url": "https://flexboxfroggy.com/",
+    "category": "Coding",
+    "pricing": "Free",
+    "description": "Interactive game for learning CSS Flexbox layout."
+  },
+  {
+    "name": "CSS Diner",
+    "url": "https://flukeout.github.io/",
+    "category": "Coding",
+    "pricing": "Free",
+    "description": "Interactive selector game for practising CSS selectors."
+  },
+  {
+    "name": "Wick Editor",
+    "url": "https://www.wickeditor.com/",
+    "category": "Creator Tools",
+    "pricing": "Free",
+    "description": "Browser-based toolkit for creating animations and interactive projects."
+  },
+  {
+    "name": "OpenProcessing",
+    "url": "https://openprocessing.org/",
+    "category": "Coding",
+    "pricing": "Free / varies",
+    "description": "Community platform for exploring and creating creative-coding sketches; features may vary by account."
+  },
+  {
+    "name": "Mixkit",
+    "url": "https://mixkit.co/",
+    "category": "Creator Tools",
+    "pricing": "Free / varies",
+    "description": "Library of stock video, music and sound effects; check each asset's licence."
+  },
+  {
+    "name": "Freesound",
+    "url": "https://freesound.org/",
+    "category": "Creator Tools",
+    "pricing": "Free / varies",
+    "description": "Community sound library; review the licence and attribution terms for each recording."
   }
 ]
