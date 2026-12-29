@@ -1,4 +1,12 @@
-# J.A.R.V.I.S. MAX V21.0
+# J.A.R.V.I.S. MAX V22.0
+
+## V22.0 — Study Plan & Learning Progress
+
+- Added a six-pathway Study Plan to Study Centre: Maths, Science, Physics, Coding & AI, Exam Preparation and Reading.
+- Mark pathways complete using TV remote focus controls or touchscreen; progress count and bar update immediately.
+- Saves progress locally on the TV and restores it when Study Centre is reopened.
+- Includes a reset action for the study checklist.
+- Updated Android version to 22.0.0 / versionCode 22.
 
 ## V21.0 — Dashboard Research Quick Resume
 

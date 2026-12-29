@@ -220,7 +220,7 @@ class MainActivity:Activity(){
    navPanel.addView(item,LinearLayout.LayoutParams(if(resources.configuration.screenWidthDp>=900)205 else 168,53).apply{bottomMargin=7})
   }
   navPanel.addView(android.view.View(this).apply{setBackgroundColor(Color.rgb(24,61,82))},LinearLayout.LayoutParams(-1,1).apply{topMargin=12;bottomMargin=10})
-  navPanel.addView(label("BUILD  •  V21.0",9f,muted,true))
+  navPanel.addView(label("BUILD  •  V22.0",9f,muted,true))
   body.addView(navPanel,LinearLayout.LayoutParams(if(resources.configuration.screenWidthDp>=900)220 else 184,-1))
   content=LinearLayout(this).apply{orientation=1;setPadding(24,22,24,24);background=box(Color.rgb(10,20,34))}
   contentScroll=ScrollView(this).apply{isFillViewport=true;clipToPadding=false;overScrollMode=ScrollView.OVER_SCROLL_IF_CONTENT_SCROLLS}
@@ -229,7 +229,7 @@ class MainActivity:Activity(){
   root.addView(body,LinearLayout.LayoutParams(-1,0,1f))
   val footer=LinearLayout(this).apply{orientation=0;gravity=Gravity.CENTER_VERTICAL;setPadding(4,11,4,0)}
   footer.addView(label("J.A.R.V.I.S. MAX",9f,muted,true),LinearLayout.LayoutParams(0,-2,1f))
-  footer.addView(label("V21.0  •  ANDROID TV + MULTI-DEVICE  •  LOCAL-FIRST",9f,Color.rgb(88,141,164),true))
+  footer.addView(label("V22.0  •  ANDROID TV + MULTI-DEVICE  •  LOCAL-FIRST",9f,Color.rgb(88,141,164),true))
   root.addView(footer)
   rootFrame=FrameLayout(this)
   rootFrame.addView(root,FrameLayout.LayoutParams(-1,-1))
@@ -291,7 +291,7 @@ class MainActivity:Activity(){
   heroText.addView(label("WELCOME TO YOUR DIGITAL WORKSPACE",10f,Color.rgb(151,235,255),true))
   heroText.addView(label("LEARN. PLAY.\nCONNECT.",29f,Color.WHITE,true),LinearLayout.LayoutParams(-1,-2).apply{topMargin=5})
   heroText.addView(label("Study tools, games, creative resources and device controls — together in one place.",13f,Color.rgb(211,232,243)))
-  heroText.addView(label("J.A.R.V.I.S. MAX  •  V21.0",10f,cyan,true),LinearLayout.LayoutParams(-1,-2).apply{topMargin=8})
+  heroText.addView(label("J.A.R.V.I.S. MAX  •  V22.0",10f,cyan,true),LinearLayout.LayoutParams(-1,-2).apply{topMargin=8})
   hero.addView(heroText,LinearLayout.LayoutParams(0,-2,1f))
   val emblem=TextView(this).apply{text="◉";textSize=56f;gravity=Gravity.CENTER;setTextColor(cyan);background=GradientDrawable(GradientDrawable.Orientation.TL_BR,intArrayOf(Color.rgb(14,91,121),Color.rgb(7,31,52))).apply{shape=GradientDrawable.OVAL;setStroke(2,Color.rgb(65,208,241))}}
   hero.addView(emblem,LinearLayout.LayoutParams(104,104).apply{leftMargin=18})
@@ -300,7 +300,7 @@ class MainActivity:Activity(){
   val hour=java.util.Calendar.getInstance().get(java.util.Calendar.HOUR_OF_DAY)
   val greeting=when(hour){in 5..11->"GOOD MORNING";in 12..16->"GOOD AFTERNOON";in 17..21->"GOOD EVENING";else->"WELCOME BACK"}
   heroText.getChildAt(0).let{(it as? TextView)?.text=greeting+" • YOUR WORKSPACE"}
-  heroText.getChildAt(3).let{(it as? TextView)?.text="J.A.R.V.I.S. MAX  •  V21.0"}
+  heroText.getChildAt(3).let{(it as? TextView)?.text="J.A.R.V.I.S. MAX  •  V22.0"}
 
   section("SMART COMMAND BAR  /  SEARCH YOUR WORKSPACE")
   card("ONE SEARCH • MANY DESTINATIONS","Search for a workspace or describe what you want to do. J.A.R.V.I.S. matches local app sections and the bundled Webverse catalogue on this device. No cloud AI or API key is required.","LOCAL COMMAND")
@@ -442,6 +442,38 @@ class MainActivity:Activity(){
   pathScroll.addView(pathRow)
   content.addView(pathScroll,LinearLayout.LayoutParams(-1,48).apply{bottomMargin=8})
   card("MY STUDY COLLECTION",savedUrls().size.toString()+" saved destinations are available in Saved Resources. Save useful websites from any resource card and return to them here.","PERSONAL LEARNING")
+  section("MY STUDY PLAN  /  TRACK YOUR LEARNING")
+  val studyGoals=listOf("Maths practice","Science & experiments","Physics concepts","Coding & AI","Exam preparation","Reading")
+  val completed=prefs.getStringSet("study_plan_done",emptySet())?.toMutableSet()?:mutableSetOf()
+  val progressLabel=label(completed.size.toString()+" / "+studyGoals.size+" pathways completed on this TV",11f,cyan,true)
+  content.addView(progressLabel,LinearLayout.LayoutParams(-1,-2).apply{bottomMargin=5})
+  val progressBar=ProgressBar(this,null,android.R.attr.progressBarStyleHorizontal).apply{
+   max=studyGoals.size
+   progress=completed.size
+   progressTintList=android.content.res.ColorStateList.valueOf(cyan)
+   progressBackgroundTintList=android.content.res.ColorStateList.valueOf(Color.rgb(31,49,68))
+  }
+  content.addView(progressBar,LinearLayout.LayoutParams(-1,8).apply{bottomMargin=7})
+  studyGoals.forEach{goal->
+   val check=CheckBox(this).apply{
+    text=goal
+    isChecked=goal in completed
+    setTextColor(Color.WHITE)
+    textSize=13f
+    buttonTintList=android.content.res.ColorStateList.valueOf(cyan)
+    contentDescription="Mark $goal as completed"
+    setPadding(8,4,8,4)
+    setOnCheckedChangeListener{_,checked->
+     if(checked)completed.add(goal) else completed.remove(goal)
+     prefs.edit().putStringSet("study_plan_done",completed.toSet()).apply()
+     progressLabel.text=completed.size.toString()+" / "+studyGoals.size+" pathways completed on this TV"
+     progressBar.progress=completed.size
+    }
+   }
+   content.addView(check,LinearLayout.LayoutParams(-1,40))
+  }
+  content.addView(button("RESET STUDY PLAN PROGRESS"){completed.clear();prefs.edit().remove("study_plan_done").apply();study(group)},LinearLayout.LayoutParams(-1,40).apply{bottomMargin=10})
+
   val body=LinearLayout(this).apply{orientation=0};content.addView(body,LinearLayout.LayoutParams(-1,(resources.configuration.screenHeightDp-330).coerceAtLeast(280)))
   val sideItems=LinearLayout(this).apply{orientation=1}
   subjects.forEach{g->
@@ -704,7 +736,7 @@ private fun webverse(){
  }
  private fun command(){
   clear("COMMAND CENTRE","A live overview of app features, local library activity and connection status, with useful shortcuts.")
-  card("BUILD & VERSION","J.A.R.V.I.S. MAX V21.0 • Android TV / Google TV app • versionCode 21.","APPLICATION")
+  card("BUILD & VERSION","J.A.R.V.I.S. MAX V22.0 • Android TV / Google TV app • versionCode 21.","APPLICATION")
   card("WEBVERSE LIBRARY",entries.size.toString()+" bundled website destinations. Search, category filters, favourites and recent history are available. This is not yet a 2,000+ catalogue.","DIRECTORY")
   card("SAVED RESOURCES",savedUrls().size.toString()+" favourites stored locally on this TV. Open Webverse or Study Centre to manage them.","PERSONAL")
   card("RECENT DESTINATIONS",recentUrls().size.toString()+" recently opened websites stored locally.","HISTORY")
