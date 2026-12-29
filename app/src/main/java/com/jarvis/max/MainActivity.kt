@@ -315,11 +315,11 @@ class MainActivity:Activity(){
    }
    val tokens=query.split(Regex("\\s+")).filter{it.isNotBlank()}
    val destinations=listOf(
-    Triple("STUDY CENTRE","STUDY","study learning school maths mathematics science physics experiments english geography history books textbook exam"),
-    Triple("GAMES LIBRARY","GAMES","games game play puzzle arcade strategy quiz"),
-    Triple("WEBVERSE","WEBVERSE","webverse websites website resources tools creator thumbnail video editing animation coding design business craft favourites saved recent"),
+    Triple("STUDY CENTRE","STUDY","study centre learning school maths mathematics science physics experiments english geography history books textbook exam"),
+    Triple("GAMES LIBRARY","GAMES","games library game play puzzle arcade strategy quiz"),
+    Triple("WEBVERSE","WEBVERSE","webverse directory websites website resources tools creator thumbnail video editing animation coding design business craft favourites saved recent"),
     Triple("DEVICE REMOTE","REMOTE","remote device tablet phone controller connect pairing wifi"),
-    Triple("VOICE ASSISTANT","VOICE","voice microphone speech listening"),
+    Triple("VOICE ASSISTANT","VOICE","voice assistant microphone speech listening"),
     Triple("COMMAND CENTRE","COMMAND","command centre diagnostics status system"),
     Triple("SETTINGS","SETTINGS","settings privacy preferences reset"),
     Triple("OVERVIEW","HOME","home overview dashboard workspace")
