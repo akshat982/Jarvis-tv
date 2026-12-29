@@ -1,11 +1,14 @@
-# J.A.R.V.I.S. MAX V14.0
+# J.A.R.V.I.S. MAX V15.0
 
-## V14.0 final-release highlights
+## V15.0 — Smart Workspace & Personalisation
 
-- Added a confirmation-protected local data reset in Settings for Webverse favourites, recent destinations, remembered purpose collection and access filter.
-- Settings shows the current number of saved favourites and recent destinations.
-- The reset preserves the bundled website catalogue and microphone preference.
-- Updated visible build labels and Android version to 14.0.0 / versionCode 14.
+- Added a local Smart Command Bar to Overview. It searches workspace destinations and the bundled Webverse catalogue from one field.
+- Added quick navigation matches for Study Centre, Games Library, Webverse, Device Remote, Voice Assistant, Command Centre, Settings and Overview.
+- Added relevance-ranked local website matches with the existing save/open actions; no cloud AI, API key or network search is required for command matching.
+- Added a time-aware welcome message and a Recent Activity area with one-tap return to the latest opened catalogue destinations.
+- Preserved V14's confirmation-protected local data reset and all existing TV navigation, voice privacy and remote controls.
+- Updated Android version to 15.0.0 / versionCode 15.
+
 
 ## V13.0 highlights
 
