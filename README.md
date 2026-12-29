@@ -1,4 +1,12 @@
-# J.A.R.V.I.S. MAX V16.0
+# J.A.R.V.I.S. MAX V17.0
+
+## V17.0 — Games Library 2.0 & Stable TV Download
+
+- Reworked Games Library with multi-word, relevance-ranked search across titles, descriptions, genres and website addresses.
+- Added quick category filters, category counts, saved-game discovery and remembered category selection.
+- Added a permanent direct APK download address that points to the newest release: https://github.com/akshat982/Jarvis-tv/releases/latest/download/JARVIS-MAX-latest.apk.
+- Release automation now publishes both versioned APKs and the same JARVIS-MAX-latest.apk asset on each release, keeping the direct URL stable through future versions.
+- Updated Android version to 17.0.0 / versionCode 17.
 
 ## V16.0 — Study Centre 2.0 & Direct TV Download
 
