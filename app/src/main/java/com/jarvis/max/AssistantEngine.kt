@@ -34,4 +34,21 @@ internal object AssistantEngine {
   val prefix=prefixes.firstOrNull{text.startsWith(it)}?:return ""
   return text.removePrefix(prefix).trim().take(90)
  }
-}
+
+ fun reply(question:String):String {
+  val q=question.lowercase().trim()
+  return when {
+   q.isBlank()->"Please type a question."
+   listOf("what can you do","help","your features","who are you").any{q.contains(it)}->"I can navigate J.A.R.V.I.S. MAX, search Webverse and Games, open Study Centre, Science Research, Settings and Device Remote, and launch three offline mini-games. I am a compact offline helper, not a full generative AI."
+   "webverse" in q->"Webverse is the bundled website directory. Search by topic or task, choose a collection, and use SAVE to keep a destination. The current directory has 232 entries."
+   "game" in q||"play" in q->"Open Games for browser destinations, or Native Mini-Games for offline Tic-Tac-Toe, Memory Match and Science Quiz."
+   "voice" in q||"microphone" in q->"Microphone input needs Android speech recognition and microphone permission. If unavailable, use the text command box in Voice. Spoken replies need Android TextToSpeech."
+   "remote" in q||"tablet" in q->"Open Device Remote on the TV and connect a browser on the same trusted Wi-Fi using the displayed address and pairing code. It controls this app only."
+   "gravity" in q->"Gravity is the attractive force between objects with mass. Earth's gravity pulls objects toward its centre and gives them weight."
+   "photosynthesis" in q->"Photosynthesis is how plants use light, water and carbon dioxide to make sugars, releasing oxygen as a by-product."
+   "atom" in q->"An atom has a nucleus containing protons and usually neutrons, with electrons occupying regions around the nucleus."
+   "planet" in q->"A planet is a large, nearly round body that orbits a star and has cleared most other objects from its orbital neighbourhood."
+   "internet" in q||"offline" in q->"Navigation, mini-games and this helper work locally. Web destinations, live science feeds and update downloads need internet."
+   else->"I do not have a reliable offline answer for that yet. I can help with app features, Webverse, games, voice, tablet remote, gravity, atoms and photosynthesis. Full open-ended AI requires a model running on the device or an external AI service."
+  }
+ }
