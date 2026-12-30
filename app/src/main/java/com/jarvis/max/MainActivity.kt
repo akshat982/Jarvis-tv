@@ -509,7 +509,7 @@ class MainActivity:Activity(){
  private fun games(){
   clear("GAMES ARENA  /  GAME ON","A bigger browser-game hub with puzzle, strategy, arcade, word, geography and creative game destinations.")
   card("YOUR PLAY ARENA","Explore the expanded game directory. Search titles and genres, save favourites and launch games in your browser. Online games need internet; some sites show ads or offer optional purchases.","LIBRARY GUIDE")
-  card("NATIVE OFFLINE GAMES","Three mini-games are built into this APK. They need no browser, internet connection, account or purchase.","BUILT IN")
+  card("NATIVE OFFLINE GAMES","Nine native mini-games are built into this APK. They need no browser, internet connection, account or purchase.","BUILT IN")
   content.addView(button("OPEN NINE NATIVE MINI-GAMES  →"){startActivity(Intent(this,MiniGamesActivity::class.java))},LinearLayout.LayoutParams(-1,52).apply{bottomMargin=12})
   val search=searchField("Search games — e.g. chess, space puzzle, geography quiz")
   content.addView(search,LinearLayout.LayoutParams(-1,48).apply{bottomMargin=9})
