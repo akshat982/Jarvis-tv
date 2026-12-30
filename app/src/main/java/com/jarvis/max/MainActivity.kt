@@ -197,7 +197,7 @@ class MainActivity:Activity(){
   top.addView(orb,LinearLayout.LayoutParams(55,55).apply{rightMargin=14})
   val brand=LinearLayout(this).apply{orientation=1}
   brand.addView(label("J.A.R.V.I.S.  /  MAX",25f,cyan,true))
-  brand.addView(label("V30.0  •  FINAL CANDIDATE • SYSTEM EDITION  •  LOCAL-FIRST",10f,muted,true))
+  brand.addView(label("V31.0  •  FINAL CANDIDATE • SYSTEM EDITION  •  LOCAL-FIRST",10f,muted,true))
   top.addView(brand,LinearLayout.LayoutParams(0,-2,1f))
   val status=LinearLayout(this).apply{orientation=0;gravity=Gravity.CENTER_VERTICAL;setPadding(12,8,14,8);background=box(Color.rgb(10,42,39))}
   status.addView(label("●",10f,Color.rgb(93,232,175),true))
@@ -289,7 +289,7 @@ class MainActivity:Activity(){
   heroText.addView(label("WELCOME TO YOUR GAMING COMMAND HUB",10f,Color.rgb(255,145,160),true))
   heroText.addView(label("LEARN. PLAY.\nCONNECT.",29f,Color.WHITE,true),LinearLayout.LayoutParams(-1,-2).apply{topMargin=5})
   heroText.addView(label("Study tools, games, creative resources and device controls — together in one place.",13f,Color.rgb(211,232,243)))
-  heroText.addView(label("J.A.R.V.I.S. MAX  •  V30.0",10f,cyan,true),LinearLayout.LayoutParams(-1,-2).apply{topMargin=8})
+  heroText.addView(label("J.A.R.V.I.S. MAX  •  V31.0",10f,cyan,true),LinearLayout.LayoutParams(-1,-2).apply{topMargin=8})
   hero.addView(heroText,LinearLayout.LayoutParams(0,-2,1f))
   val emblem=TextView(this).apply{text="◉";textSize=56f;gravity=Gravity.CENTER;setTextColor(cyan);background=GradientDrawable(GradientDrawable.Orientation.TL_BR,intArrayOf(Color.rgb(14,91,121),Color.rgb(7,31,52))).apply{shape=GradientDrawable.OVAL;setStroke(2,Color.rgb(65,208,241))}}
   hero.addView(emblem,LinearLayout.LayoutParams(104,104).apply{leftMargin=18})
@@ -509,8 +509,9 @@ class MainActivity:Activity(){
  private fun games(){
   clear("GAMES ARENA  /  GAME ON","A bigger browser-game hub with puzzle, strategy, arcade, word, geography and creative game destinations.")
   card("YOUR PLAY ARENA","Explore the expanded game directory. Search titles and genres, save favourites and launch games in your browser. Online games need internet; some sites show ads or offer optional purchases.","LIBRARY GUIDE")
-  card("NATIVE OFFLINE GAMES","Nine native mini-games are built into this APK. They need no browser, internet connection, account or purchase.","BUILT IN")
-  content.addView(button("OPEN NINE NATIVE MINI-GAMES  →"){startActivity(Intent(this,MiniGamesActivity::class.java))},LinearLayout.LayoutParams(-1,52).apply{bottomMargin=12})
+  card("NATIVE OFFLINE GAMES","Thirteen native mini-games are built into this APK. They need no browser, internet connection, account or purchase.","BUILT IN")
+  content.addView(button("OPEN FIRST THREE MINI-GAMES  →"){startActivity(Intent(this,MiniGamesActivity::class.java))},LinearLayout.LayoutParams(-1,48).apply{bottomMargin=7})
+  content.addView(button("OPEN TEN MORE NATIVE GAMES  →"){startActivity(Intent(this,MoreGamesActivity::class.java))},LinearLayout.LayoutParams(-1,48).apply{bottomMargin=12})
   val search=searchField("Search games — e.g. chess, space puzzle, geography quiz")
   content.addView(search,LinearLayout.LayoutParams(-1,48).apply{bottomMargin=9})
    if(pendingGamesQuery.isNotBlank()){search.setText(pendingGamesQuery);search.setSelection(search.text.length);pendingGamesQuery=""}
