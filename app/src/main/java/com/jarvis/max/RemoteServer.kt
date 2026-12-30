@@ -227,7 +227,7 @@ pad.addEventListener('pointerup',e=>{if(pointerActive&&dragging)send('POINTER_UP
 pad.addEventListener('pointercancel',e=>{if(pointerActive&&dragging)send('POINTER_UP',lastX,lastY);pointerActive=false;});
 function toggleDrag(){dragging=!dragging;document.getElementById('drag').textContent=dragging?'DRAG ENABLED • TAP TO STOP':'ENABLE DRAG';if(!dragging&&pointerActive)send('POINTER_UP',lastX,lastY);}
 document.addEventListener('keydown',e=>{const map={ArrowUp:'UP',ArrowDown:'DOWN',ArrowLeft:'LEFT',ArrowRight:'RIGHT',Enter:'SELECT',Escape:'BACK'};if(map[e.key]){e.preventDefault();send(map[e.key]);}});
-let gestureCamera=null,gestureStream=null,gestureActive=false,lastGestureAt=0,lastPalmX=null,lastPalmY=null;
+let gestureCamera=null,gestureStream=null,gestureActive=false,lastGestureAt=0,lastPalmX=null,lastPalmY=null,palmStartAt=0;
 const gestureStatus=document.getElementById('gestureStatus'),gestureVideo=document.getElementById('gestureVideo');
 function gestureSay(s){gestureStatus.textContent=s;}
 function gestureCooldown(){const now=Date.now();if(now-lastGestureAt<700)return false;lastGestureAt=now;return true;}
@@ -249,14 +249,15 @@ document.getElementById('startCamera').addEventListener('click',async()=>{
    if(!gestureActive)return;
    if(pinch&&gestureCooldown()){send('SELECT');gestureSay('PINCH • SELECT');return;}
    if(extended===0&&gestureCooldown()){gestureActive=false;send('BACK');gestureSay('FIST • BACK • SHOW OPEN PALM TO RESUME');lastPalmX=null;lastPalmY=null;return;}
-   if(lastPalmX!==null&&now-lastGestureAt>450){
+   if(lastPalmX===null){lastPalmX=palm.x;lastPalmY=palm.y;palmStartAt=now;}
+   else if(now-palmStartAt>260){
     const dx=palm.x-lastPalmX,dy=palm.y-lastPalmY;
-    if(Math.abs(dx)>.18||Math.abs(dy)>.18){
+    if(Math.abs(dx)>.16||Math.abs(dy)>.16){
      if(gestureCooldown()){const action=Math.abs(dx)>Math.abs(dy)?(dx<0?'RIGHT':'LEFT'):(dy<0?'DOWN':'UP');send(action);gestureSay('SWIPE • '+action);}
      lastPalmX=null;lastPalmY=null;return;
     }
+    if(now-palmStartAt>900){lastPalmX=palm.x;lastPalmY=palm.y;palmStartAt=now;}
    }
-   lastPalmX=palm.x;lastPalmY=palm.y;
   });
   gestureCamera=new Camera(gestureVideo,{onFrame:async()=>{await hands.send({image:gestureVideo});},width:640,height:480});
   await gestureCamera.start();
