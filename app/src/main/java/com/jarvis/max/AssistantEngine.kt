@@ -52,3 +52,4 @@ internal object AssistantEngine {
    else->"I do not have a reliable offline answer for that yet. I can help with app features, Webverse, games, voice, tablet remote, gravity, atoms and photosynthesis. Full open-ended AI requires a model running on the device or an external AI service."
   }
  }
+}
