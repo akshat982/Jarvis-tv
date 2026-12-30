@@ -1862,7 +1862,7 @@
     "description": "Curated destination. Check the website for current free-plan limits, account requirements and terms."
   },
   {
-    "name": "Google Earth Web Browser",
+    "name": "Google Earth 3D Browser",
     "url": "https://earth.google.com/web/",
     "category": "Geography",
     "pricing": "Free / varies",
@@ -2912,7 +2912,7 @@
     "description": "Curated destination. Check the website for current free-plan limits, account requirements and terms."
   },
   {
-    "name": "Kdenlive Official Site",
+    "name": "Kdenlive Editing Suite",
     "url": "https://kdenlive.org/",
     "category": "Creator Tools",
     "pricing": "Free / varies",
