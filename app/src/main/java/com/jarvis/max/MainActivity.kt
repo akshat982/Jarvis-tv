@@ -724,15 +724,15 @@ private fun webverse(){
  }
  private fun remote(){
   clear("DEVICE REMOTE","Use a phone, tablet, laptop or other browser-enabled device as a wireless controller for J.A.R.V.I.S. MAX.")
-  if(server==null){code=java.security.SecureRandom().nextInt(900000).plus(100000).toString();server=RemoteServer(code){action,x,y->runOnUiThread{if(action in setOf("HOME","STUDY","GAMES","WEBVERSE","REMOTE","VOICE","COMMAND","SETTINGS","BACK"))open(action)else remoteInput(action,x,y)}};if(server?.start()!=true){server=null;card("REMOTE UNAVAILABLE","The local server could not start. Check that Wi-Fi is enabled and retry.","ERROR");content.addView(button("RETRY CONNECTION"){remote()});return}}
-  val address="http://"+RemoteServer.ip()+":8765/"
+  if(server==null){code=java.security.SecureRandom().nextInt(900000).plus(100000).toString();server=RemoteServer(this,code){action,x,y->runOnUiThread{if(action in setOf("HOME","STUDY","GAMES","WEBVERSE","REMOTE","VOICE","COMMAND","SETTINGS","BACK"))open(action)else remoteInput(action,x,y)}};if(server?.start()!=true){server=null;card("REMOTE UNAVAILABLE","The local server could not start. Check that Wi-Fi is enabled and retry.","ERROR");content.addView(button("RETRY CONNECTION"){remote()});return}}
+  val address="https://"+RemoteServer.ip()+":8765/"
   card("01  •  OPEN ON ANY DEVICE",address,"LOCAL NETWORK")
   content.addView(button("COPY ADDRESS",true){try{(getSystemService(CLIPBOARD_SERVICE) as android.content.ClipboardManager).setPrimaryClip(android.content.ClipData.newPlainText("J.A.R.V.I.S. Device Remote",address));Toast.makeText(this,"Remote address copied",Toast.LENGTH_SHORT).show()}catch(_:Exception){Toast.makeText(this,"Could not copy address",Toast.LENGTH_SHORT).show()}})
   card("02  •  PAIRING CODE",code,"PRIVATE • SIX DIGITS")
-  card("03  •  CONNECT","Keep this app open on the TV. Connect the other device to the same Wi-Fi, open Chrome, Safari or Edge and type the address above. Enter the six-digit code on the remote page.","START HERE")
-  card("SUPPORTED CONTROLLERS","Phones • tablets • laptops • desktop computers • any device with a modern web browser and access to the same local Wi-Fi.","MULTI-DEVICE")
+  card("03  •  CONNECT","Keep this app open on the TV. On your tablet, open the HTTPS address, accept the local self-signed certificate warning on your trusted Wi-Fi, then enter the six-digit code. Camera gesture mode runs on the tablet.","START HERE")
+  card("SUPPORTED CONTROLLERS","Phones • tablets • laptops • desktop computers • any modern browser on the same local Wi-Fi. Camera gestures require HTTPS and camera permission.","MULTI-DEVICE")
   card("WHAT IT CONTROLS","Navigate J.A.R.V.I.S. sections, use the directional pad, select focused tiles and use the touchpad pointer where the TV supports pointer input.","IN-APP CONTROL")
-  card("IMPORTANT LIMITS","This is not a universal TV remote. It controls the J.A.R.V.I.S. app only, not TV power, volume, channels or other apps. The TV and controller must be on the same trusted Wi-Fi. Do not expose port 8765 to the internet.","LOCAL NETWORK")
+  card("IMPORTANT LIMITS","This is not a universal TV remote. It controls J.A.R.V.I.S. only. The HTTPS local server uses a temporary self-signed certificate; accept the browser warning only on your own trusted Wi-Fi. Never expose port 8765 to the internet.","LOCAL NETWORK")
   content.addView(button("REVOKE CODE & STOP REMOTE"){server?.stopServer();server=null;code="";remote()})
  }
  private fun voice(){
