@@ -255,7 +255,7 @@ class MainActivity:Activity(){
     when(action){"POINTER_TAP"->{inject(MotionEvent.ACTION_DOWN);inject(MotionEvent.ACTION_UP)};"POINTER_DOWN"->{remotePointerDown=true;inject(MotionEvent.ACTION_DOWN)};"POINTER_UP"->{if(remotePointerDown)inject(MotionEvent.ACTION_UP);remotePointerDown=false};"POINTER_MOVE"->{if(remotePointerDown)inject(MotionEvent.ACTION_MOVE)}}
    }
   }
- } private fun open(s:String){val target=if(s=="BACK")"HOME" else s;activeSection=target;navControls.forEach{(key,view)->view.background=box(if(key==activeSection)Color.rgb(12,76,101) else Color.rgb(14,27,44))};when(target){"HOME"->home();"STUDY"->study("All Subjects");"GAMES"->games();"WEBVERSE"->webverse();"REMOTE"->remote();"VOICE"->voice();"COMMAND"->command();"SCIENCE"->scienceResearch();"ABOUT"->about();"SETTINGS"->settings()}}
+ } private fun open(s:String){val target=if(s=="BACK")"HOME" else s;activeSection=target;navControls.forEach{(key,view)->val selected=key==activeSection;view.background=GradientDrawable(GradientDrawable.Orientation.TL_BR,intArrayOf(if(selected)Color.rgb(105,24,35) else Color.rgb(15,25,38),Color.rgb(8,15,25))).apply{cornerRadius=12f;setStroke(if(selected)2 else 1,if(selected)ironGold else Color.rgb(42,76,98))}};when(target){"HOME"->home();"STUDY"->study("All Subjects");"GAMES"->games();"WEBVERSE"->webverse();"REMOTE"->remote();"VOICE"->voice();"COMMAND"->command();"SCIENCE"->scienceResearch();"ABOUT"->about();"SETTINGS"->settings()}}
  private fun clear(t:String,sub:String){content.removeAllViews();content.addView(label("SYSTEM MODULE  /  "+activeSection,9f,ironGold,true));content.addView(label(t,26f,Color.WHITE,true));content.addView(label(sub,12f,muted),LinearLayout.LayoutParams(-1,-2).apply{topMargin=5;bottomMargin=16})}
  private fun section(s:String){val line=LinearLayout(this).apply{orientation=0;gravity=Gravity.CENTER_VERTICAL};line.addView(android.view.View(this).apply{setBackgroundColor(ironRed)},LinearLayout.LayoutParams(4,18).apply{rightMargin=9});line.addView(label(s.uppercase(),11f,ironGold,true));content.addView(line,LinearLayout.LayoutParams(-1,-2).apply{topMargin=13;bottomMargin=9})}
  private fun card(t:String,d:String,tag:String=""){
@@ -283,7 +283,7 @@ class MainActivity:Activity(){
   return l
  }
  private fun home(){
-  clear("GAMER COMMAND HUB","A bold gaming-style dashboard for play, study, discovery and connected devices. Choose a mode and jump straight in.")
+  clear("STARK COMMAND DECK","Your mission console for learning, games, Webverse, connected devices, voice control and science. Select a system from the command deck above.")
   val hero=LinearLayout(this).apply{
    orientation=0;gravity=Gravity.CENTER_VERTICAL;setPadding(24,22,24,22)
    background=GradientDrawable(GradientDrawable.Orientation.TL_BR,intArrayOf(Color.rgb(112,12,34),Color.rgb(31,23,43),Color.rgb(8,22,42))).apply{cornerRadius=26f;setStroke(2,Color.rgb(255,55,78))}
