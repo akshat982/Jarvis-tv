@@ -504,13 +504,6 @@
     "description": "Chess puzzles; some features require membership."
   },
   {
-    "name": "Seterra",
-    "url": "https://www.geoguessr.com/seterra",
-    "category": "Games",
-    "pricing": "Free / varies",
-    "description": "Geography quizzes and map practice."
-  },
-  {
     "name": "Worldle",
     "url": "https://worldle.teuteuf.fr/",
     "category": "Games",
@@ -1624,17 +1617,17 @@
     "description": "Community projects and making guides; check individual project terms."
   },
   {
-    "name": "Seterra",
-    "url": "https://www.seterra.com/",
-    "category": "Geography & Trivia",
-    "pricing": "Free / varies",
-    "description": "Geography quizzes and map practice; features may vary."
-  },
-  {
     "name": "Mathigon Polypad",
     "url": "https://mathigon.org/polypad",
     "category": "Learning Games",
     "pricing": "Free",
     "description": "Interactive mathematical manipulatives and activities."
+  },
+  {
+    "name": "World Geography Games",
+    "url": "https://world-geography-games.com/",
+    "category": "Geography & Trivia",
+    "pricing": "Free",
+    "description": "Free geography quizzes for countries, capitals, flags and maps."
   }
 ]
