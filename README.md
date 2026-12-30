@@ -1,7 +1,7 @@
 ## V29.0 — Intelligence & Discovery Foundation
 
 - Adds offline spoken intent routing for navigation and targeted Webverse / Games searches, plus spoken confirmations when Android text-to-speech is available.
-- Expands the bundled directory from 227 to 233 unique destinations across learning, science, coding, creator resources, puzzles, geography and games.
+- Expands the bundled directory from 227 to 232 unique destinations across learning, science, coding, creator resources, puzzles, geography and games.
 - Keeps the existing same-Wi-Fi tablet/browser remote with pairing-code protection and app-only controls.
 - The assistant intent layer is local command understanding, not a generative AI model. No cloud AI API is configured.
 - Website pricing, ads, account requirements and availability may change; check each destination's terms.
