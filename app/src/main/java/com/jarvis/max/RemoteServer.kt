@@ -250,7 +250,15 @@ document.getElementById('startCamera').addEventListener('click',async()=>{
    const thumbUp=lm[4].y<lm[3].y-.055;
    const thumbDown=lm[4].y>lm[3].y+.055;
    const bothOpen=detected.length>=2&&detected.slice(0,2).every(hand=>[[8,6],[12,10],[16,14],[20,18]].filter(([tip,pip])=>hand[tip].y<hand[pip].y-.025).length>=4);
-   let shape=pinch?'PINCH':(extended===0&&thumbUp?'THUMBS_UP':(extended===0&&thumbDown?'THUMBS_DOWN':(extended===1&&fingers[0]?'POINT':(extended===2&&fingers[0]&&fingers[1]?'PEACE':(extended===3&&fingers[0]&&fingers[1]&&fingers[2]?'THREE':(extended>=4?'OPEN':(extended===0?'FIST':'OTHER')))))));
+   let shape='OTHER';
+   if(pinch)shape='PINCH';
+   else if(extended===0&&thumbUp)shape='THUMBS_UP';
+   else if(extended===0&&thumbDown)shape='THUMBS_DOWN';
+   else if(extended===1&&fingers[0])shape='POINT';
+   else if(extended===2&&fingers[0]&&fingers[1])shape='PEACE';
+   else if(extended===3&&fingers[0]&&fingers[1]&&fingers[2])shape='THREE';
+   else if(extended>=4)shape='OPEN';
+   else if(extended===0)shape='FIST';
    if(bothOpen)shape='TWO_PALMS';
    if(shape==='OPEN'&&!gestureActive){gestureActive=true;lastShape='OPEN';gestureSay('OPEN PALM • GESTURES ACTIVE');lastPalmX=null;lastPalmY=null;return;}
    if(!gestureActive)return;
