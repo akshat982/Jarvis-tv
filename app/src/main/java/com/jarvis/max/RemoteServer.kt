@@ -263,10 +263,12 @@ document.getElementById('startCamera').addEventListener('click',async()=>{
    if(shape==='OPEN'&&!gestureActive){gestureActive=true;lastShape='OPEN';gestureSay('OPEN PALM • GESTURES ACTIVE');lastPalmX=null;lastPalmY=null;return;}
    if(!gestureActive)return;
    if(shape!==lastShape){
-    lastShape=shape;
     const actions={PINCH:['SELECT','PINCH • SELECT'],THUMBS_UP:['HOME','THUMBS UP • HOME'],THUMBS_DOWN:['SETTINGS','THUMBS DOWN • SETTINGS'],POINT:['STUDY','ONE FINGER • STUDY'],PEACE:['WEBVERSE','V SIGN • WEBVERSE'],THREE:['GAMES','THREE FINGERS • GAMES'],TWO_PALMS:['HOME','TWO OPEN PALMS • HOME']};
-    if(actions[shape]&&gestureCooldown()){send(actions[shape][0]);gestureSay(actions[shape][1]);lastPalmX=null;lastPalmY=null;return;}
-    if(shape==='FIST'&&gestureCooldown()){send('BACK');gestureActive=false;gestureSay('FIST • BACK • SHOW OPEN PALM TO RESUME');lastPalmX=null;lastPalmY=null;return;}
+    if(actions[shape]){
+     if(gestureCooldown()){lastShape=shape;send(actions[shape][0]);gestureSay(actions[shape][1]);lastPalmX=null;lastPalmY=null;return;}
+    }else if(shape==='FIST'){
+     if(gestureCooldown()){lastShape=shape;send('BACK');gestureActive=false;gestureSay('FIST • BACK • SHOW OPEN PALM TO RESUME');lastPalmX=null;lastPalmY=null;return;}
+    }else lastShape=shape;
    }
    if(shape==='OPEN'||shape==='OTHER'||shape==='FIST') {
     if(lastPalmX===null){lastPalmX=palm.x;lastPalmY=palm.y;palmStartAt=now;}
