@@ -57,9 +57,10 @@ class MoreGamesActivity:Activity(){
  private fun simon(){
   val host=page("SIMON SEQUENCE","Remember the growing sequence and repeat it.")
   val sequence=mutableListOf<Int>();var position=0;var round=0
+  val names=listOf("CYAN","RED","GOLD","GREEN")
   val status=label("Press START",15f).apply{setTextColor(accent)};host.addView(status)
-  fun next(){sequence.add(Random.nextInt(4));position=0;round++;status.text="ROUND "+round+" • REPEAT "+sequence.size+" BUTTONS"}
-  listOf("CYAN","RED","GOLD","GREEN").forEachIndexed{i,n->host.addView(btn(n){if(sequence.isEmpty())return@btn
+  fun next(){sequence.add(Random.nextInt(4));position=0;round++;status.text="WATCH: "+sequence.joinToString(" → "){names[it]}+" • THEN REPEAT"}
+  names.forEachIndexed{i,n->host.addView(btn(n){if(sequence.isEmpty())return@btn
    if(sequence[position]!=i){status.text="SEQUENCE MISSED • ROUND "+round;sequence.clear();position=0;round=0}
    else{position++;if(position==sequence.size){status.text="PERFECT • PRESS NEXT ROUND"}}
   })}
