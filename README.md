@@ -1,4 +1,15 @@
-# J.A.R.V.I.S. MAX V30.0 — Offline Play, Webverse 450 & Tablet Gestures
+# J.A.R.V.I.S. MAX
+
+## V31.0.0 — Gesture, Games & Offline Assistant Upgrade
+
+- Expanded tablet camera gesture control: open-palm activation, fist/back, pinch/select, thumbs-up/home, thumbs-down/settings, one-finger/study, V-sign/Webverse, three-finger/games, two-open-palms/home, and directional swipes.
+- Added four native offline games: Connect Four, Word Hangman, Space Quiz and Number Hunt. Thirteen native games are now bundled across the two game screens.
+- Expanded the offline assistant with additional school science, space, computing, robotics and maths explanations, plus simple arithmetic calculations.
+- No paid API or large on-device AI model added. Assistant remains a lightweight curated offline helper.
+
+Camera gesture tracking runs on the tablet and sends gesture commands only. It requires a supported browser, camera permission, local HTTPS remote, and internet access to load MediaPipe from its public CDN. Hardware testing on physical TVs/tablets remains necessary.
+
+V30.0 — Offline Play, Webverse 450 & Tablet Gestures
 
 - Adds nine native offline mini-games: Tic-Tac-Toe, Memory Match, Science Quiz, 2048, Simon Sequence, Math Sprint, Word Scramble, Reaction Test and Space Dodger.
 - Expands the offline helper with more curated science, space, computing and maths answers.
