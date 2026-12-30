@@ -6,6 +6,8 @@ import android.content.Intent
 import android.content.pm.PackageManager
 import android.os.Handler
 import android.os.Looper
+import android.speech.tts.TextToSpeech
+import java.util.Locale
 import android.speech.SpeechRecognizer
 import android.speech.RecognizerIntent
 import android.speech.RecognitionListener
@@ -34,6 +36,9 @@ class MainActivity:Activity(){
  private var server:RemoteServer?=null; private var code=""
  private var voiceEnabled=true
  private var voiceListening=false
+ private var speechOutput:TextToSpeech?=null
+ private var pendingWebverseQuery=""
+ private var pendingGamesQuery=""
  private var appActive=false
  private var speechRecognizer:SpeechRecognizer?=null
  private var voiceStatusText:TextView?=null
@@ -67,6 +72,7 @@ class MainActivity:Activity(){
   super.onCreate(savedInstanceState)
   window.statusBarColor=bg;window.navigationBarColor=bg
   voiceEnabled=prefs.getBoolean("voice_enabled",true)
+  speechOutput=TextToSpeech(this){status->if(status==TextToSpeech.SUCCESS){speechOutput?.language=Locale("en","IN")}}
   shell();home();Handler(Looper.getMainLooper()).postDelayed({UpdateChecker.check(this,false)},2500L)
   if(voiceEnabled&&!hasMicPermission()&&android.os.Build.VERSION.SDK_INT>=23){
    requestPermissions(arrayOf(android.Manifest.permission.RECORD_AUDIO),90)
@@ -74,7 +80,7 @@ class MainActivity:Activity(){
  }
  override fun onResume(){super.onResume();appActive=true;if(voiceEnabled)startVoiceLoop()}
  override fun onPause(){appActive=false;stopVoiceLoop();super.onPause()}
- override fun onDestroy(){stopVoiceLoop();speechRecognizer?.destroy();speechRecognizer=null;server?.stopServer();server=null;super.onDestroy()}
+ override fun onDestroy(){stopVoiceLoop();speechRecognizer?.destroy();speechRecognizer=null;speechOutput?.stop();speechOutput?.shutdown();speechOutput=null;server?.stopServer();server=null;super.onDestroy()}
  private fun hasMicPermission():Boolean=android.os.Build.VERSION.SDK_INT<23||checkSelfPermission(android.Manifest.permission.RECORD_AUDIO)==PackageManager.PERMISSION_GRANTED
  override fun onRequestPermissionsResult(requestCode:Int,permissions:Array<out String>,grantResults:IntArray){
   super.onRequestPermissionsResult(requestCode,permissions,grantResults)
@@ -157,29 +163,18 @@ class MainActivity:Activity(){
   }
  }
  private fun handleVoicePhrase(phrase:String){
-  val spoken=phrase.lowercase().trim()
-  val target=when{
-   "stop listening" in spoken||"pause voice" in spoken||"mute voice" in spoken->"PAUSE"
-   "start listening" in spoken||"resume voice" in spoken->"RESUME"
-   "study" in spoken||"learning" in spoken->"STUDY"
-   "game" in spoken||"play area" in spoken->"GAMES"
-   "webverse" in spoken||"web verse" in spoken||"website" in spoken->"WEBVERSE"
-   "device remote" in spoken||"remote" in spoken->"REMOTE"
-   "voice" in spoken||"microphone" in spoken->"VOICE"
-   "command deck" in spoken||"command centre" in spoken||"command center" in spoken->"COMMAND"
-   "science" in spoken||"research" in spoken||"nasa" in spoken||"space news" in spoken->"SCIENCE"
-   "about" in spoken||"about me" in spoken||"creator profile" in spoken->"ABOUT"
-   "setting" in spoken->"SETTINGS"
-   "overview" in spoken||"home" in spoken||"dashboard" in spoken->"HOME"
-   "back" in spoken->"BACK"
-   else->""
+  val intent=AssistantEngine.interpret(phrase,activeSection)
+  when(intent.action){
+   "PAUSE"->{voiceEnabled=false;prefs.edit().putBoolean("voice_enabled",false).apply();stopVoiceLoop();setVoiceStatus("VOICE PAUSED • Microphone listening is off.");speakResponse("Voice listening paused.")}
+   "RESUME"->{voiceEnabled=true;prefs.edit().putBoolean("voice_enabled",true).apply();setVoiceStatus("VOICE STARTING…");speakResponse("Voice listening resumed.");startVoiceLoop()}
+   "SEARCH_WEBVERSE"->{pendingWebverseQuery=intent.query;open("WEBVERSE");speakResponse("Searching Webverse for "+intent.query)}
+   "SEARCH_GAMES"->{pendingGamesQuery=intent.query;open("GAMES");speakResponse("Searching games for "+intent.query)}
+   "UNKNOWN"->{setVoiceStatus("DID NOT MATCH • Heard: "+phrase.take(70)+". Try “search Webverse for science” or “find chess games”.");speakResponse("I did not understand that command.")}
+   else->{setVoiceStatus("COMMAND • "+phrase.take(70));speakResponse(intent.response);open(intent.action)}
   }
-  when(target){
-   "PAUSE"->{voiceEnabled=false;prefs.edit().putBoolean("voice_enabled",false).apply();stopVoiceLoop();setVoiceStatus("VOICE PAUSED • Microphone listening is off.")}
-   "RESUME"->{voiceEnabled=true;prefs.edit().putBoolean("voice_enabled",true).apply();setVoiceStatus("VOICE STARTING…");startVoiceLoop()}
-   ""->setVoiceStatus("DID NOT MATCH • Heard: "+phrase.take(70)+". Try “open Study Centre” or “open Games”.")
-   else->{setVoiceStatus("COMMAND • "+phrase.take(70));open(target)}
-  }
+ }
+ private fun speakResponse(message:String){
+  try{speechOutput?.speak(message,TextToSpeech.QUEUE_FLUSH,null,"jarvis-voice-response")}catch(_:Exception){}
  }
  private fun toggleVoice(){
   if(voiceEnabled){
@@ -202,7 +197,7 @@ class MainActivity:Activity(){
   top.addView(orb,LinearLayout.LayoutParams(55,55).apply{rightMargin=14})
   val brand=LinearLayout(this).apply{orientation=1}
   brand.addView(label("J.A.R.V.I.S.  /  MAX",25f,cyan,true))
-  brand.addView(label("V28.0  •  FINAL CANDIDATE • SYSTEM EDITION  •  LOCAL-FIRST",10f,muted,true))
+  brand.addView(label("V29.0  •  FINAL CANDIDATE • SYSTEM EDITION  •  LOCAL-FIRST",10f,muted,true))
   top.addView(brand,LinearLayout.LayoutParams(0,-2,1f))
   val status=LinearLayout(this).apply{orientation=0;gravity=Gravity.CENTER_VERTICAL;setPadding(12,8,14,8);background=box(Color.rgb(10,42,39))}
   status.addView(label("●",10f,Color.rgb(93,232,175),true))
@@ -223,7 +218,7 @@ class MainActivity:Activity(){
    navPanel.addView(item,LinearLayout.LayoutParams(if(resources.configuration.screenWidthDp>=900)205 else 168,53).apply{bottomMargin=7})
   }
   navPanel.addView(android.view.View(this).apply{setBackgroundColor(Color.rgb(24,61,82))},LinearLayout.LayoutParams(-1,1).apply{topMargin=12;bottomMargin=10})
-  navPanel.addView(label("BUILD  •  V28.0",9f,muted,true))
+  navPanel.addView(label("BUILD  •  V29.0",9f,muted,true))
   body.addView(navPanel,LinearLayout.LayoutParams(if(resources.configuration.screenWidthDp>=900)220 else 184,-1))
   content=LinearLayout(this).apply{orientation=1;setPadding(24,22,24,24);background=box(Color.rgb(10,20,34))}
   contentScroll=ScrollView(this).apply{isFillViewport=true;clipToPadding=false;overScrollMode=ScrollView.OVER_SCROLL_IF_CONTENT_SCROLLS}
@@ -232,7 +227,7 @@ class MainActivity:Activity(){
   root.addView(body,LinearLayout.LayoutParams(-1,0,1f))
   val footer=LinearLayout(this).apply{orientation=0;gravity=Gravity.CENTER_VERTICAL;setPadding(4,11,4,0)}
   footer.addView(label("J.A.R.V.I.S. MAX",9f,muted,true),LinearLayout.LayoutParams(0,-2,1f))
-  footer.addView(label("V28.0  •  FINAL CANDIDATE SYSTEM EDITION  •  LOCAL-FIRST",9f,Color.rgb(88,141,164),true))
+  footer.addView(label("V29.0  •  FINAL CANDIDATE SYSTEM EDITION  •  LOCAL-FIRST",9f,Color.rgb(88,141,164),true))
   root.addView(footer)
   rootFrame=FrameLayout(this)
   rootFrame.addView(root,FrameLayout.LayoutParams(-1,-1))
@@ -294,7 +289,7 @@ class MainActivity:Activity(){
   heroText.addView(label("WELCOME TO YOUR GAMING COMMAND HUB",10f,Color.rgb(255,145,160),true))
   heroText.addView(label("LEARN. PLAY.\nCONNECT.",29f,Color.WHITE,true),LinearLayout.LayoutParams(-1,-2).apply{topMargin=5})
   heroText.addView(label("Study tools, games, creative resources and device controls — together in one place.",13f,Color.rgb(211,232,243)))
-  heroText.addView(label("J.A.R.V.I.S. MAX  •  V28.0",10f,cyan,true),LinearLayout.LayoutParams(-1,-2).apply{topMargin=8})
+  heroText.addView(label("J.A.R.V.I.S. MAX  •  V29.0",10f,cyan,true),LinearLayout.LayoutParams(-1,-2).apply{topMargin=8})
   hero.addView(heroText,LinearLayout.LayoutParams(0,-2,1f))
   val emblem=TextView(this).apply{text="◉";textSize=56f;gravity=Gravity.CENTER;setTextColor(cyan);background=GradientDrawable(GradientDrawable.Orientation.TL_BR,intArrayOf(Color.rgb(14,91,121),Color.rgb(7,31,52))).apply{shape=GradientDrawable.OVAL;setStroke(2,Color.rgb(65,208,241))}}
   hero.addView(emblem,LinearLayout.LayoutParams(104,104).apply{leftMargin=18})
@@ -303,7 +298,7 @@ class MainActivity:Activity(){
   val hour=java.util.Calendar.getInstance().get(java.util.Calendar.HOUR_OF_DAY)
   val greeting=when(hour){in 5..11->"GOOD MORNING";in 12..16->"GOOD AFTERNOON";in 17..21->"GOOD EVENING";else->"WELCOME BACK"}
   heroText.getChildAt(0).let{(it as? TextView)?.text=greeting+" • YOUR WORKSPACE"}
-  heroText.getChildAt(3).let{(it as? TextView)?.text="J.A.R.V.I.S. MAX  •  V28.0"}
+  heroText.getChildAt(3).let{(it as? TextView)?.text="J.A.R.V.I.S. MAX  •  V29.0"}
 
   section("SMART COMMAND BAR  /  SEARCH YOUR WORKSPACE")
   card("ONE SEARCH • MANY DESTINATIONS","Search for a workspace or describe what you want to do. J.A.R.V.I.S. matches local app sections and the bundled Webverse catalogue on this device. No cloud AI or API key is required.","LOCAL COMMAND")
@@ -516,6 +511,7 @@ class MainActivity:Activity(){
   card("YOUR PLAY ARENA","Explore the expanded game directory. Search titles and genres, save favourites and launch games in your browser. Online games need internet; some sites show ads or offer optional purchases.","LIBRARY GUIDE")
   val search=searchField("Search games — e.g. chess, space puzzle, geography quiz")
   content.addView(search,LinearLayout.LayoutParams(-1,48).apply{bottomMargin=9})
+   if(pendingGamesQuery.isNotBlank()){search.setText(pendingGamesQuery);search.setSelection(search.text.length);pendingGamesQuery=""}
   val categories=listOf("All Games","Saved Games","Puzzle & Logic","Board & Strategy","Geography & Trivia","Word & Quiz","Casual & Arcade","Learning Games","STEM & Learning","Game Platforms","Classic Games")
   var renderGames:(String)->Unit = {}
   var selected=prefs.getString("games_category","All Games")?.takeIf{it in categories} ?: "All Games"
@@ -619,6 +615,7 @@ private fun webverse(){
   card("HOW TO USE WEBVERSE","Choose a collection on the left, search by a tool name or what you want to do, then open a site in your TV browser. Save useful sites to Favourites. Recently Opened shows the latest destinations launched from this app.","QUICK GUIDE")
   val search=searchField("Search by name, topic or task — e.g. make a thumbnail")
   content.addView(search,LinearLayout.LayoutParams(-1,48).apply{bottomMargin=8})
+  if(pendingWebverseQuery.isNotBlank()){search.setText(pendingWebverseQuery);search.setSelection(search.text.length);pendingWebverseQuery=""}
   val taskScroll=HorizontalScrollView(this).apply{isHorizontalScrollBarEnabled=false;overScrollMode=android.view.View.OVER_SCROLL_NEVER}
   val taskRow=LinearLayout(this).apply{orientation=0}
   listOf("Make a thumbnail" to "thumbnail","Edit a video" to "video","Create animation" to "animation","Learn coding" to "coding","Study science" to "science","Plan a business" to "business").forEach{(title,query)->
@@ -754,7 +751,7 @@ private fun webverse(){
  }
  private fun command(){
   clear("COMMAND CENTRE","A live overview of app features, local library activity and connection status, with useful shortcuts.")
-  card("BUILD & VERSION","J.A.R.V.I.S. MAX V28.0 • Android TV / Google TV app • versionCode 28.","APPLICATION")
+  card("BUILD & VERSION","J.A.R.V.I.S. MAX V29.0 • Android TV / Google TV app • versionCode 29.","APPLICATION")
   card("WEBVERSE LIBRARY",entries.size.toString()+" bundled website destinations. Search, category filters, favourites and recent history are available. This is not yet a 2,000+ catalogue.","DIRECTORY")
   card("SAVED RESOURCES",savedUrls().size.toString()+" favourites stored locally on this TV. Open Webverse or Study Centre to manage them.","PERSONAL")
   card("RECENT DESTINATIONS",recentUrls().size.toString()+" recently opened websites stored locally.","HISTORY")
@@ -886,7 +883,7 @@ private fun webverse(){
  private fun settings(){
   clear("SYSTEM SETTINGS","Personal controls for local search, saved Webverse data, voice privacy and connected features.")
   card("TV COMPATIBILITY","Targets Android TV and Google TV devices with Leanback launcher support and D-pad navigation, including compatible Xiaomi Mi TV models. Exact TV firmware and hardware still need physical testing.","ANDROID TV")
-  card("INTERFACE","V28.0 Final Candidate System Edition refines the dark interface with red highlights and restrained electric-blue details.")
+  card("INTERFACE","V29.0 Final Candidate System Edition refines the dark interface with red highlights and restrained electric-blue details.")
   card("LOCAL WEBVERSE DATA",savedUrls().size.toString()+" saved favourites • "+recentUrls().size.toString()+" recent destinations. This data stays in this app's local storage.","ON THIS DEVICE")
   card("VOICE PRIVACY","Microphone recognition runs only while the app is in the foreground and automatic listening is enabled. Pause it at any time from Voice. Android microphone permission is required.")
   card("SMART COMMAND SEARCH","Matches workspace names and the bundled catalogue locally. It is a lightweight search assistant, not a generative AI model; no cloud provider or API key is configured.")

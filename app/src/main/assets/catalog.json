@@ -504,13 +504,6 @@
     "description": "Chess puzzles; some features require membership."
   },
   {
-    "name": "Seterra",
-    "url": "https://www.geoguessr.com/seterra",
-    "category": "Games",
-    "pricing": "Free / varies",
-    "description": "Geography quizzes and map practice."
-  },
-  {
     "name": "Worldle",
     "url": "https://worldle.teuteuf.fr/",
     "category": "Games",
@@ -1587,5 +1580,47 @@
     "category": "Games",
     "pricing": "Free / varies",
     "description": "PC and casual game catalogue; review each download and licence."
+  },
+  {
+    "name": "NASA Space Place",
+    "url": "https://spaceplace.nasa.gov/",
+    "category": "Science",
+    "pricing": "Free",
+    "description": "Space science activities, explanations and learning games."
+  },
+  {
+    "name": "Arduino Learn",
+    "url": "https://docs.arduino.cc/learn/",
+    "category": "Coding",
+    "pricing": "Free",
+    "description": "Official guides for learning electronics and Arduino programming."
+  },
+  {
+    "name": "Kdenlive Documentation",
+    "url": "https://docs.kdenlive.org/",
+    "category": "Creator Tools",
+    "pricing": "Free",
+    "description": "Guides for the free and open-source video editor."
+  },
+  {
+    "name": "OpenShot User Guide",
+    "url": "https://www.openshot.org/user-guide/",
+    "category": "Creator Tools",
+    "pricing": "Free",
+    "description": "Tutorials and documentation for OpenShot video editing."
+  },
+  {
+    "name": "Instructables",
+    "url": "https://www.instructables.com/",
+    "category": "Design",
+    "pricing": "Free / varies",
+    "description": "Community projects and making guides; check individual project terms."
+  },
+  {
+    "name": "Mathigon Polypad",
+    "url": "https://mathigon.org/polypad",
+    "category": "Learning Games",
+    "pricing": "Free",
+    "description": "Interactive mathematical manipulatives and activities."
   }
 ]

@@ -73,6 +73,7 @@ class RemoteServer(private val pairingCode: String, private val onCommand: (Stri
                 val requestTarget = parts[1]
                 val response = when {
                     requestTarget == "/" || requestTarget == "/remote" -> html()
+                    requestTarget == "/health" -> reply(200, "{\"ok\":true,\"service\":\"jarvis-max-remote\"}", "application/json")
                     requestTarget.startsWith("/cmd?") -> command(requestTarget, c.inetAddress.hostAddress ?: "unknown")
                     else -> reply(404, "{\"ok\":false}", "application/json")
                 }
@@ -180,12 +181,14 @@ button{border:1px solid #28627d;border-radius:13px;background:linear-gradient(13
 <section class="panel"><div class="panel-title"><span class="num">03</span> DIRECTIONAL CONTROL</div><div class="dpad"><button class="up" onclick="send('UP')">▲<small>UP</small></button><button class="left" onclick="send('LEFT')">◀<small>LEFT</small></button><button class="ok" onclick="send('SELECT')">OK<small>SELECT</small></button><button class="right" onclick="send('RIGHT')">▶<small>RIGHT</small></button><button class="down" onclick="send('DOWN')">▼<small>DOWN</small></button></div><p class="foot">Move focus between app buttons and tiles. Press OK to activate the selected item.</p></section>
 <section class="panel"><div class="panel-title"><span class="num">04</span> TOUCHPAD POINTER</div><div id="pad"><span id="cross">⊕</span><span class="padlabel">MOVE POINTER HERE<br>Tap to click • Enable drag to hold and move</span></div><div class="grid" style="margin-top:10px"><button class="primary" onclick="send('POINTER_TAP',lastX,lastY)">TAP / CLICK</button><button class="subtle" id="drag" onclick="toggleDrag()">ENABLE DRAG</button></div><p class="foot">Pointer injection depends on the TV firmware. If it does not respond, use the directional pad and OK button.</p></section>
 </div>
-<section class="panel"><div class="panel-title"><span class="num">05</span> CONNECTION & SAFETY</div><span class="pill">LOCAL WI-FI ONLY</span><p class="note" style="margin-top:10px">Keep J.A.R.V.I.S. MAX open on the TV. Both devices must be on the same trusted Wi-Fi network. This remote controls the J.A.R.V.I.S. app only; it does not control TV power, volume, channels or other installed apps. Do not share your pairing code or expose this port to the internet.</p></section>
+<section class="panel"><div class="panel-title"><span class="num">05</span> CONNECTION & SAFETY</div><span class="pill" id="connection">CHECKING TV CONNECTION…</span><p class="note" style="margin-top:10px">Keep J.A.R.V.I.S. MAX open on the TV. Both devices must be on the same trusted Wi-Fi network. This remote controls the J.A.R.V.I.S. app only; it does not control TV power, volume, channels or other installed apps. Do not share your pairing code or expose this port to the internet.</p></section>
 </main>
 <script>
 let lastX=.5,lastY=.5,dragging=false,pointerActive=false,lastMove=0;
 const msg=document.getElementById('msg');
 document.getElementById('device').textContent='Connected controller: '+navigator.userAgent.slice(0,90);
+async function checkConnection(){const badge=document.getElementById('connection');try{const response=await fetch('/health',{cache:'no-store'});const data=await response.json();badge.textContent=response.ok&&data.ok?'TV LINK ACTIVE • LOCAL WI-FI':'TV LINK CHECK FAILED';}catch(e){badge.textContent='TV LINK LOST • CHECK WI-FI';}}
+checkConnection();setInterval(checkConnection,10000);
 async function send(action,x,y){
  const code=document.getElementById('code').value.trim();
  if(!/^\d{6}$/.test(code)){msg.textContent='Enter the six-digit pairing code shown on the TV.';return;}
