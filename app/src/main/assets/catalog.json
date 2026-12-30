@@ -665,7 +665,7 @@
     "description": "Create and customize educational maps."
   },
   {
-    "name": "Google Earth",
+    "name": "Google Earth Web",
     "url": "https://earth.google.com/",
     "category": "Geography",
     "pricing": "Free / varies",
@@ -1337,7 +1337,7 @@
     "description": "Free open-source desktop video editor with tutorials and documentation."
   },
   {
-    "name": "Kdenlive",
+    "name": "Kdenlive Video Editor",
     "url": "https://kdenlive.org/en/",
     "category": "Creator Tools",
     "pricing": "Free",
@@ -1723,7 +1723,7 @@
   },
   {
     "name": "HyperPhysics",
-    "url": "http://hyperphysics.phy-astr.gsu.edu/",
+    "url": "https://hyperphysics.phy-astr.gsu.edu/",
     "category": "Science",
     "pricing": "Free / varies",
     "description": "Curated destination. Check the website for current free-plan limits, account requirements and terms."
@@ -1862,7 +1862,7 @@
     "description": "Curated destination. Check the website for current free-plan limits, account requirements and terms."
   },
   {
-    "name": "Google Earth",
+    "name": "Google Earth Web",
     "url": "https://earth.google.com/web/",
     "category": "Geography",
     "pricing": "Free / varies",
@@ -2912,7 +2912,7 @@
     "description": "Curated destination. Check the website for current free-plan limits, account requirements and terms."
   },
   {
-    "name": "Kdenlive",
+    "name": "Kdenlive Video Editor",
     "url": "https://kdenlive.org/",
     "category": "Creator Tools",
     "pricing": "Free / varies",
