@@ -18,7 +18,7 @@ import java.net.URL
 internal object UpdateChecker {
     private const val RELEASE_API = "https://api.github.com/repos/akshat982/Jarvis-tv/releases/latest"
     private const val APK_URL = "https://github.com/akshat982/Jarvis-tv/releases/latest/download/JARVIS-MAX-latest.apk"
-    private const val APK_NAME = "JARVIS-MAX-V27.0.0.apk"
+    private const val APK_NAME = "JARVIS-MAX-V28.0.0.apk"
     private data class Release(val tag: String, val notes: String, val hasApk: Boolean)
 
     fun check(activity: Activity, manual: Boolean) {
@@ -95,15 +95,16 @@ internal object UpdateChecker {
                 .setAllowedOverRoaming(false)
                 .setDestinationInExternalPublicDir(Environment.DIRECTORY_DOWNLOADS, APK_NAME)
 
+            var queuedDownloadId = -1L
             val receiver = object : BroadcastReceiver() {
                 override fun onReceive(context: Context, intent: Intent) {
-                    if (intent.getLongExtra(DownloadManager.EXTRA_DOWNLOAD_ID, -1L) != downloadId) return
+                    if (intent.getLongExtra(DownloadManager.EXTRA_DOWNLOAD_ID, -1L) != queuedDownloadId) return
                     try { activity.unregisterReceiver(this) } catch (_: Exception) {}
-                    val query = DownloadManager.Query().setFilterById(downloadId)
+                    val query = DownloadManager.Query().setFilterById(queuedDownloadId)
                     manager.query(query).use { cursor ->
                         if (cursor != null && cursor.moveToFirst() &&
                             cursor.getInt(cursor.getColumnIndexOrThrow(DownloadManager.COLUMN_STATUS)) == DownloadManager.STATUS_SUCCESSFUL) {
-                            val uri = manager.getUriForDownloadedFile(downloadId)
+                            val uri = manager.getUriForDownloadedFile(queuedDownloadId)
                             if (uri != null) openInstaller(activity, uri)
                             else Toast.makeText(activity, "Download finished. Open Downloads to install the APK.", Toast.LENGTH_LONG).show()
                         } else {
@@ -114,7 +115,7 @@ internal object UpdateChecker {
             }
             if (Build.VERSION.SDK_INT >= 33) activity.registerReceiver(receiver, IntentFilter(DownloadManager.ACTION_DOWNLOAD_COMPLETE), Context.RECEIVER_NOT_EXPORTED)
             else { activity.registerReceiver(receiver, IntentFilter(DownloadManager.ACTION_DOWNLOAD_COMPLETE)) }
-            downloadId = manager.enqueue(request)
+            queuedDownloadId = manager.enqueue(request)
             Toast.makeText(activity, "Download started. Check Android notifications for progress.", Toast.LENGTH_LONG).show()
         } catch (_: Exception) {
             Toast.makeText(activity, "Android Download Manager is unavailable. Open the release page to download the APK.", Toast.LENGTH_LONG).show()
@@ -122,7 +123,6 @@ internal object UpdateChecker {
         }
     }
 
-    private var downloadId: Long = -1L
 
     private fun openInstaller(activity: Activity, uri: Uri) {
         try {
