@@ -243,7 +243,9 @@ document.getElementById('startCamera').addEventListener('click',async()=>{
   hands.onResults(results=>{
    const detected=results.multiHandLandmarks||[];
    if(!detected.length){lastPalmX=null;lastPalmY=null;lastShape=null;return;}
-   const now=Date.now(),lm=detected[0],palm=lm[9],thumb=lm[4],index=lm[8];
+   const now=Date.now();
+   const openHand=detected.find(hand=>[[8,6],[12,10],[16,14],[20,18]].filter(([tip,pip])=>hand[tip].y<hand[pip].y-.025).length>=4);
+   const lm=openHand||detected[0],palm=lm[9],thumb=lm[4],index=lm[8];
    const fingers=[[8,6],[12,10],[16,14],[20,18]].map(([tip,pip])=>lm[tip].y<lm[pip].y-.025);
    const extended=fingers.filter(Boolean).length;
    const pinch=gestureDistance(thumb,index)<.055;
