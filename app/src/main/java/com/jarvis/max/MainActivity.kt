@@ -615,6 +615,8 @@ class MainActivity:Activity(){
 private fun webverse(){
   clear("WEBVERSE  /  DISCOVERY ENGINE","Discover resources by purpose, search by name or task, and keep useful destinations in Favourites and Recently Opened.")
   card("HOW TO USE WEBVERSE","Choose a collection on the left, search by a tool name or what you want to do, then open a site in your TV browser. Save useful sites to Favourites. Recently Opened shows the latest destinations launched from this app.","QUICK GUIDE")
+  card("WEBVERSE • 450 DESTINATIONS",entries.size.toString()+" curated destinations across learning, science, coding, AI, design, video, thumbnails, animation, business, productivity and games. Use the access filter to distinguish fully free listings from free tiers or variable terms.","LIBRARY STATUS")
+  card("SMART DISCOVERY","Search by a tool name, website, subject or task. Results are ranked by relevance, grouped by purpose, and can be saved to Favourites or reopened from your history.","SEARCH ENGINE")
   val search=searchField("Search by name, topic or task — e.g. make a thumbnail")
   content.addView(search,LinearLayout.LayoutParams(-1,48).apply{bottomMargin=8})
   if(pendingWebverseQuery.isNotBlank()){search.setText(pendingWebverseQuery);search.setSelection(search.text.length);pendingWebverseQuery=""}
@@ -645,7 +647,7 @@ private fun webverse(){
   content.addView(filterScroll,LinearLayout.LayoutParams(-1,44).apply{bottomMargin=8})
   val body=LinearLayout(this).apply{orientation=0}
   content.addView(body,LinearLayout.LayoutParams(-1,(resources.configuration.screenHeightDp-235).coerceAtLeast(320)))
-  val categories=listOf("All Websites","Favourites","Recently Opened","Student Learning","Science & Experiments","Maths & Practice","Reading & English","Coding & AI","Design & Editing","Video & Editing","Thumbnails & Graphics","Script & Planning","Creator Tools","Business & Crafts","Geography & History","Games & Puzzles","Other Resources")
+  val categories=listOf("All Websites","Favourites","Recently Opened","Student Learning","Science & Experiments","Maths & Practice","Reading & English","Coding & AI","Design & Editing","Video & Editing","Thumbnails & Graphics","Script & Planning","Creator Tools","Business & Crafts","Geography & History","Games & Puzzles","AI & Research","Robotics & Electronics","3D & Animation","Audio & Music","Productivity & Planning","Other Resources")
   var selected=prefs.getString("webverse_collection","All Websites")?.takeIf{it in categories} ?: "All Websites"
   val categoryButtons=linkedMapOf<String,TextView>()
   val side=LinearLayout(this).apply{orientation=1}
@@ -684,6 +686,11 @@ private fun webverse(){
     "Business & Crafts"->e.category=="Business & Crafts"||listOf("business","craft","candle","shop","entrepreneur","invoice","marketing","small business").any{it in hay}
     "Geography & History"->e.category in listOf("Geography","History","Social Studies")||listOf("map","country","history","culture","geography").any{it in hay}
     "Games & Puzzles"->e.category in listOf("Games","Geography & Trivia","Learning Games","Word & Quiz","Casual & Arcade","Puzzle & Logic","Board & Strategy","Game Platforms")
+    "AI & Research"->listOf("artificial intelligence","machine learning","ai model","research","dataset","academic","arxiv","hugging face").any{it in hay}
+    "Robotics & Electronics"->listOf("robot","arduino","raspberry pi","electronics","circuit","esp32","microcontroller").any{it in hay}
+    "3D & Animation"->listOf("3d","animation","blender","model","rigging","render","sprite").any{it in hay}
+    "Audio & Music"->listOf("audio","music","sound","podcast","voice","recording","midi").any{it in hay}
+    "Productivity & Planning"->listOf("productivity","planning","task","notes","calendar","mind map","whiteboard","timer").any{it in hay}
     "Other Resources"->e.category !in listOf("Study","Science","Maths","English","Books","Social Studies","History","Geography","Coding","Design","Creator Tools","Business & Crafts","Games","Geography & Trivia","Learning Games","Word & Quiz","Casual & Arcade","Puzzle & Logic","Board & Strategy","Game Platforms")
     else->true
    }
