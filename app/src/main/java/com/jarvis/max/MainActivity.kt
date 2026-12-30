@@ -25,7 +25,7 @@ import org.json.JSONArray
 private data class Entry(val name:String,val url:String,val category:String,val pricing:String,val description:String)
 
 class MainActivity:Activity(){
- private val bg=Color.rgb(10,7,13); private val cyan=Color.rgb(255,55,78); private val muted=Color.rgb(174,177,194); private val card=Color.rgb(24,19,29)
+ private val bg=Color.rgb(5,9,16); private val cyan=Color.rgb(42,216,255); private val ironRed=Color.rgb(174,30,39); private val ironGold=Color.rgb(255,190,66); private val muted=Color.rgb(159,177,194); private val card=Color.rgb(18,27,39)
  private lateinit var content:LinearLayout
  private lateinit var rootFrame:FrameLayout
  private lateinit var remoteCursor:TextView
@@ -186,55 +186,58 @@ class MainActivity:Activity(){
    else startVoiceLoop()
   }
  }
- private fun box(c:Int=card)=GradientDrawable(GradientDrawable.Orientation.TL_BR,intArrayOf(c,Color.rgb(maxOf(0,Color.red(c)-5),maxOf(0,Color.green(c)-7),maxOf(0,Color.blue(c)-9)))).apply{cornerRadius=22f;setStroke(1,Color.argb(48,100,210,240))}
+ private fun box(c:Int=card)=GradientDrawable(GradientDrawable.Orientation.TL_BR,intArrayOf(c,Color.rgb(maxOf(0,Color.red(c)-8),maxOf(0,Color.green(c)-9),maxOf(0,Color.blue(c)-10)))).apply{cornerRadius=15f;setStroke(1,Color.argb(90,42,216,255))}
  private fun label(s:String,n:Float=14f,c:Int=Color.WHITE,b:Boolean=false)=TextView(this).apply{text=s;textSize=n;setTextColor(c);if(b)typeface=Typeface.DEFAULT_BOLD;setPadding(0,3,0,3);includeFontPadding=true}
- private fun button(s:String,selected:Boolean=false,fn:()->Unit)=TextView(this).apply{text=s;textSize=13f;gravity=Gravity.CENTER_VERTICAL;setPadding(14,0,10,0);setTextColor(if(selected)Color.WHITE else muted);background=box(if(selected)Color.rgb(12,76,101) else Color.rgb(14,27,44));isFocusable=true;isClickable=true;minHeight=48;setElevation(1.5f);setOnClickListener{fn()};setOnFocusChangeListener{v,f->v.background=box(if(f)Color.rgb(18,94,121) else if(selected)Color.rgb(12,76,101) else Color.rgb(14,27,44));v.setElevation(if(f)5f else 1.5f)}}
+ private fun button(s:String,selected:Boolean=false,fn:()->Unit)=TextView(this).apply{text=s;textSize=12f;gravity=Gravity.CENTER;setPadding(15,0,15,0);setTextColor(if(selected)Color.WHITE else muted);background=GradientDrawable(GradientDrawable.Orientation.TL_BR,intArrayOf(if(selected)Color.rgb(105,24,35) else Color.rgb(15,25,38),Color.rgb(8,15,25))).apply{cornerRadius=12f;setStroke(if(selected)2 else 1,if(selected)ironGold else Color.rgb(42,76,98))};isFocusable=true;isClickable=true;minHeight=48;minWidth=112;setElevation(1.5f);setOnClickListener{fn()};setOnFocusChangeListener{v,f->v.background=GradientDrawable(GradientDrawable.Orientation.TL_BR,intArrayOf(if(f)Color.rgb(135,37,43) else if(selected)Color.rgb(105,24,35) else Color.rgb(15,25,38),Color.rgb(8,15,25))).apply{cornerRadius=12f;setStroke(if(f)3 else if(selected)2 else 1,if(f)cyan else if(selected)ironGold else Color.rgb(42,76,98))};v.setElevation(if(f)7f else 1.5f)}}
  private fun shell(){
   navControls.clear()
-  val root=LinearLayout(this).apply{orientation=1;setPadding(26,18,26,18);setBackgroundColor(bg)}
-  val top=LinearLayout(this).apply{orientation=0;gravity=Gravity.CENTER_VERTICAL;setPadding(3,0,3,14)}
-  val orb=TextView(this).apply{text="◉";textSize=31f;setTextColor(cyan);gravity=Gravity.CENTER;background=box(Color.rgb(9,49,68));setPadding(11,5,11,5)}
-  top.addView(orb,LinearLayout.LayoutParams(55,55).apply{rightMargin=14})
+  val root=LinearLayout(this).apply{orientation=1;setPadding(24,16,24,14);setBackgroundColor(bg)}
+  val top=LinearLayout(this).apply{orientation=0;gravity=Gravity.CENTER_VERTICAL;setPadding(4,2,4,12)}
+  val reactor=FrameLayout(this).apply{background=GradientDrawable(GradientDrawable.Orientation.TL_BR,intArrayOf(Color.rgb(100,20,27),Color.rgb(24,15,25))).apply{shape=GradientDrawable.OVAL;setStroke(2,ironGold)}}
+  val core=TextView(this).apply{text="✦";textSize=29f;gravity=Gravity.CENTER;setTextColor(cyan);setShadowLayer(12f,0f,0f,cyan)}
+  reactor.addView(core,FrameLayout.LayoutParams(-1,-1))
+  top.addView(reactor,LinearLayout.LayoutParams(58,58).apply{rightMargin=14})
   val brand=LinearLayout(this).apply{orientation=1}
-  brand.addView(label("J.A.R.V.I.S.  /  MAX",25f,cyan,true))
-  brand.addView(label("V31.0  •  FINAL CANDIDATE • SYSTEM EDITION  •  LOCAL-FIRST",10f,muted,true))
+  brand.addView(label("STARK  /  J.A.R.V.I.S. MAX",23f,ironGold,true))
+  brand.addView(label("TACTICAL INTERFACE  •  SYSTEMS ONLINE  •  V32 HUD",10f,muted,true))
   top.addView(brand,LinearLayout.LayoutParams(0,-2,1f))
-  val status=LinearLayout(this).apply{orientation=0;gravity=Gravity.CENTER_VERTICAL;setPadding(12,8,14,8);background=box(Color.rgb(10,42,39))}
-  status.addView(label("●",10f,Color.rgb(93,232,175),true))
-  voiceHeaderStatus=label("  MIC READY",10f,Color.rgb(171,232,210),true)
+  val status=LinearLayout(this).apply{orientation=1;gravity=Gravity.CENTER;setPadding(14,7,14,7);background=GradientDrawable(GradientDrawable.Orientation.TL_BR,intArrayOf(Color.rgb(16,45,51),Color.rgb(9,23,33))).apply{cornerRadius=10f;setStroke(1,Color.rgb(34,130,145))}}
+  status.addView(label("●  SYSTEM STATUS",9f,cyan,true))
+  voiceHeaderStatus=label("MIC READY",10f,Color.rgb(181,230,222),true)
   status.addView(voiceHeaderStatus)
   top.addView(status)
   root.addView(top,LinearLayout.LayoutParams(-1,-2))
-  val rule=android.view.View(this).apply{setBackgroundColor(Color.rgb(24,61,82))}
-  root.addView(rule,LinearLayout.LayoutParams(-1,1).apply{bottomMargin=15})
-  val body=LinearLayout(this).apply{orientation=0}
-  val navPanel=LinearLayout(this).apply{orientation=1;setPadding(0,4,15,0)}
-  navPanel.addView(label("COMMAND DECK",10f,cyan,true),LinearLayout.LayoutParams(-1,30).apply{bottomMargin=8})
-  val names=listOf("⌂   OVERVIEW","▤   STUDY CENTRE","◈   GAMES LIBRARY","◎   WEBVERSE","⌘   DEVICE REMOTE","◉   VOICE","▦   COMMAND CENTRE","✦   SCIENCE RESEARCH","☷   ABOUT","⚙   SETTINGS")
+  val navShell=LinearLayout(this).apply{orientation=1;setPadding(0,7,0,9);background=GradientDrawable(GradientDrawable.Orientation.TL_BR,intArrayOf(Color.rgb(23,18,25),Color.rgb(10,18,29))).apply{cornerRadius=14f;setStroke(1,Color.rgb(107,54,49))}}
+  navShell.addView(label("  COMMAND DECK     /     SELECT A SYSTEM",9f,ironGold,true),LinearLayout.LayoutParams(-1,22))
+  val navScroll=HorizontalScrollView(this).apply{isHorizontalScrollBarEnabled=false;overScrollMode=android.view.View.OVER_SCROLL_NEVER}
+  val navRow=LinearLayout(this).apply{orientation=0;gravity=Gravity.CENTER_VERTICAL;setPadding(7,3,7,3)}
+  val names=listOf("⌂  OVERVIEW","▤  STUDY LAB","◈  GAMES ARENA","◎  WEBVERSE","⌘  DEVICE HUB","◉  VOICE","▦  COMMAND","✦  SCIENCE","☷  ABOUT","⚙  SETTINGS")
   val keys=listOf("HOME","STUDY","GAMES","WEBVERSE","REMOTE","VOICE","COMMAND","SCIENCE","ABOUT","SETTINGS")
   keys.forEachIndexed{i,k->
-   val item=button(names[i],k==activeSection){open(k)}.apply{contentDescription=names[i].replace("   "," ");importantForAccessibility=android.view.View.IMPORTANT_FOR_ACCESSIBILITY_YES}
+   val item=button(names[i],k==activeSection){open(k)}
    navControls[k]=item
-   navPanel.addView(item,LinearLayout.LayoutParams(if(resources.configuration.screenWidthDp>=900)205 else 168,53).apply{bottomMargin=7})
+   navRow.addView(item,LinearLayout.LayoutParams(-2,46).apply{rightMargin=7})
   }
-  navPanel.addView(android.view.View(this).apply{setBackgroundColor(Color.rgb(24,61,82))},LinearLayout.LayoutParams(-1,1).apply{topMargin=12;bottomMargin=10})
-  navPanel.addView(label("BUILD  •  V31.0",9f,muted,true))
-  body.addView(navPanel,LinearLayout.LayoutParams(if(resources.configuration.screenWidthDp>=900)220 else 184,-1))
-  content=LinearLayout(this).apply{orientation=1;setPadding(24,22,24,24);background=box(Color.rgb(10,20,34))}
-  contentScroll=ScrollView(this).apply{isFillViewport=true;clipToPadding=false;overScrollMode=ScrollView.OVER_SCROLL_IF_CONTENT_SCROLLS}
+  navScroll.addView(navRow)
+  navShell.addView(navScroll,LinearLayout.LayoutParams(-1,55))
+  root.addView(navShell,LinearLayout.LayoutParams(-1,-2).apply{bottomMargin=12})
+  val contentPanel=LinearLayout(this).apply{orientation=1;background=GradientDrawable(GradientDrawable.Orientation.TL_BR,intArrayOf(Color.rgb(13,24,37),Color.rgb(7,13,22))).apply{cornerRadius=16f;setStroke(1,Color.rgb(35,82,105))}}
+  content=LinearLayout(this).apply{orientation=1;setPadding(22,20,22,24);setBackgroundColor(Color.TRANSPARENT)}
+  contentScroll=ScrollView(this).apply{isFillViewport=true;clipToPadding=false;overScrollMode=ScrollView.OVER_SCROLL_IF_CONTENT_SCROLLS;isVerticalScrollBarEnabled=false}
   contentScroll.addView(content,FrameLayout.LayoutParams(-1,-1))
-  body.addView(contentScroll,LinearLayout.LayoutParams(0,-1,1f))
-  root.addView(body,LinearLayout.LayoutParams(-1,0,1f))
-  val footer=LinearLayout(this).apply{orientation=0;gravity=Gravity.CENTER_VERTICAL;setPadding(4,11,4,0)}
-  footer.addView(label("J.A.R.V.I.S. MAX",9f,muted,true),LinearLayout.LayoutParams(0,-2,1f))
-  footer.addView(label("V31.0  •  FINAL CANDIDATE SYSTEM EDITION  •  LOCAL-FIRST",9f,Color.rgb(88,141,164),true))
+  contentPanel.addView(contentScroll,LinearLayout.LayoutParams(-1,0,1f))
+  root.addView(contentPanel,LinearLayout.LayoutParams(-1,0,1f))
+  val footer=LinearLayout(this).apply{orientation=0;gravity=Gravity.CENTER_VERTICAL;setPadding(5,9,5,0)}
+  footer.addView(label("ARC REACTOR  /  LOCAL-FIRST SYSTEM",9f,muted,true),LinearLayout.LayoutParams(0,-2,1f))
+  footer.addView(label("RED  •  GOLD  •  ENERGY BLUE",9f,ironGold,true))
   root.addView(footer)
   rootFrame=FrameLayout(this)
   rootFrame.addView(root,FrameLayout.LayoutParams(-1,-1))
   remoteCursor=TextView(this).apply{text="⊕";textSize=28f;setTextColor(cyan);gravity=Gravity.CENTER;visibility=android.view.View.GONE;isClickable=false;isFocusable=false;setShadowLayer(8f,0f,0f,cyan)}
   rootFrame.addView(remoteCursor,FrameLayout.LayoutParams(34,34,Gravity.TOP or Gravity.LEFT))
   setContentView(rootFrame)
- } private fun remoteInput(action:String,x:Float=0f,y:Float=0f){
+ }
+ private fun remoteInput(action:String,x:Float=0f,y:Float=0f){
   when(action){
    "UP","DOWN","LEFT","RIGHT","SELECT","BACK"->{
     remoteCursor.visibility=android.view.View.GONE
@@ -252,16 +255,16 @@ class MainActivity:Activity(){
     when(action){"POINTER_TAP"->{inject(MotionEvent.ACTION_DOWN);inject(MotionEvent.ACTION_UP)};"POINTER_DOWN"->{remotePointerDown=true;inject(MotionEvent.ACTION_DOWN)};"POINTER_UP"->{if(remotePointerDown)inject(MotionEvent.ACTION_UP);remotePointerDown=false};"POINTER_MOVE"->{if(remotePointerDown)inject(MotionEvent.ACTION_MOVE)}}
    }
   }
- } private fun open(s:String){val target=if(s=="BACK")"HOME" else s;activeSection=target;navControls.forEach{(key,view)->view.background=box(if(key==activeSection)Color.rgb(12,76,101) else Color.rgb(14,27,44))};when(target){"HOME"->home();"STUDY"->study("All Subjects");"GAMES"->games();"WEBVERSE"->webverse();"REMOTE"->remote();"VOICE"->voice();"COMMAND"->command();"SCIENCE"->scienceResearch();"ABOUT"->about();"SETTINGS"->settings()}}
- private fun clear(t:String,sub:String){content.removeAllViews();content.addView(label(t,23f,Color.WHITE,true));content.addView(label(sub,12f,muted),LinearLayout.LayoutParams(-1,-2).apply{bottomMargin=15})}
- private fun section(s:String){content.addView(label(s.uppercase(),11f,cyan,true),LinearLayout.LayoutParams(-1,-2).apply{topMargin=10;bottomMargin=8})}
+ } private fun open(s:String){val target=if(s=="BACK")"HOME" else s;activeSection=target;navControls.forEach{(key,view)->val selected=key==activeSection;view.background=GradientDrawable(GradientDrawable.Orientation.TL_BR,intArrayOf(if(selected)Color.rgb(105,24,35) else Color.rgb(15,25,38),Color.rgb(8,15,25))).apply{cornerRadius=12f;setStroke(if(selected)2 else 1,if(selected)ironGold else Color.rgb(42,76,98))}};when(target){"HOME"->home();"STUDY"->study("All Subjects");"GAMES"->games();"WEBVERSE"->webverse();"REMOTE"->remote();"VOICE"->voice();"COMMAND"->command();"SCIENCE"->scienceResearch();"ABOUT"->about();"SETTINGS"->settings()}}
+ private fun clear(t:String,sub:String){content.removeAllViews();content.addView(label("SYSTEM MODULE  /  "+activeSection,9f,ironGold,true));content.addView(label(t,26f,Color.WHITE,true));content.addView(label(sub,12f,muted),LinearLayout.LayoutParams(-1,-2).apply{topMargin=5;bottomMargin=16})}
+ private fun section(s:String){val line=LinearLayout(this).apply{orientation=0;gravity=Gravity.CENTER_VERTICAL};line.addView(android.view.View(this).apply{setBackgroundColor(ironRed)},LinearLayout.LayoutParams(4,18).apply{rightMargin=9});line.addView(label(s.uppercase(),11f,ironGold,true));content.addView(line,LinearLayout.LayoutParams(-1,-2).apply{topMargin=13;bottomMargin=9})}
  private fun card(t:String,d:String,tag:String=""){
-  val v=LinearLayout(this).apply{orientation=0;setPadding(0,0,0,0);background=box(Color.rgb(14,31,49))}
-  val accent=android.view.View(this).apply{setBackgroundColor(cyan)}
+  val v=LinearLayout(this).apply{orientation=0;setPadding(0,0,0,0);background=GradientDrawable(GradientDrawable.Orientation.TL_BR,intArrayOf(Color.rgb(25,29,38),Color.rgb(10,20,32))).apply{cornerRadius=13f;setStroke(1,Color.rgb(70,79,91))}}
+  val accent=android.view.View(this).apply{setBackground(GradientDrawable(GradientDrawable.Orientation.TOP_BOTTOM,intArrayOf(ironRed,ironGold,cyan)))}
   v.addView(accent,LinearLayout.LayoutParams(3,-1))
   val inner=LinearLayout(this).apply{orientation=1;setPadding(16,14,17,15)}
   val row=LinearLayout(this).apply{orientation=0;gravity=Gravity.CENTER_VERTICAL}
-  row.addView(label(t,16f,Color.rgb(221,245,255),true),LinearLayout.LayoutParams(0,-2,1f))
+  row.addView(label(t,16f,ironGold,true),LinearLayout.LayoutParams(0,-2,1f))
   if(tag.isNotEmpty()){
    val chip=TextView(this).apply{text=tag.uppercase();textSize=8f;typeface=Typeface.DEFAULT_BOLD;setTextColor(Color.rgb(145,238,213));setPadding(9,5,9,5);background=GradientDrawable(GradientDrawable.Orientation.LEFT_RIGHT,intArrayOf(Color.rgb(12,54,59),Color.rgb(13,42,54))).apply{cornerRadius=18f}}
    row.addView(chip)
@@ -280,7 +283,7 @@ class MainActivity:Activity(){
   return l
  }
  private fun home(){
-  clear("GAMER COMMAND HUB","A bold gaming-style dashboard for play, study, discovery and connected devices. Choose a mode and jump straight in.")
+  clear("STARK COMMAND DECK","Your mission console for learning, games, Webverse, connected devices, voice control and science. Select a system from the command deck above.")
   val hero=LinearLayout(this).apply{
    orientation=0;gravity=Gravity.CENTER_VERTICAL;setPadding(24,22,24,22)
    background=GradientDrawable(GradientDrawable.Orientation.TL_BR,intArrayOf(Color.rgb(112,12,34),Color.rgb(31,23,43),Color.rgb(8,22,42))).apply{cornerRadius=26f;setStroke(2,Color.rgb(255,55,78))}
@@ -486,14 +489,17 @@ class MainActivity:Activity(){
   }
   content.addView(button("RESET STUDY PLAN PROGRESS"){completed.clear();prefs.edit().remove("study_plan_done").apply();study(group)},LinearLayout.LayoutParams(-1,40).apply{bottomMargin=10})
 
-  val body=LinearLayout(this).apply{orientation=0};content.addView(body,LinearLayout.LayoutParams(-1,(resources.configuration.screenHeightDp-330).coerceAtLeast(280)))
-  val sideItems=LinearLayout(this).apply{orientation=1}
+  val categoryScroll=HorizontalScrollView(this).apply{isHorizontalScrollBarEnabled=false;overScrollMode=android.view.View.OVER_SCROLL_NEVER}
+  val categoryRow=LinearLayout(this).apply{orientation=0}
   subjects.forEach{g->
    val count=entries.count{it.category !in gameCategories&&it.category !in nonStudyCategories&&(g=="All Subjects"||(g=="Saved Resources"&&it.url in savedUrls())||it.category in (categoryMap[g]?:emptyList()))}
-   sideItems.addView(button(g+"  ·  "+count,g==group){study(g)},LinearLayout.LayoutParams(if(resources.configuration.screenWidthDp>=900)210 else 166,48).apply{bottomMargin=6})
+   categoryRow.addView(button(g+" · "+count,g==group){study(g)},LinearLayout.LayoutParams(-2,44).apply{rightMargin=7})
   }
-  val sideScroll=ScrollView(this);sideScroll.addView(sideItems);body.addView(sideScroll,LinearLayout.LayoutParams(if(resources.configuration.screenWidthDp>=900)220 else 174,-1))
-  val results=scrollList(body)
+  categoryScroll.addView(categoryRow)
+  content.addView(categoryScroll,LinearLayout.LayoutParams(-1,52).apply{bottomMargin=10})
+  val resultsHost=LinearLayout(this).apply{orientation=1}
+  content.addView(resultsHost,LinearLayout.LayoutParams(-1,(resources.configuration.screenHeightDp-430).coerceAtLeast(240)))
+  val results=scrollList(resultsHost)
     fun render(q:String){
    results.removeAllViews()
    val tokens=q.trim().lowercase().split(Regex("\\s+")).filter{it.isNotBlank()}
