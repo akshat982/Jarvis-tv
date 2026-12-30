@@ -510,7 +510,7 @@ class MainActivity:Activity(){
   clear("GAMES ARENA  /  GAME ON","A bigger browser-game hub with puzzle, strategy, arcade, word, geography and creative game destinations.")
   card("YOUR PLAY ARENA","Explore the expanded game directory. Search titles and genres, save favourites and launch games in your browser. Online games need internet; some sites show ads or offer optional purchases.","LIBRARY GUIDE")
   card("NATIVE OFFLINE GAMES","Three mini-games are built into this APK. They need no browser, internet connection, account or purchase.","BUILT IN")
-  content.addView(button("OPEN NATIVE MINI-GAMES  →"){startActivity(Intent(this,MiniGamesActivity::class.java))},LinearLayout.LayoutParams(-1,52).apply{bottomMargin=12})
+  content.addView(button("OPEN NINE NATIVE MINI-GAMES  →"){startActivity(Intent(this,MiniGamesActivity::class.java))},LinearLayout.LayoutParams(-1,52).apply{bottomMargin=12})
   val search=searchField("Search games — e.g. chess, space puzzle, geography quiz")
   content.addView(search,LinearLayout.LayoutParams(-1,48).apply{bottomMargin=9})
    if(pendingGamesQuery.isNotBlank()){search.setText(pendingGamesQuery);search.setSelection(search.text.length);pendingGamesQuery=""}
@@ -783,12 +783,12 @@ private fun webverse(){
   card("RECENT DESTINATIONS",recentUrls().size.toString()+" recently opened websites stored locally.","HISTORY")
   card("DEVICE REMOTE",if(server!=null)"ACTIVE • local server on port 8765 • address http://"+RemoteServer.ip()+":8765/" else "STOPPED • open Device Remote to start the local browser controller.","NETWORK")
   card("VOICE ASSISTANT",when{!voiceEnabled->"PAUSED • press Resume in Voice to enable listening.";!hasMicPermission()->"WAITING FOR MICROPHONE PERMISSION.";!SpeechRecognizer.isRecognitionAvailable(this)->"NO COMPATIBLE SPEECH SERVICE DETECTED ON THIS DEVICE.";voiceListening->"LISTENING • foreground voice navigation is active.";else->"ENABLED • waiting for speech service."},"VOICE")
-  card("NATIVE MINI-GAMES","Three built-in offline games: Tic-Tac-Toe, Memory Match and Science Quiz.","GAMES")
-  content.addView(button("OPEN OFFLINE MINI-GAMES"){startActivity(Intent(this,MiniGamesActivity::class.java))},LinearLayout.LayoutParams(-1,46))
+  card("NATIVE MINI-GAMES","Nine built-in offline games: Tic-Tac-Toe, Memory Match, Science Quiz, 2048, Simon Sequence, Math Sprint, Word Scramble, Reaction Test and Space Dodger.","GAMES")
+  content.addView(button("OPEN NINE OFFLINE MINI-GAMES"){startActivity(Intent(this,MiniGamesActivity::class.java))},LinearLayout.LayoutParams(-1,46))
   content.addView(button("OPEN OFFLINE ASSISTANT CHAT"){assistantChat()},LinearLayout.LayoutParams(-1,46).apply{topMargin=6})
 
-  card("TV INPUT","D-pad navigation and OK/Back are supported. Touchpad pointer injection depends on the TV firmware and may not work on every model.","REMOTE INPUT")
-  card("WHAT IS NOT INCLUDED","No cloud AI provider is configured. No universal TV power / volume / channel control, camera gesture recognition or native game installation is claimed.","SCOPE")
+  card("TV INPUT","D-pad navigation and OK/Back are supported. Touchpad pointer injection depends on TV firmware. Camera gestures are processed by the paired tablet browser and send only gesture commands to this app.","REMOTE INPUT")
+  card("WHAT IS NOT INCLUDED","No cloud AI provider is configured. Camera hand tracking runs locally on the paired tablet browser; it does not upload camera video. Universal TV power, volume and channel control are not included.","SCOPE")
   section("QUICK ACTIONS")
   val actions=LinearLayout(this).apply{orientation=0}
   listOf("DEVICE REMOTE" to "REMOTE","VOICE" to "VOICE","WEBVERSE" to "WEBVERSE","SETTINGS" to "SETTINGS").forEach{(title,target)->actions.addView(button(title){open(target)},LinearLayout.LayoutParams(0,48,1f).apply{rightMargin=6})}
