@@ -36,12 +36,16 @@ class MiniGamesActivity:Activity(){
   val cells=Array(9){""};var turn="X";var done=false
   val status=text("PLAYER X — YOUR TURN",17f,accent,true);host.addView(status)
   val grid=GridLayout(this).apply{columnCount=3;rowCount=3}
-  val buttons=Array(9){i->button(" "){if(!done&&cells[i].isEmpty()){cells[i]=turn;this.text=turn;this.isEnabled=false
-   val wins=listOf(listOf(0,1,2),listOf(3,4,5),listOf(6,7,8),listOf(0,3,6),listOf(1,4,7),listOf(2,5,8),listOf(0,4,8),listOf(2,4,6))
-   if(wins.any{line->line.all{cells[it]==turn}}){status.text="PLAYER "+turn+" WINS";done=true}
-   else if(cells.all{it.isNotEmpty()}){status.text="DRAW — WELL PLAYED";done=true}
-   else{turn=if(turn=="X")"O" else "X";status.text="PLAYER "+turn+" — YOUR TURN"}
-  }}.apply{textSize=30f;setTextColor(accent);minHeight=88}}
+  val buttons=Array(9){i->Button(this).apply{
+   text=" ";textSize=30f;setTextColor(accent);minHeight=88;isAllCaps=false;isFocusable=true
+   setOnClickListener{if(!done&&cells[i].isEmpty()){
+    cells[i]=turn;text=turn;isEnabled=false
+    val wins=listOf(listOf(0,1,2),listOf(3,4,5),listOf(6,7,8),listOf(0,3,6),listOf(1,4,7),listOf(2,5,8),listOf(0,4,8),listOf(2,4,6))
+    if(wins.any{line->line.all{cells[it]==turn}}){status.text="PLAYER "+turn+" WINS";done=true}
+    else if(cells.all{it.isNotEmpty()}){status.text="DRAW — WELL PLAYED";done=true}
+    else{turn=if(turn=="X")"O" else "X";status.text="PLAYER "+turn+" — YOUR TURN"}
+   }}
+  }}
   buttons.forEach{grid.addView(it,GridLayout.LayoutParams().apply{width=0;height=92;columnSpec=GridLayout.spec(GridLayout.UNDEFINED,1f);setMargins(4,4,4,4)})}
   host.addView(grid);host.addView(button("NEW ROUND"){ticTacToe()});host.addView(button("GAME MENU"){showMenu()})
  }
@@ -53,12 +57,15 @@ class MiniGamesActivity:Activity(){
   val status=text("PAIRS FOUND: 0 / 8   •   MOVES: 0",15f,accent,true);host.addView(status)
   val grid=GridLayout(this).apply{columnCount=4;rowCount=4}
   lateinit var tiles:Array<Button>
-  tiles=Array(16){i->button("?"){if(!busy&&i !in opened&&i !in matched){
-   opened.add(i);this.text=deck[i]
-   if(opened.size==2){moves++;val pair=opened.toList();if(deck[pair[0]]==deck[pair[1]]){matched.addAll(pair);opened.clear();status.text="PAIRS FOUND: "+(matched.size/2)+" / 8   •   MOVES: "+moves;if(matched.size==16)status.text="YOU WON! • MOVES: "+moves}
-   else{busy=true;status.text="NOT A MATCH — TRY AGAIN";android.os.Handler(mainLooper).postDelayed({pair.forEach{tiles[it].text="?";opened.remove(it)};busy=false;status.text="PAIRS FOUND: "+(matched.size/2)+" / 8   •   MOVES: "+moves},850)}
-   }
-  }}.apply{textSize=23f;minHeight=68}}
+  tiles=Array(16){i->Button(this).apply{
+   text="?";textSize=23f;minHeight=68;isAllCaps=false;isFocusable=true
+   setOnClickListener{if(!busy&&i !in opened&&i !in matched){
+    opened.add(i);text=deck[i]
+    if(opened.size==2){moves++;val pair=opened.toList();if(deck[pair[0]]==deck[pair[1]]){matched.addAll(pair);opened.clear();status.text="PAIRS FOUND: "+(matched.size/2)+" / 8   •   MOVES: "+moves;if(matched.size==16)status.text="YOU WON! • MOVES: "+moves}
+    else{busy=true;status.text="NOT A MATCH — TRY AGAIN";android.os.Handler(mainLooper).postDelayed({pair.forEach{tiles[it].text="?";opened.remove(it)};busy=false;status.text="PAIRS FOUND: "+(matched.size/2)+" / 8   •   MOVES: "+moves},850)}
+    }
+   }}
+  }}
   tiles.forEach{grid.addView(it,GridLayout.LayoutParams().apply{width=0;height=72;columnSpec=GridLayout.spec(GridLayout.UNDEFINED,1f);setMargins(3,3,3,3)})}
   host.addView(grid);host.addView(button("SHUFFLE & RESTART"){memory()});host.addView(button("GAME MENU"){showMenu()})
  }
