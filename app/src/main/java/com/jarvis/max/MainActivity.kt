@@ -489,14 +489,17 @@ class MainActivity:Activity(){
   }
   content.addView(button("RESET STUDY PLAN PROGRESS"){completed.clear();prefs.edit().remove("study_plan_done").apply();study(group)},LinearLayout.LayoutParams(-1,40).apply{bottomMargin=10})
 
-  val body=LinearLayout(this).apply{orientation=0};content.addView(body,LinearLayout.LayoutParams(-1,(resources.configuration.screenHeightDp-330).coerceAtLeast(280)))
-  val sideItems=LinearLayout(this).apply{orientation=1}
+  val categoryScroll=HorizontalScrollView(this).apply{isHorizontalScrollBarEnabled=false;overScrollMode=android.view.View.OVER_SCROLL_NEVER}
+  val categoryRow=LinearLayout(this).apply{orientation=0}
   subjects.forEach{g->
    val count=entries.count{it.category !in gameCategories&&it.category !in nonStudyCategories&&(g=="All Subjects"||(g=="Saved Resources"&&it.url in savedUrls())||it.category in (categoryMap[g]?:emptyList()))}
-   sideItems.addView(button(g+"  ·  "+count,g==group){study(g)},LinearLayout.LayoutParams(if(resources.configuration.screenWidthDp>=900)210 else 166,48).apply{bottomMargin=6})
+   categoryRow.addView(button(g+" · "+count,g==group){study(g)},LinearLayout.LayoutParams(-2,44).apply{rightMargin=7})
   }
-  val sideScroll=ScrollView(this);sideScroll.addView(sideItems);body.addView(sideScroll,LinearLayout.LayoutParams(if(resources.configuration.screenWidthDp>=900)220 else 174,-1))
-  val results=scrollList(body)
+  categoryScroll.addView(categoryRow)
+  content.addView(categoryScroll,LinearLayout.LayoutParams(-1,52).apply{bottomMargin=10})
+  val resultsHost=LinearLayout(this).apply{orientation=1}
+  content.addView(resultsHost,LinearLayout.LayoutParams(-1,(resources.configuration.screenHeightDp-430).coerceAtLeast(240)))
+  val results=scrollList(resultsHost)
     fun render(q:String){
    results.removeAllViews()
    val tokens=q.trim().lowercase().split(Regex("\\s+")).filter{it.isNotBlank()}
