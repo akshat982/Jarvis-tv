@@ -227,7 +227,7 @@ class MainActivity:Activity(){
   root.addView(body,LinearLayout.LayoutParams(-1,0,1f))
   val footer=LinearLayout(this).apply{orientation=0;gravity=Gravity.CENTER_VERTICAL;setPadding(4,11,4,0)}
   footer.addView(label("J.A.R.V.I.S. MAX",9f,muted,true),LinearLayout.LayoutParams(0,-2,1f))
-  footer.addView(label("V30.0  •  FINAL CANDIDATE SYSTEM EDITION  •  LOCAL-FIRST",9f,Color.rgb(88,141,164),true))
+  footer.addView(label("V31.0  •  FINAL CANDIDATE SYSTEM EDITION  •  LOCAL-FIRST",9f,Color.rgb(88,141,164),true))
   root.addView(footer)
   rootFrame=FrameLayout(this)
   rootFrame.addView(root,FrameLayout.LayoutParams(-1,-1))
@@ -298,7 +298,7 @@ class MainActivity:Activity(){
   val hour=java.util.Calendar.getInstance().get(java.util.Calendar.HOUR_OF_DAY)
   val greeting=when(hour){in 5..11->"GOOD MORNING";in 12..16->"GOOD AFTERNOON";in 17..21->"GOOD EVENING";else->"WELCOME BACK"}
   heroText.getChildAt(0).let{(it as? TextView)?.text=greeting+" • YOUR WORKSPACE"}
-  heroText.getChildAt(3).let{(it as? TextView)?.text="J.A.R.V.I.S. MAX  •  V30.0"}
+  heroText.getChildAt(3).let{(it as? TextView)?.text="J.A.R.V.I.S. MAX  •  V31.0"}
 
   section("SMART COMMAND BAR  /  SEARCH YOUR WORKSPACE")
   card("ONE SEARCH • MANY DESTINATIONS","Search for a workspace or describe what you want to do. J.A.R.V.I.S. matches local app sections and the bundled Webverse catalogue on this device. No cloud AI or API key is required.","LOCAL COMMAND")
@@ -767,8 +767,8 @@ private fun webverse(){
  }
 
  private fun assistantChat(){
-  clear("J.A.R.V.I.S. CHAT  /  OFFLINE HELPER","Ask about the app, its features, voice commands or basic study topics.")
-  card("ABOUT THIS MODE","This is a built-in offline help assistant, not a general-purpose generative AI model. It answers a curated set of topics and explains J.A.R.V.I.S. MAX features.","LOCAL MODE")
+  clear("J.A.R.V.I.S. CHAT  /  OFFLINE HELPER","Ask about the app, science, space, computing, robotics, maths or simple calculations.")
+  card("ABOUT THIS MODE","This is a lightweight offline assistant with expanded study knowledge and simple arithmetic. It is not a full generative AI model and does not need a paid API.","LOCAL MODE")
   val transcript=LinearLayout(this).apply{orientation=1}
   val scroll=ScrollView(this).apply{addView(transcript)}
   content.addView(scroll,LinearLayout.LayoutParams(-1,0,1f).apply{bottomMargin=8})
@@ -777,7 +777,7 @@ private fun webverse(){
    transcript.addView(label(message,13f,Color.WHITE),LinearLayout.LayoutParams(-1,-2).apply{bottomMargin=10})
    scroll.post{scroll.fullScroll(android.view.View.FOCUS_DOWN)}
   }
-  addLine("J.A.R.V.I.S.","Hello. I can explain the app, help find sections, and answer a few common science and computing questions. Try: What can you do? How do I use Webverse? What is gravity?")
+  addLine("J.A.R.V.I.S.","Hello. I can explain app features, answer more science, space and computing questions, and solve simple sums. Try: What is a GPU? Explain the water cycle. What is an orbit? Calculate 48 × 12.")
   val input=searchField("Ask J.A.R.V.I.S. a question…")
   content.addView(input,LinearLayout.LayoutParams(-1,48).apply{bottomMargin=6})
   content.addView(button("SEND MESSAGE"){val q=input.text.toString().trim();if(q.isNotBlank()){addLine("YOU",q);val answer=AssistantEngine.reply(q);addLine("J.A.R.V.I.S.",answer);speakResponse(answer);input.setText("")}},LinearLayout.LayoutParams(-1,46))
@@ -785,7 +785,7 @@ private fun webverse(){
  }
  private fun command(){
   clear("COMMAND CENTRE","A live overview of app features, local library activity and connection status, with useful shortcuts.")
-  card("BUILD & VERSION","J.A.R.V.I.S. MAX V30.0 • Android TV / Google TV app • versionCode 30.","APPLICATION")
+  card("BUILD & VERSION","J.A.R.V.I.S. MAX V31.0 • Android TV / Google TV app • versionCode 31.","APPLICATION")
   card("WEBVERSE LIBRARY",entries.size.toString()+" bundled website destinations. Search, category filters, favourites and recent history are available. This is not yet a 2,000+ catalogue.","DIRECTORY")
   card("SAVED RESOURCES",savedUrls().size.toString()+" favourites stored locally on this TV. Open Webverse or Study Centre to manage them.","PERSONAL")
   card("RECENT DESTINATIONS",recentUrls().size.toString()+" recently opened websites stored locally.","HISTORY")
@@ -922,7 +922,7 @@ private fun webverse(){
  private fun settings(){
   clear("SYSTEM SETTINGS","Personal controls for local search, saved Webverse data, voice privacy and connected features.")
   card("TV COMPATIBILITY","Targets Android TV and Google TV devices with Leanback launcher support and D-pad navigation, including compatible Xiaomi Mi TV models. Exact TV firmware and hardware still need physical testing.","ANDROID TV")
-  card("INTERFACE","V30.0 Final Candidate System Edition refines the dark interface with red highlights and restrained electric-blue details.")
+  card("INTERFACE","V31.0 Final Candidate System Edition refines the dark interface with red highlights and restrained electric-blue details.")
   card("LOCAL WEBVERSE DATA",savedUrls().size.toString()+" saved favourites • "+recentUrls().size.toString()+" recent destinations. This data stays in this app's local storage.","ON THIS DEVICE")
   card("VOICE PRIVACY","Microphone recognition runs only while the app is in the foreground and automatic listening is enabled. Pause it at any time from Voice. Android microphone permission is required.")
   card("SMART COMMAND SEARCH","Matches workspace names and the bundled catalogue locally. It is a lightweight search assistant, not a generative AI model; no cloud provider or API key is configured.")
