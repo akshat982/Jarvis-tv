@@ -29,6 +29,7 @@ class MiniGamesActivity:Activity(){
   listOf("TIC-TAC-TOE" to "Two-player local grid game","MEMORY MATCH" to "Find matching pairs","SCIENCE QUIZ" to "Five-question knowledge challenge").forEachIndexed{index,pair->
    root.addView(button(pair.first+"\n"+pair.second){when(index){0->ticTacToe();1->memory();else->quiz()}},LinearLayout.LayoutParams(-1,76).apply{bottomMargin=12})
   }
+  root.addView(button("MORE NATIVE GAMES"){startActivity(android.content.Intent(this,MoreGamesActivity::class.java))})
   root.addView(button("BACK TO J.A.R.V.I.S. MAX"){finish()})
  }
  private fun header(title:String,subtitle:String):LinearLayout{frame(title,subtitle);return root}
