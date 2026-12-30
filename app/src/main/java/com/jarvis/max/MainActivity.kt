@@ -256,15 +256,15 @@ class MainActivity:Activity(){
    }
   }
  } private fun open(s:String){val target=if(s=="BACK")"HOME" else s;activeSection=target;navControls.forEach{(key,view)->view.background=box(if(key==activeSection)Color.rgb(12,76,101) else Color.rgb(14,27,44))};when(target){"HOME"->home();"STUDY"->study("All Subjects");"GAMES"->games();"WEBVERSE"->webverse();"REMOTE"->remote();"VOICE"->voice();"COMMAND"->command();"SCIENCE"->scienceResearch();"ABOUT"->about();"SETTINGS"->settings()}}
- private fun clear(t:String,sub:String){content.removeAllViews();content.addView(label(t,23f,Color.WHITE,true));content.addView(label(sub,12f,muted),LinearLayout.LayoutParams(-1,-2).apply{bottomMargin=15})}
- private fun section(s:String){content.addView(label(s.uppercase(),11f,cyan,true),LinearLayout.LayoutParams(-1,-2).apply{topMargin=10;bottomMargin=8})}
+ private fun clear(t:String,sub:String){content.removeAllViews();content.addView(label("SYSTEM MODULE  /  "+activeSection,9f,ironGold,true));content.addView(label(t,26f,Color.WHITE,true));content.addView(label(sub,12f,muted),LinearLayout.LayoutParams(-1,-2).apply{topMargin=5;bottomMargin=16})}
+ private fun section(s:String){val line=LinearLayout(this).apply{orientation=0;gravity=Gravity.CENTER_VERTICAL};line.addView(android.view.View(this).apply{setBackgroundColor(ironRed)},LinearLayout.LayoutParams(4,18).apply{rightMargin=9});line.addView(label(s.uppercase(),11f,ironGold,true));content.addView(line,LinearLayout.LayoutParams(-1,-2).apply{topMargin=13;bottomMargin=9})}
  private fun card(t:String,d:String,tag:String=""){
-  val v=LinearLayout(this).apply{orientation=0;setPadding(0,0,0,0);background=box(Color.rgb(14,31,49))}
-  val accent=android.view.View(this).apply{setBackgroundColor(cyan)}
+  val v=LinearLayout(this).apply{orientation=0;setPadding(0,0,0,0);background=GradientDrawable(GradientDrawable.Orientation.TL_BR,intArrayOf(Color.rgb(25,29,38),Color.rgb(10,20,32))).apply{cornerRadius=13f;setStroke(1,Color.rgb(70,79,91))}}
+  val accent=android.view.View(this).apply{setBackground(GradientDrawable(GradientDrawable.Orientation.TOP_BOTTOM,intArrayOf(ironRed,ironGold,cyan)))}
   v.addView(accent,LinearLayout.LayoutParams(3,-1))
   val inner=LinearLayout(this).apply{orientation=1;setPadding(16,14,17,15)}
   val row=LinearLayout(this).apply{orientation=0;gravity=Gravity.CENTER_VERTICAL}
-  row.addView(label(t,16f,Color.rgb(221,245,255),true),LinearLayout.LayoutParams(0,-2,1f))
+  row.addView(label(t,16f,ironGold,true),LinearLayout.LayoutParams(0,-2,1f))
   if(tag.isNotEmpty()){
    val chip=TextView(this).apply{text=tag.uppercase();textSize=8f;typeface=Typeface.DEFAULT_BOLD;setTextColor(Color.rgb(145,238,213));setPadding(9,5,9,5);background=GradientDrawable(GradientDrawable.Orientation.LEFT_RIGHT,intArrayOf(Color.rgb(12,54,59),Color.rgb(13,42,54))).apply{cornerRadius=18f}}
    row.addView(chip)
