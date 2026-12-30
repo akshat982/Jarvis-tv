@@ -87,7 +87,7 @@ internal object UpdateChecker {
         try {
             val manager = activity.getSystemService(Context.DOWNLOAD_SERVICE) as DownloadManager
             val request = DownloadManager.Request(Uri.parse(APK_URL))
-                .setTitle("J.A.R.V.I.S. MAX V27 update")
+                .setTitle("J.A.R.V.I.S. MAX V28 update")
                 .setDescription("Downloading the latest J.A.R.V.I.S. MAX TV APK")
                 .setMimeType("application/vnd.android.package-archive")
                 .setNotificationVisibility(DownloadManager.Request.VISIBILITY_VISIBLE_NOTIFY_COMPLETED)
