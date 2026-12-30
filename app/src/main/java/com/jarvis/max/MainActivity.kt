@@ -445,7 +445,6 @@ class MainActivity:Activity(){
  private fun study(group:String){
   clear("STUDY CENTRE","Choose a subject, search by topic, and open curated learning destinations. Saved resources stay on this device.")
   val search=searchField("Search a topic — e.g. algebra, planets, Python, grammar");content.addView(search,LinearLayout.LayoutParams(-1,48).apply{bottomMargin=8})
-   if(pendingWebverseQuery.isNotBlank()){search.setText(pendingWebverseQuery);search.setSelection(search.text.length);pendingWebverseQuery=""}
   section("QUICK LEARNING PATHWAYS")
   val pathScroll=HorizontalScrollView(this).apply{isHorizontalScrollBarEnabled=false;overScrollMode=android.view.View.OVER_SCROLL_NEVER}
   val pathRow=LinearLayout(this).apply{orientation=0}
@@ -616,6 +615,7 @@ private fun webverse(){
   card("HOW TO USE WEBVERSE","Choose a collection on the left, search by a tool name or what you want to do, then open a site in your TV browser. Save useful sites to Favourites. Recently Opened shows the latest destinations launched from this app.","QUICK GUIDE")
   val search=searchField("Search by name, topic or task — e.g. make a thumbnail")
   content.addView(search,LinearLayout.LayoutParams(-1,48).apply{bottomMargin=8})
+  if(pendingWebverseQuery.isNotBlank()){search.setText(pendingWebverseQuery);search.setSelection(search.text.length);pendingWebverseQuery=""}
   val taskScroll=HorizontalScrollView(this).apply{isHorizontalScrollBarEnabled=false;overScrollMode=android.view.View.OVER_SCROLL_NEVER}
   val taskRow=LinearLayout(this).apply{orientation=0}
   listOf("Make a thumbnail" to "thumbnail","Edit a video" to "video","Create animation" to "animation","Learn coding" to "coding","Study science" to "science","Plan a business" to "business").forEach{(title,query)->
