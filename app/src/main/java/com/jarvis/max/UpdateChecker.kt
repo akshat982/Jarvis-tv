@@ -83,6 +83,8 @@ internal object UpdateChecker {
         }.start()
     }
 
+    fun downloadLatest(activity: Activity) = download(activity)
+
     private fun download(activity: Activity) {
         try {
             val manager = activity.getSystemService(Context.DOWNLOAD_SERVICE) as DownloadManager
@@ -125,6 +127,17 @@ internal object UpdateChecker {
 
 
     private fun openInstaller(activity: Activity, uri: Uri) {
+        if (Build.VERSION.SDK_INT >= 26 && !activity.packageManager.canRequestPackageInstalls()) {
+            try {
+                val settings = Intent(android.provider.Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES,
+                    Uri.parse("package:${activity.packageName}"))
+                activity.startActivity(settings)
+                Toast.makeText(activity, "Allow installs for J.A.R.V.I.S. MAX, then open the downloaded APK from Downloads.", Toast.LENGTH_LONG).show()
+            } catch (_: Exception) {
+                Toast.makeText(activity, "Allow this app to install unknown apps in Android Settings, then open the APK from Downloads.", Toast.LENGTH_LONG).show()
+            }
+            return
+        }
         try {
             val install = Intent(Intent.ACTION_VIEW).apply {
                 setDataAndType(uri, "application/vnd.android.package-archive")
