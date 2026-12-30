@@ -6,6 +6,8 @@ import android.content.Intent
 import android.content.pm.PackageManager
 import android.os.Handler
 import android.os.Looper
+import android.speech.tts.TextToSpeech
+import java.util.Locale
 import android.speech.SpeechRecognizer
 import android.speech.RecognizerIntent
 import android.speech.RecognitionListener
@@ -34,6 +36,9 @@ class MainActivity:Activity(){
  private var server:RemoteServer?=null; private var code=""
  private var voiceEnabled=true
  private var voiceListening=false
+ private var speechOutput:TextToSpeech?=null
+ private var pendingWebverseQuery=""
+ private var pendingGamesQuery=""
  private var appActive=false
  private var speechRecognizer:SpeechRecognizer?=null
  private var voiceStatusText:TextView?=null
@@ -67,6 +72,7 @@ class MainActivity:Activity(){
   super.onCreate(savedInstanceState)
   window.statusBarColor=bg;window.navigationBarColor=bg
   voiceEnabled=prefs.getBoolean("voice_enabled",true)
+  speechOutput=TextToSpeech(this){status->if(status==TextToSpeech.SUCCESS){speechOutput?.language=Locale("en","IN")}}
   shell();home();Handler(Looper.getMainLooper()).postDelayed({UpdateChecker.check(this,false)},2500L)
   if(voiceEnabled&&!hasMicPermission()&&android.os.Build.VERSION.SDK_INT>=23){
    requestPermissions(arrayOf(android.Manifest.permission.RECORD_AUDIO),90)
@@ -74,7 +80,7 @@ class MainActivity:Activity(){
  }
  override fun onResume(){super.onResume();appActive=true;if(voiceEnabled)startVoiceLoop()}
  override fun onPause(){appActive=false;stopVoiceLoop();super.onPause()}
- override fun onDestroy(){stopVoiceLoop();speechRecognizer?.destroy();speechRecognizer=null;server?.stopServer();server=null;super.onDestroy()}
+ override fun onDestroy(){stopVoiceLoop();speechRecognizer?.destroy();speechRecognizer=null;speechOutput?.stop();speechOutput?.shutdown();speechOutput=null;server?.stopServer();server=null;super.onDestroy()}
  private fun hasMicPermission():Boolean=android.os.Build.VERSION.SDK_INT<23||checkSelfPermission(android.Manifest.permission.RECORD_AUDIO)==PackageManager.PERMISSION_GRANTED
  override fun onRequestPermissionsResult(requestCode:Int,permissions:Array<out String>,grantResults:IntArray){
   super.onRequestPermissionsResult(requestCode,permissions,grantResults)
@@ -157,29 +163,18 @@ class MainActivity:Activity(){
   }
  }
  private fun handleVoicePhrase(phrase:String){
-  val spoken=phrase.lowercase().trim()
-  val target=when{
-   "stop listening" in spoken||"pause voice" in spoken||"mute voice" in spoken->"PAUSE"
-   "start listening" in spoken||"resume voice" in spoken->"RESUME"
-   "study" in spoken||"learning" in spoken->"STUDY"
-   "game" in spoken||"play area" in spoken->"GAMES"
-   "webverse" in spoken||"web verse" in spoken||"website" in spoken->"WEBVERSE"
-   "device remote" in spoken||"remote" in spoken->"REMOTE"
-   "voice" in spoken||"microphone" in spoken->"VOICE"
-   "command deck" in spoken||"command centre" in spoken||"command center" in spoken->"COMMAND"
-   "science" in spoken||"research" in spoken||"nasa" in spoken||"space news" in spoken->"SCIENCE"
-   "about" in spoken||"about me" in spoken||"creator profile" in spoken->"ABOUT"
-   "setting" in spoken->"SETTINGS"
-   "overview" in spoken||"home" in spoken||"dashboard" in spoken->"HOME"
-   "back" in spoken->"BACK"
-   else->""
+  val intent=AssistantEngine.interpret(phrase,activeSection)
+  when(intent.action){
+   "PAUSE"->{voiceEnabled=false;prefs.edit().putBoolean("voice_enabled",false).apply();stopVoiceLoop();setVoiceStatus("VOICE PAUSED • Microphone listening is off.");speakResponse("Voice listening paused.")}
+   "RESUME"->{voiceEnabled=true;prefs.edit().putBoolean("voice_enabled",true).apply();setVoiceStatus("VOICE STARTING…");speakResponse("Voice listening resumed.");startVoiceLoop()}
+   "SEARCH_WEBVERSE"->{pendingWebverseQuery=intent.query;open("WEBVERSE");speakResponse("Searching Webverse for "+intent.query)}
+   "SEARCH_GAMES"->{pendingGamesQuery=intent.query;open("GAMES");speakResponse("Searching games for "+intent.query)}
+   "UNKNOWN"->{setVoiceStatus("DID NOT MATCH • Heard: "+phrase.take(70)+". Try “search Webverse for science” or “find chess games”.");speakResponse("I did not understand that command.")}
+   else->{setVoiceStatus("COMMAND • "+phrase.take(70));speakResponse(intent.response);open(intent.action)}
   }
-  when(target){
-   "PAUSE"->{voiceEnabled=false;prefs.edit().putBoolean("voice_enabled",false).apply();stopVoiceLoop();setVoiceStatus("VOICE PAUSED • Microphone listening is off.")}
-   "RESUME"->{voiceEnabled=true;prefs.edit().putBoolean("voice_enabled",true).apply();setVoiceStatus("VOICE STARTING…");startVoiceLoop()}
-   ""->setVoiceStatus("DID NOT MATCH • Heard: "+phrase.take(70)+". Try “open Study Centre” or “open Games”.")
-   else->{setVoiceStatus("COMMAND • "+phrase.take(70));open(target)}
-  }
+ }
+ private fun speakResponse(message:String){
+  try{speechOutput?.speak(message,TextToSpeech.QUEUE_FLUSH,null,"jarvis-voice-response")}catch(_:Exception){}
  }
  private fun toggleVoice(){
   if(voiceEnabled){
@@ -450,6 +445,7 @@ class MainActivity:Activity(){
  private fun study(group:String){
   clear("STUDY CENTRE","Choose a subject, search by topic, and open curated learning destinations. Saved resources stay on this device.")
   val search=searchField("Search a topic — e.g. algebra, planets, Python, grammar");content.addView(search,LinearLayout.LayoutParams(-1,48).apply{bottomMargin=8})
+   if(pendingWebverseQuery.isNotBlank()){search.setText(pendingWebverseQuery);search.setSelection(search.text.length);pendingWebverseQuery=""}
   section("QUICK LEARNING PATHWAYS")
   val pathScroll=HorizontalScrollView(this).apply{isHorizontalScrollBarEnabled=false;overScrollMode=android.view.View.OVER_SCROLL_NEVER}
   val pathRow=LinearLayout(this).apply{orientation=0}
@@ -516,6 +512,7 @@ class MainActivity:Activity(){
   card("YOUR PLAY ARENA","Explore the expanded game directory. Search titles and genres, save favourites and launch games in your browser. Online games need internet; some sites show ads or offer optional purchases.","LIBRARY GUIDE")
   val search=searchField("Search games — e.g. chess, space puzzle, geography quiz")
   content.addView(search,LinearLayout.LayoutParams(-1,48).apply{bottomMargin=9})
+   if(pendingGamesQuery.isNotBlank()){search.setText(pendingGamesQuery);search.setSelection(search.text.length);pendingGamesQuery=""}
   val categories=listOf("All Games","Saved Games","Puzzle & Logic","Board & Strategy","Geography & Trivia","Word & Quiz","Casual & Arcade","Learning Games","STEM & Learning","Game Platforms","Classic Games")
   var renderGames:(String)->Unit = {}
   var selected=prefs.getString("games_category","All Games")?.takeIf{it in categories} ?: "All Games"
