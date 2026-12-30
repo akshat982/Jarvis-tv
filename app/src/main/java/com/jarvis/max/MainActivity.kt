@@ -218,7 +218,7 @@ class MainActivity:Activity(){
    navPanel.addView(item,LinearLayout.LayoutParams(if(resources.configuration.screenWidthDp>=900)205 else 168,53).apply{bottomMargin=7})
   }
   navPanel.addView(android.view.View(this).apply{setBackgroundColor(Color.rgb(24,61,82))},LinearLayout.LayoutParams(-1,1).apply{topMargin=12;bottomMargin=10})
-  navPanel.addView(label("BUILD  •  V30.0",9f,muted,true))
+  navPanel.addView(label("BUILD  •  V31.0",9f,muted,true))
   body.addView(navPanel,LinearLayout.LayoutParams(if(resources.configuration.screenWidthDp>=900)220 else 184,-1))
   content=LinearLayout(this).apply{orientation=1;setPadding(24,22,24,24);background=box(Color.rgb(10,20,34))}
   contentScroll=ScrollView(this).apply{isFillViewport=true;clipToPadding=false;overScrollMode=ScrollView.OVER_SCROLL_IF_CONTENT_SCROLLS}
@@ -791,8 +791,9 @@ private fun webverse(){
   card("RECENT DESTINATIONS",recentUrls().size.toString()+" recently opened websites stored locally.","HISTORY")
   card("DEVICE REMOTE",if(server!=null)"ACTIVE • local server on port 8765 • address http://"+RemoteServer.ip()+":8765/" else "STOPPED • open Device Remote to start the local browser controller.","NETWORK")
   card("VOICE ASSISTANT",when{!voiceEnabled->"PAUSED • press Resume in Voice to enable listening.";!hasMicPermission()->"WAITING FOR MICROPHONE PERMISSION.";!SpeechRecognizer.isRecognitionAvailable(this)->"NO COMPATIBLE SPEECH SERVICE DETECTED ON THIS DEVICE.";voiceListening->"LISTENING • foreground voice navigation is active.";else->"ENABLED • waiting for speech service."},"VOICE")
-  card("NATIVE MINI-GAMES","Nine built-in offline games: Tic-Tac-Toe, Memory Match, Science Quiz, 2048, Simon Sequence, Math Sprint, Word Scramble, Reaction Test and Space Dodger.","GAMES")
-  content.addView(button("OPEN NINE OFFLINE MINI-GAMES"){startActivity(Intent(this,MiniGamesActivity::class.java))},LinearLayout.LayoutParams(-1,46))
+  card("NATIVE MINI-GAMES","Thirteen built-in offline games: Tic-Tac-Toe, Memory Match, Science Quiz, 2048, Simon Sequence, Math Sprint, Word Scramble, Reaction Test, Space Dodger, Connect Four, Word Hangman, Space Quiz and Number Hunt.","GAMES")
+  content.addView(button("OPEN FIRST THREE OFFLINE MINI-GAMES"){startActivity(Intent(this,MiniGamesActivity::class.java))},LinearLayout.LayoutParams(-1,46))
+  content.addView(button("OPEN TEN MORE OFFLINE GAMES"){startActivity(Intent(this,MoreGamesActivity::class.java))},LinearLayout.LayoutParams(-1,46))
   content.addView(button("OPEN OFFLINE ASSISTANT CHAT"){assistantChat()},LinearLayout.LayoutParams(-1,46).apply{topMargin=6})
 
   card("TV INPUT","D-pad navigation and OK/Back are supported. Touchpad pointer injection depends on TV firmware. Camera gestures are processed by the paired tablet browser and send only gesture commands to this app.","REMOTE INPUT")
