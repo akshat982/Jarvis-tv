@@ -197,7 +197,7 @@ class MainActivity:Activity(){
   top.addView(orb,LinearLayout.LayoutParams(55,55).apply{rightMargin=14})
   val brand=LinearLayout(this).apply{orientation=1}
   brand.addView(label("J.A.R.V.I.S.  /  MAX",25f,cyan,true))
-  brand.addView(label("V29.0  •  FINAL CANDIDATE • SYSTEM EDITION  •  LOCAL-FIRST",10f,muted,true))
+  brand.addView(label("V30.0  •  FINAL CANDIDATE • SYSTEM EDITION  •  LOCAL-FIRST",10f,muted,true))
   top.addView(brand,LinearLayout.LayoutParams(0,-2,1f))
   val status=LinearLayout(this).apply{orientation=0;gravity=Gravity.CENTER_VERTICAL;setPadding(12,8,14,8);background=box(Color.rgb(10,42,39))}
   status.addView(label("●",10f,Color.rgb(93,232,175),true))
@@ -218,7 +218,7 @@ class MainActivity:Activity(){
    navPanel.addView(item,LinearLayout.LayoutParams(if(resources.configuration.screenWidthDp>=900)205 else 168,53).apply{bottomMargin=7})
   }
   navPanel.addView(android.view.View(this).apply{setBackgroundColor(Color.rgb(24,61,82))},LinearLayout.LayoutParams(-1,1).apply{topMargin=12;bottomMargin=10})
-  navPanel.addView(label("BUILD  •  V29.0",9f,muted,true))
+  navPanel.addView(label("BUILD  •  V30.0",9f,muted,true))
   body.addView(navPanel,LinearLayout.LayoutParams(if(resources.configuration.screenWidthDp>=900)220 else 184,-1))
   content=LinearLayout(this).apply{orientation=1;setPadding(24,22,24,24);background=box(Color.rgb(10,20,34))}
   contentScroll=ScrollView(this).apply{isFillViewport=true;clipToPadding=false;overScrollMode=ScrollView.OVER_SCROLL_IF_CONTENT_SCROLLS}
@@ -227,7 +227,7 @@ class MainActivity:Activity(){
   root.addView(body,LinearLayout.LayoutParams(-1,0,1f))
   val footer=LinearLayout(this).apply{orientation=0;gravity=Gravity.CENTER_VERTICAL;setPadding(4,11,4,0)}
   footer.addView(label("J.A.R.V.I.S. MAX",9f,muted,true),LinearLayout.LayoutParams(0,-2,1f))
-  footer.addView(label("V29.0  •  FINAL CANDIDATE SYSTEM EDITION  •  LOCAL-FIRST",9f,Color.rgb(88,141,164),true))
+  footer.addView(label("V30.0  •  FINAL CANDIDATE SYSTEM EDITION  •  LOCAL-FIRST",9f,Color.rgb(88,141,164),true))
   root.addView(footer)
   rootFrame=FrameLayout(this)
   rootFrame.addView(root,FrameLayout.LayoutParams(-1,-1))
@@ -289,7 +289,7 @@ class MainActivity:Activity(){
   heroText.addView(label("WELCOME TO YOUR GAMING COMMAND HUB",10f,Color.rgb(255,145,160),true))
   heroText.addView(label("LEARN. PLAY.\nCONNECT.",29f,Color.WHITE,true),LinearLayout.LayoutParams(-1,-2).apply{topMargin=5})
   heroText.addView(label("Study tools, games, creative resources and device controls — together in one place.",13f,Color.rgb(211,232,243)))
-  heroText.addView(label("J.A.R.V.I.S. MAX  •  V29.0",10f,cyan,true),LinearLayout.LayoutParams(-1,-2).apply{topMargin=8})
+  heroText.addView(label("J.A.R.V.I.S. MAX  •  V30.0",10f,cyan,true),LinearLayout.LayoutParams(-1,-2).apply{topMargin=8})
   hero.addView(heroText,LinearLayout.LayoutParams(0,-2,1f))
   val emblem=TextView(this).apply{text="◉";textSize=56f;gravity=Gravity.CENTER;setTextColor(cyan);background=GradientDrawable(GradientDrawable.Orientation.TL_BR,intArrayOf(Color.rgb(14,91,121),Color.rgb(7,31,52))).apply{shape=GradientDrawable.OVAL;setStroke(2,Color.rgb(65,208,241))}}
   hero.addView(emblem,LinearLayout.LayoutParams(104,104).apply{leftMargin=18})
@@ -298,7 +298,7 @@ class MainActivity:Activity(){
   val hour=java.util.Calendar.getInstance().get(java.util.Calendar.HOUR_OF_DAY)
   val greeting=when(hour){in 5..11->"GOOD MORNING";in 12..16->"GOOD AFTERNOON";in 17..21->"GOOD EVENING";else->"WELCOME BACK"}
   heroText.getChildAt(0).let{(it as? TextView)?.text=greeting+" • YOUR WORKSPACE"}
-  heroText.getChildAt(3).let{(it as? TextView)?.text="J.A.R.V.I.S. MAX  •  V29.0"}
+  heroText.getChildAt(3).let{(it as? TextView)?.text="J.A.R.V.I.S. MAX  •  V30.0"}
 
   section("SMART COMMAND BAR  /  SEARCH YOUR WORKSPACE")
   card("ONE SEARCH • MANY DESTINATIONS","Search for a workspace or describe what you want to do. J.A.R.V.I.S. matches local app sections and the bundled Webverse catalogue on this device. No cloud AI or API key is required.","LOCAL COMMAND")
@@ -509,6 +509,8 @@ class MainActivity:Activity(){
  private fun games(){
   clear("GAMES ARENA  /  GAME ON","A bigger browser-game hub with puzzle, strategy, arcade, word, geography and creative game destinations.")
   card("YOUR PLAY ARENA","Explore the expanded game directory. Search titles and genres, save favourites and launch games in your browser. Online games need internet; some sites show ads or offer optional purchases.","LIBRARY GUIDE")
+  card("NATIVE OFFLINE GAMES","Nine native mini-games are built into this APK. They need no browser, internet connection, account or purchase.","BUILT IN")
+  content.addView(button("OPEN NINE NATIVE MINI-GAMES  →"){startActivity(Intent(this,MiniGamesActivity::class.java))},LinearLayout.LayoutParams(-1,52).apply{bottomMargin=12})
   val search=searchField("Search games — e.g. chess, space puzzle, geography quiz")
   content.addView(search,LinearLayout.LayoutParams(-1,48).apply{bottomMargin=9})
    if(pendingGamesQuery.isNotBlank()){search.setText(pendingGamesQuery);search.setSelection(search.text.length);pendingGamesQuery=""}
@@ -613,6 +615,8 @@ class MainActivity:Activity(){
 private fun webverse(){
   clear("WEBVERSE  /  DISCOVERY ENGINE","Discover resources by purpose, search by name or task, and keep useful destinations in Favourites and Recently Opened.")
   card("HOW TO USE WEBVERSE","Choose a collection on the left, search by a tool name or what you want to do, then open a site in your TV browser. Save useful sites to Favourites. Recently Opened shows the latest destinations launched from this app.","QUICK GUIDE")
+  card("WEBVERSE • 450 DESTINATIONS",entries.size.toString()+" curated destinations across learning, science, coding, AI, design, video, thumbnails, animation, business, productivity and games. Use the access filter to distinguish fully free listings from free tiers or variable terms.","LIBRARY STATUS")
+  card("SMART DISCOVERY","Search by a tool name, website, subject or task. Results are ranked by relevance, grouped by purpose, and can be saved to Favourites or reopened from your history.","SEARCH ENGINE")
   val search=searchField("Search by name, topic or task — e.g. make a thumbnail")
   content.addView(search,LinearLayout.LayoutParams(-1,48).apply{bottomMargin=8})
   if(pendingWebverseQuery.isNotBlank()){search.setText(pendingWebverseQuery);search.setSelection(search.text.length);pendingWebverseQuery=""}
@@ -643,7 +647,7 @@ private fun webverse(){
   content.addView(filterScroll,LinearLayout.LayoutParams(-1,44).apply{bottomMargin=8})
   val body=LinearLayout(this).apply{orientation=0}
   content.addView(body,LinearLayout.LayoutParams(-1,(resources.configuration.screenHeightDp-235).coerceAtLeast(320)))
-  val categories=listOf("All Websites","Favourites","Recently Opened","Student Learning","Science & Experiments","Maths & Practice","Reading & English","Coding & AI","Design & Editing","Video & Editing","Thumbnails & Graphics","Script & Planning","Creator Tools","Business & Crafts","Geography & History","Games & Puzzles","Other Resources")
+  val categories=listOf("All Websites","Favourites","Recently Opened","Student Learning","Science & Experiments","Maths & Practice","Reading & English","Coding & AI","Design & Editing","Video & Editing","Thumbnails & Graphics","Script & Planning","Creator Tools","Business & Crafts","Geography & History","Games & Puzzles","AI & Research","Robotics & Electronics","3D & Animation","Audio & Music","Productivity & Planning","Other Resources")
   var selected=prefs.getString("webverse_collection","All Websites")?.takeIf{it in categories} ?: "All Websites"
   val categoryButtons=linkedMapOf<String,TextView>()
   val side=LinearLayout(this).apply{orientation=1}
@@ -682,6 +686,11 @@ private fun webverse(){
     "Business & Crafts"->e.category=="Business & Crafts"||listOf("business","craft","candle","shop","entrepreneur","invoice","marketing","small business").any{it in hay}
     "Geography & History"->e.category in listOf("Geography","History","Social Studies")||listOf("map","country","history","culture","geography").any{it in hay}
     "Games & Puzzles"->e.category in listOf("Games","Geography & Trivia","Learning Games","Word & Quiz","Casual & Arcade","Puzzle & Logic","Board & Strategy","Game Platforms")
+    "AI & Research"->listOf("artificial intelligence","machine learning","ai model","research","dataset","academic","arxiv","hugging face").any{it in hay}
+    "Robotics & Electronics"->listOf("robot","arduino","raspberry pi","electronics","circuit","esp32","microcontroller").any{it in hay}
+    "3D & Animation"->listOf("3d","animation","blender","model","rigging","render","sprite").any{it in hay}
+    "Audio & Music"->listOf("audio","music","sound","podcast","voice","recording","midi").any{it in hay}
+    "Productivity & Planning"->listOf("productivity","planning","task","notes","calendar","mind map","whiteboard","timer").any{it in hay}
     "Other Resources"->e.category !in listOf("Study","Science","Maths","English","Books","Social Studies","History","Geography","Coding","Design","Creator Tools","Business & Crafts","Games","Geography & Trivia","Learning Games","Word & Quiz","Casual & Arcade","Puzzle & Logic","Board & Strategy","Game Platforms")
     else->true
    }
@@ -722,15 +731,15 @@ private fun webverse(){
  }
  private fun remote(){
   clear("DEVICE REMOTE","Use a phone, tablet, laptop or other browser-enabled device as a wireless controller for J.A.R.V.I.S. MAX.")
-  if(server==null){code=java.security.SecureRandom().nextInt(900000).plus(100000).toString();server=RemoteServer(code){action,x,y->runOnUiThread{if(action in setOf("HOME","STUDY","GAMES","WEBVERSE","REMOTE","VOICE","COMMAND","SETTINGS","BACK"))open(action)else remoteInput(action,x,y)}};if(server?.start()!=true){server=null;card("REMOTE UNAVAILABLE","The local server could not start. Check that Wi-Fi is enabled and retry.","ERROR");content.addView(button("RETRY CONNECTION"){remote()});return}}
-  val address="http://"+RemoteServer.ip()+":8765/"
+  if(server==null){code=java.security.SecureRandom().nextInt(900000).plus(100000).toString();server=RemoteServer(this,code){action,x,y->runOnUiThread{if(action in setOf("HOME","STUDY","GAMES","WEBVERSE","REMOTE","VOICE","COMMAND","SETTINGS","BACK"))open(action)else remoteInput(action,x,y)}};if(server?.start()!=true){server=null;card("REMOTE UNAVAILABLE","The local server could not start. Check that Wi-Fi is enabled and retry.","ERROR");content.addView(button("RETRY CONNECTION"){remote()});return}}
+  val address="https://"+RemoteServer.ip()+":8765/"
   card("01  •  OPEN ON ANY DEVICE",address,"LOCAL NETWORK")
   content.addView(button("COPY ADDRESS",true){try{(getSystemService(CLIPBOARD_SERVICE) as android.content.ClipboardManager).setPrimaryClip(android.content.ClipData.newPlainText("J.A.R.V.I.S. Device Remote",address));Toast.makeText(this,"Remote address copied",Toast.LENGTH_SHORT).show()}catch(_:Exception){Toast.makeText(this,"Could not copy address",Toast.LENGTH_SHORT).show()}})
   card("02  •  PAIRING CODE",code,"PRIVATE • SIX DIGITS")
-  card("03  •  CONNECT","Keep this app open on the TV. Connect the other device to the same Wi-Fi, open Chrome, Safari or Edge and type the address above. Enter the six-digit code on the remote page.","START HERE")
-  card("SUPPORTED CONTROLLERS","Phones • tablets • laptops • desktop computers • any device with a modern web browser and access to the same local Wi-Fi.","MULTI-DEVICE")
+  card("03  •  CONNECT","Keep this app open on the TV. On your tablet, open the HTTPS address, accept the local self-signed certificate warning on your trusted Wi-Fi, then enter the six-digit code. Camera gesture mode runs on the tablet.","START HERE")
+  card("SUPPORTED CONTROLLERS","Phones • tablets • laptops • desktop computers • any modern browser on the same local Wi-Fi. Camera gestures require HTTPS and camera permission.","MULTI-DEVICE")
   card("WHAT IT CONTROLS","Navigate J.A.R.V.I.S. sections, use the directional pad, select focused tiles and use the touchpad pointer where the TV supports pointer input.","IN-APP CONTROL")
-  card("IMPORTANT LIMITS","This is not a universal TV remote. It controls the J.A.R.V.I.S. app only, not TV power, volume, channels or other apps. The TV and controller must be on the same trusted Wi-Fi. Do not expose port 8765 to the internet.","LOCAL NETWORK")
+  card("IMPORTANT LIMITS","This is not a universal TV remote. It controls J.A.R.V.I.S. only. The HTTPS local server uses a temporary self-signed certificate; accept the browser warning only on your own trusted Wi-Fi. Never expose port 8765 to the internet.","LOCAL NETWORK")
   content.addView(button("REVOKE CODE & STOP REMOTE"){server?.stopServer();server=null;code="";remote()})
  }
  private fun voice(){
@@ -743,22 +752,50 @@ private fun webverse(){
   card("VOICE TROUBLESHOOTING","If LISTENING never appears, check microphone permission and connect a supported microphone. If it listens but hears nothing, check the TV microphone mute/input and Android speech-recognition service. Some TV remotes have no microphone.","DEVICE CHECK")
   content.addView(button(if(voiceEnabled)"PAUSE AUTOMATIC LISTENING" else "RESUME AUTOMATIC LISTENING"){toggleVoice()})
   content.addView(button("START LISTENING NOW"){if(android.os.Build.VERSION.SDK_INT>=23&&!hasMicPermission())requestPermissions(arrayOf(android.Manifest.permission.RECORD_AUDIO),90)else{voiceEnabled=true;prefs.edit().putBoolean("voice_enabled",true).apply();setVoiceStatus("VOICE STARTING • Speak a command after the listening indicator appears.");startVoiceLoop()}})
+  section("TEXT COMMAND FALLBACK  /  WORKS WITHOUT SPEECH SERVICE")
+  val typed=searchField("Type a command, e.g. open games or search Webverse for science")
+  content.addView(typed,LinearLayout.LayoutParams(-1,48).apply{topMargin=6;bottomMargin=6})
+  content.addView(button("RUN TEXT COMMAND"){val phrase=typed.text.toString().trim();if(phrase.isBlank())Toast.makeText(this,"Type a command first.",Toast.LENGTH_SHORT).show() else handleVoicePhrase(phrase)},LinearLayout.LayoutParams(-1,46))
+  card("SPEECH SERVICE NOTE","Android speech recognition is still required for microphone input. Text commands work without it. Spoken replies use Android TextToSpeech when available.","HONEST LIMITATION")
+
   if(!voiceEnabled)setVoiceStatus("VOICE PAUSED • Microphone listening is off.")
   else if(!hasMicPermission())setVoiceStatus("MICROPHONE PERMISSION NEEDED • Allow microphone access when Android asks.")
   else if(!SpeechRecognizer.isRecognitionAvailable(this))setVoiceStatus("VOICE SERVICE UNAVAILABLE • Enable a compatible speech-recognition service on this TV.")
   else if(voiceListening)setVoiceStatus("● LISTENING • Say a section name or command.")
   else setVoiceStatus("VOICE READY • Waiting for the speech service.")
  }
+
+ private fun assistantChat(){
+  clear("J.A.R.V.I.S. CHAT  /  OFFLINE HELPER","Ask about the app, its features, voice commands or basic study topics.")
+  card("ABOUT THIS MODE","This is a built-in offline help assistant, not a general-purpose generative AI model. It answers a curated set of topics and explains J.A.R.V.I.S. MAX features.","LOCAL MODE")
+  val transcript=LinearLayout(this).apply{orientation=1}
+  val scroll=ScrollView(this).apply{addView(transcript)}
+  content.addView(scroll,LinearLayout.LayoutParams(-1,0,1f).apply{bottomMargin=8})
+  fun addLine(who:String,message:String){
+   transcript.addView(label(who,10f,cyan,true))
+   transcript.addView(label(message,13f,Color.WHITE),LinearLayout.LayoutParams(-1,-2).apply{bottomMargin=10})
+   scroll.post{scroll.fullScroll(android.view.View.FOCUS_DOWN)}
+  }
+  addLine("J.A.R.V.I.S.","Hello. I can explain the app, help find sections, and answer a few common science and computing questions. Try: What can you do? How do I use Webverse? What is gravity?")
+  val input=searchField("Ask J.A.R.V.I.S. a question…")
+  content.addView(input,LinearLayout.LayoutParams(-1,48).apply{bottomMargin=6})
+  content.addView(button("SEND MESSAGE"){val q=input.text.toString().trim();if(q.isNotBlank()){addLine("YOU",q);val answer=AssistantEngine.reply(q);addLine("J.A.R.V.I.S.",answer);speakResponse(answer);input.setText("")}},LinearLayout.LayoutParams(-1,46))
+  content.addView(button("CLEAR CHAT"){assistantChat()},LinearLayout.LayoutParams(-1,42).apply{topMargin=6})
+ }
  private fun command(){
   clear("COMMAND CENTRE","A live overview of app features, local library activity and connection status, with useful shortcuts.")
-  card("BUILD & VERSION","J.A.R.V.I.S. MAX V29.0 • Android TV / Google TV app • versionCode 29.","APPLICATION")
+  card("BUILD & VERSION","J.A.R.V.I.S. MAX V30.0 • Android TV / Google TV app • versionCode 30.","APPLICATION")
   card("WEBVERSE LIBRARY",entries.size.toString()+" bundled website destinations. Search, category filters, favourites and recent history are available. This is not yet a 2,000+ catalogue.","DIRECTORY")
   card("SAVED RESOURCES",savedUrls().size.toString()+" favourites stored locally on this TV. Open Webverse or Study Centre to manage them.","PERSONAL")
   card("RECENT DESTINATIONS",recentUrls().size.toString()+" recently opened websites stored locally.","HISTORY")
   card("DEVICE REMOTE",if(server!=null)"ACTIVE • local server on port 8765 • address http://"+RemoteServer.ip()+":8765/" else "STOPPED • open Device Remote to start the local browser controller.","NETWORK")
   card("VOICE ASSISTANT",when{!voiceEnabled->"PAUSED • press Resume in Voice to enable listening.";!hasMicPermission()->"WAITING FOR MICROPHONE PERMISSION.";!SpeechRecognizer.isRecognitionAvailable(this)->"NO COMPATIBLE SPEECH SERVICE DETECTED ON THIS DEVICE.";voiceListening->"LISTENING • foreground voice navigation is active.";else->"ENABLED • waiting for speech service."},"VOICE")
-  card("TV INPUT","D-pad navigation and OK/Back are supported. Touchpad pointer injection depends on the TV firmware and may not work on every model.","REMOTE INPUT")
-  card("WHAT IS NOT INCLUDED","No cloud AI provider is configured. No universal TV power / volume / channel control, camera gesture recognition or native game installation is claimed.","SCOPE")
+  card("NATIVE MINI-GAMES","Nine built-in offline games: Tic-Tac-Toe, Memory Match, Science Quiz, 2048, Simon Sequence, Math Sprint, Word Scramble, Reaction Test and Space Dodger.","GAMES")
+  content.addView(button("OPEN NINE OFFLINE MINI-GAMES"){startActivity(Intent(this,MiniGamesActivity::class.java))},LinearLayout.LayoutParams(-1,46))
+  content.addView(button("OPEN OFFLINE ASSISTANT CHAT"){assistantChat()},LinearLayout.LayoutParams(-1,46).apply{topMargin=6})
+
+  card("TV INPUT","D-pad navigation and OK/Back are supported. Touchpad pointer injection depends on TV firmware. Camera gestures are processed by the paired tablet browser and send only gesture commands to this app.","REMOTE INPUT")
+  card("WHAT IS NOT INCLUDED","No cloud AI provider is configured. Camera hand tracking runs locally on the paired tablet browser; it does not upload camera video. Universal TV power, volume and channel control are not included.","SCOPE")
   section("QUICK ACTIONS")
   val actions=LinearLayout(this).apply{orientation=0}
   listOf("DEVICE REMOTE" to "REMOTE","VOICE" to "VOICE","WEBVERSE" to "WEBVERSE","SETTINGS" to "SETTINGS").forEach{(title,target)->actions.addView(button(title){open(target)},LinearLayout.LayoutParams(0,48,1f).apply{rightMargin=6})}
@@ -883,7 +920,7 @@ private fun webverse(){
  private fun settings(){
   clear("SYSTEM SETTINGS","Personal controls for local search, saved Webverse data, voice privacy and connected features.")
   card("TV COMPATIBILITY","Targets Android TV and Google TV devices with Leanback launcher support and D-pad navigation, including compatible Xiaomi Mi TV models. Exact TV firmware and hardware still need physical testing.","ANDROID TV")
-  card("INTERFACE","V29.0 Final Candidate System Edition refines the dark interface with red highlights and restrained electric-blue details.")
+  card("INTERFACE","V30.0 Final Candidate System Edition refines the dark interface with red highlights and restrained electric-blue details.")
   card("LOCAL WEBVERSE DATA",savedUrls().size.toString()+" saved favourites • "+recentUrls().size.toString()+" recent destinations. This data stays in this app's local storage.","ON THIS DEVICE")
   card("VOICE PRIVACY","Microphone recognition runs only while the app is in the foreground and automatic listening is enabled. Pause it at any time from Voice. Android microphone permission is required.")
   card("SMART COMMAND SEARCH","Matches workspace names and the bundled catalogue locally. It is a lightweight search assistant, not a generative AI model; no cloud provider or API key is configured.")

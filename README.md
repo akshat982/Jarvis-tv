@@ -1,3 +1,15 @@
+# J.A.R.V.I.S. MAX V30.0 — Offline Play, Webverse 450 & Tablet Gestures
+
+- Adds nine native offline mini-games: Tic-Tac-Toe, Memory Match, Science Quiz, 2048, Simon Sequence, Math Sprint, Word Scramble, Reaction Test and Space Dodger.
+- Expands the offline helper with more curated science, space, computing and maths answers.
+- Expands Webverse from 232 to 450 curated destinations and adds purpose filters for AI/research, robotics/electronics, 3D/animation, audio/music and productivity.
+- Adds text-command fallback when Android speech recognition is unavailable.
+- Adds HTTPS tablet remote with on-device camera hand tracking: open palm to activate, pinch to select, fist to go back, and swipes for directional navigation. Camera frames stay on the tablet; only gesture commands are sent to the TV.
+- Webverse remains 232 bundled destinations; no unverified links are added to inflate the count.
+- Microphone recognition and spoken replies still depend on Android speech-recognition and TextToSpeech services.
+- Camera gesture mode requires tablet Chrome with camera permission and an internet connection for the MediaPipe library on first load. The local HTTPS server uses a self-signed certificate; accept the warning only on the trusted home Wi-Fi.
+- Physical TV testing remains outstanding.
+
 ## V29.0 — Intelligence & Discovery Foundation
 
 - Adds offline spoken intent routing for navigation and targeted Webverse / Games searches, plus spoken confirmations when Android text-to-speech is available.

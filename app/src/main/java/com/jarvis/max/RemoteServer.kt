@@ -1,5 +1,22 @@
 package com.jarvis.max
 
+import android.content.Context
+import org.bouncycastle.asn1.x500.X500Name
+import org.bouncycastle.asn1.x509.GeneralName
+import org.bouncycastle.asn1.x509.GeneralNames
+import org.bouncycastle.asn1.x509.Extension
+import org.bouncycastle.cert.jcajce.JcaX509v3CertificateBuilder
+import org.bouncycastle.cert.jcajce.JcaX509CertificateConverter
+import org.bouncycastle.operator.jcajce.JcaContentSignerBuilder
+import java.math.BigInteger
+import java.security.KeyPairGenerator
+import java.security.KeyStore
+import java.security.SecureRandom
+import java.security.cert.X509Certificate
+import javax.net.ssl.KeyManagerFactory
+import javax.net.ssl.SSLContext
+import javax.net.ssl.SSLServerSocket
+import java.util.Date
 import java.io.BufferedReader
 import java.io.InputStreamReader
 import java.net.Inet4Address
@@ -19,7 +36,7 @@ import java.util.concurrent.atomic.AtomicBoolean
  * Local-network section remote. Deliberately exposes only fixed in-app navigation.
  * This is an HTTP prototype for a trusted home LAN, not an internet-facing service.
  */
-class RemoteServer(private val pairingCode: String, private val onCommand: (String, Float, Float) -> Unit) {
+class RemoteServer(private val context: Context, private val pairingCode: String, private val onCommand: (String, Float, Float) -> Unit) {
     @Volatile private var socket: ServerSocket? = null
     private val running = AtomicBoolean(false)
     @Volatile private var clients: ExecutorService? = null
@@ -30,7 +47,7 @@ class RemoteServer(private val pairingCode: String, private val onCommand: (Stri
         return try {
         val pool = Executors.newFixedThreadPool(4)
         clients = pool
-        val server = ServerSocket()
+        val server = createSecureServerSocket()
         server.reuseAddress = true
         server.bind(java.net.InetSocketAddress("0.0.0.0", 8765), 12)
         socket = server
@@ -181,8 +198,10 @@ button{border:1px solid #28627d;border-radius:13px;background:linear-gradient(13
 <section class="panel"><div class="panel-title"><span class="num">03</span> DIRECTIONAL CONTROL</div><div class="dpad"><button class="up" onclick="send('UP')">▲<small>UP</small></button><button class="left" onclick="send('LEFT')">◀<small>LEFT</small></button><button class="ok" onclick="send('SELECT')">OK<small>SELECT</small></button><button class="right" onclick="send('RIGHT')">▶<small>RIGHT</small></button><button class="down" onclick="send('DOWN')">▼<small>DOWN</small></button></div><p class="foot">Move focus between app buttons and tiles. Press OK to activate the selected item.</p></section>
 <section class="panel"><div class="panel-title"><span class="num">04</span> TOUCHPAD POINTER</div><div id="pad"><span id="cross">⊕</span><span class="padlabel">MOVE POINTER HERE<br>Tap to click • Enable drag to hold and move</span></div><div class="grid" style="margin-top:10px"><button class="primary" onclick="send('POINTER_TAP',lastX,lastY)">TAP / CLICK</button><button class="subtle" id="drag" onclick="toggleDrag()">ENABLE DRAG</button></div><p class="foot">Pointer injection depends on the TV firmware. If it does not respond, use the directional pad and OK button.</p></section>
 </div>
-<section class="panel"><div class="panel-title"><span class="num">05</span> CONNECTION & SAFETY</div><span class="pill" id="connection">CHECKING TV CONNECTION…</span><p class="note" style="margin-top:10px">Keep J.A.R.V.I.S. MAX open on the TV. Both devices must be on the same trusted Wi-Fi network. This remote controls the J.A.R.V.I.S. app only; it does not control TV power, volume, channels or other installed apps. Do not share your pairing code or expose this port to the internet.</p></section>
+<section class="panel"><div class="panel-title"><span class="num">05</span> CAMERA HAND-GESTURE CONTROL</div><p class="note">Your tablet camera is processed locally in this browser. The video is not uploaded or sent to the TV. Keep the tablet on the same trusted Wi-Fi.</p><div class="grid" style="margin-top:12px"><button class="btn primary" id="startCamera">START CAMERA GESTURES</button><button class="btn" id="stopCamera" disabled>STOP CAMERA</button></div><video id="gestureVideo" autoplay playsinline muted style="width:100%;max-height:220px;object-fit:cover;border-radius:14px;background:#020812;margin-top:10px;display:none"></video><div class="pill" id="gestureStatus" style="margin-top:10px">CAMERA OFF • TAP START TO ENABLE</div><p class="note" style="margin-top:8px">Pinch = Select • Open palm = enable gesture tracking • Fist = Back • Swipe = directional navigation. Allow camera access when Chrome asks. MediaPipe is downloaded from a public CDN on first use.</p></section>
+<section class="panel"><div class="panel-title"><span class="num">06</span> CONNECTION & SAFETY</div><span class="pill" id="connection">CHECKING TV CONNECTION…</span><p class="note" style="margin-top:10px">Keep J.A.R.V.I.S. MAX open on the TV. Both devices must be on the same trusted Wi-Fi network. This remote controls the J.A.R.V.I.S. app only; it does not control TV power, volume, channels or other installed apps. Do not share your pairing code or expose this port to the internet.</p></section>
 </main>
+<script src="https://cdn.jsdelivr.net/npm/@mediapipe/hands/hands.js"></script><script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils/camera_utils.js"></script>
 <script>
 let lastX=.5,lastY=.5,dragging=false,pointerActive=false,lastMove=0;
 const msg=document.getElementById('msg');
@@ -208,8 +227,83 @@ pad.addEventListener('pointerup',e=>{if(pointerActive&&dragging)send('POINTER_UP
 pad.addEventListener('pointercancel',e=>{if(pointerActive&&dragging)send('POINTER_UP',lastX,lastY);pointerActive=false;});
 function toggleDrag(){dragging=!dragging;document.getElementById('drag').textContent=dragging?'DRAG ENABLED • TAP TO STOP':'ENABLE DRAG';if(!dragging&&pointerActive)send('POINTER_UP',lastX,lastY);}
 document.addEventListener('keydown',e=>{const map={ArrowUp:'UP',ArrowDown:'DOWN',ArrowLeft:'LEFT',ArrowRight:'RIGHT',Enter:'SELECT',Escape:'BACK'};if(map[e.key]){e.preventDefault();send(map[e.key]);}});
+let gestureCamera=null,gestureStream=null,gestureActive=false,lastGestureAt=0,lastPalmX=null,lastPalmY=null,palmStartAt=0;
+const gestureStatus=document.getElementById('gestureStatus'),gestureVideo=document.getElementById('gestureVideo');
+function gestureSay(s){gestureStatus.textContent=s;}
+function gestureCooldown(){const now=Date.now();if(now-lastGestureAt<700)return false;lastGestureAt=now;return true;}
+function gestureDistance(a,b){return Math.hypot(a.x-b.x,a.y-b.y);}
+document.getElementById('startCamera').addEventListener('click',async()=>{
+ try{
+  if(!window.isSecureContext){gestureSay('SECURE HTTPS REQUIRED • Open the TV HTTPS remote address.');return;}
+  if(typeof Hands==='undefined'||typeof Camera==='undefined'){gestureSay('HAND TRACKER NOT READY • Check internet and reload.');return;}
+  gestureStream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'user',width:{ideal:640},height:{ideal:480}},audio:false});
+  gestureVideo.srcObject=gestureStream;gestureVideo.style.display='block';await gestureVideo.play();
+  const hands=new Hands({locateFile:file=>'https://cdn.jsdelivr.net/npm/@mediapipe/hands/'+file});
+  hands.setOptions({maxNumHands:1,modelComplexity:0,minDetectionConfidence:.65,minTrackingConfidence:.6});
+  hands.onResults(results=>{
+   const lm=results.multiHandLandmarks&&results.multiHandLandmarks[0];if(!lm)return;
+   const now=Date.now(),palm=lm[9],thumb=lm[4],index=lm[8];
+   const extended=[[8,6],[12,10],[16,14],[20,18]].filter(([tip,pip])=>lm[tip].y<lm[pip].y-.025).length;
+   const pinch=gestureDistance(thumb,index)<.055;
+   if(extended>=4){gestureActive=true;gestureSay('OPEN PALM • GESTURES ACTIVE');}
+   if(!gestureActive)return;
+   if(pinch&&gestureCooldown()){send('SELECT');gestureSay('PINCH • SELECT');return;}
+   if(extended===0&&gestureCooldown()){gestureActive=false;send('BACK');gestureSay('FIST • BACK • SHOW OPEN PALM TO RESUME');lastPalmX=null;lastPalmY=null;return;}
+   if(lastPalmX===null){lastPalmX=palm.x;lastPalmY=palm.y;palmStartAt=now;}
+   else if(now-palmStartAt>260){
+    const dx=palm.x-lastPalmX,dy=palm.y-lastPalmY;
+    if(Math.abs(dx)>.16||Math.abs(dy)>.16){
+     if(gestureCooldown()){const action=Math.abs(dx)>Math.abs(dy)?(dx<0?'RIGHT':'LEFT'):(dy<0?'DOWN':'UP');send(action);gestureSay('SWIPE • '+action);}
+     lastPalmX=null;lastPalmY=null;return;
+    }
+    if(now-palmStartAt>900){lastPalmX=palm.x;lastPalmY=palm.y;palmStartAt=now;}
+   }
+  });
+  gestureCamera=new Camera(gestureVideo,{onFrame:async()=>{await hands.send({image:gestureVideo});},width:640,height:480});
+  await gestureCamera.start();
+  document.getElementById('startCamera').disabled=true;document.getElementById('stopCamera').disabled=false;
+  gestureSay('CAMERA LIVE • HAND TRACKING ON THIS TABLET');
+ }catch(e){gestureSay('CAMERA FAILED • Allow camera permission and check browser support.');}
+});
+document.getElementById('stopCamera').addEventListener('click',()=>{
+ try{gestureCamera&&gestureCamera.stop();}catch(e){}
+ if(gestureStream)gestureStream.getTracks().forEach(t=>t.stop());
+ gestureStream=null;gestureCamera=null;gestureActive=false;gestureVideo.srcObject=null;gestureVideo.style.display='none';
+ document.getElementById('startCamera').disabled=false;document.getElementById('stopCamera').disabled=true;gestureSay('CAMERA OFF');
+});
 </script></body></html>"""
         return reply(200, body, "text/html")
+    }
+
+
+    private fun createSecureServerSocket(): SSLServerSocket {
+        val generator = KeyPairGenerator.getInstance("RSA")
+        generator.initialize(2048, SecureRandom())
+        val pair = generator.generateKeyPair()
+        val address = ip()
+        val subject = X500Name("CN=$address, O=JARVIS MAX Local Remote")
+        val now = System.currentTimeMillis()
+        val builder = JcaX509v3CertificateBuilder(
+            subject, BigInteger(64, SecureRandom()), Date(now - 60_000L),
+            Date(now + 365L * 24 * 60 * 60 * 1000), subject, pair.public
+        )
+        builder.addExtension(Extension.subjectAlternativeName, false,
+            GeneralNames(GeneralName(GeneralName.iPAddress, address)))
+        val signer = JcaContentSignerBuilder("SHA256withRSA").build(pair.private)
+        val certificate: X509Certificate = JcaX509CertificateConverter().getCertificate(builder.build(signer))
+        certificate.checkValidity(Date())
+        certificate.verify(pair.public)
+        val store = KeyStore.getInstance("PKCS12")
+        store.load(null, null)
+        val password = "jarvis-local-${pair.public.hashCode()}".toCharArray()
+        store.setKeyEntry("jarvis-remote", pair.private, password, arrayOf(certificate))
+        val managers = KeyManagerFactory.getInstance(KeyManagerFactory.getDefaultAlgorithm())
+        managers.init(store, password)
+        val ssl = SSLContext.getInstance("TLS")
+        ssl.init(managers.keyManagers, null, SecureRandom())
+        val server = ssl.serverSocketFactory.createServerSocket() as SSLServerSocket
+        server.enabledProtocols = server.supportedProtocols.filter { it == "TLSv1.2" || it == "TLSv1.3" }.toTypedArray()
+        return server
     }
 
     fun stopServer() {

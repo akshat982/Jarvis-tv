@@ -665,7 +665,7 @@
     "description": "Create and customize educational maps."
   },
   {
-    "name": "Google Earth",
+    "name": "Google Earth Web Browser",
     "url": "https://earth.google.com/",
     "category": "Geography",
     "pricing": "Free / varies",
@@ -1337,7 +1337,7 @@
     "description": "Free open-source desktop video editor with tutorials and documentation."
   },
   {
-    "name": "Kdenlive",
+    "name": "Kdenlive Official Site",
     "url": "https://kdenlive.org/en/",
     "category": "Creator Tools",
     "pricing": "Free",
@@ -1622,5 +1622,1531 @@
     "category": "Learning Games",
     "pricing": "Free",
     "description": "Interactive mathematical manipulatives and activities."
+  },
+  {
+    "name": "Brilliant",
+    "url": "https://brilliant.org/",
+    "category": "Study",
+    "pricing": "Free / varies",
+    "description": "Curated destination. Check the website for current free-plan limits, account requirements and terms."
+  },
+  {
+    "name": "FutureLearn",
+    "url": "https://www.futurelearn.com/",
+    "category": "Study",
+    "pricing": "Free / varies",
+    "description": "Curated destination. Check the website for current free-plan limits, account requirements and terms."
+  },
+  {
+    "name": "Class Central",
+    "url": "https://www.classcentral.com/",
+    "category": "Study",
+    "pricing": "Free / varies",
+    "description": "Curated destination. Check the website for current free-plan limits, account requirements and terms."
+  },
+  {
+    "name": "Saylor Academy",
+    "url": "https://www.saylor.org/",
+    "category": "Study",
+    "pricing": "Free / varies",
+    "description": "Curated destination. Check the website for current free-plan limits, account requirements and terms."
+  },
+  {
+    "name": "OER Commons",
+    "url": "https://www.oercommons.org/",
+    "category": "Study",
+    "pricing": "Free / varies",
+    "description": "Curated destination. Check the website for current free-plan limits, account requirements and terms."
+  },
+  {
+    "name": "LibreTexts",
+    "url": "https://libretexts.org/",
+    "category": "Study",
+    "pricing": "Free / varies",
+    "description": "Curated destination. Check the website for current free-plan limits, account requirements and terms."
+  },
+  {
+    "name": "Open Textbook Library",
+    "url": "https://open.umn.edu/opentextbooks",
+    "category": "Books",
+    "pricing": "Free / varies",
+    "description": "Curated destination. Check the website for current free-plan limits, account requirements and terms."
+  },
+  {
+    "name": "MIT Open Learning",
+    "url": "https://openlearning.mit.edu/",
+    "category": "Study",
+    "pricing": "Free / varies",
+    "description": "Curated destination. Check the website for current free-plan limits, account requirements and terms."
+  },
+  {
+    "name": "Stanford Online",
+    "url": "https://online.stanford.edu/",
+    "category": "Study",
+    "pricing": "Free / varies",
+    "description": "Curated destination. Check the website for current free-plan limits, account requirements and terms."
+  },
+  {
+    "name": "Harvard Online",
+    "url": "https://pll.harvard.edu/",
+    "category": "Study",
+    "pricing": "Free / varies",
+    "description": "Curated destination. Check the website for current free-plan limits, account requirements and terms."
+  },
+  {
+    "name": "Carnegie Mellon OLI",
+    "url": "https://oli.cmu.edu/",
+    "category": "Study",
+    "pricing": "Free / varies",
+    "description": "Curated destination. Check the website for current free-plan limits, account requirements and terms."
+  },
+  {
+    "name": "SciShow",
+    "url": "https://www.youtube.com/@SciShow",
+    "category": "Science",
+    "pricing": "Free / varies",
+    "description": "Curated destination. Check the website for current free-plan limits, account requirements and terms."
+  },
+  {
+    "name": "Veritasium",
+    "url": "https://www.youtube.com/@veritasium",
+    "category": "Science",
+    "pricing": "Free / varies",
+    "description": "Curated destination. Check the website for current free-plan limits, account requirements and terms."
+  },
+  {
+    "name": "Periodic Videos",
+    "url": "https://www.periodicvideos.com/",
+    "category": "Science",
+    "pricing": "Free / varies",
+    "description": "Curated destination. Check the website for current free-plan limits, account requirements and terms."
+  },
+  {
+    "name": "HyperPhysics",
+    "url": "https://hyperphysics.phy-astr.gsu.edu/",
+    "category": "Science",
+    "pricing": "Free / varies",
+    "description": "Curated destination. Check the website for current free-plan limits, account requirements and terms."
+  },
+  {
+    "name": "ChemCollective",
+    "url": "https://chemcollective.org/",
+    "category": "Science",
+    "pricing": "Free / varies",
+    "description": "Curated destination. Check the website for current free-plan limits, account requirements and terms."
+  },
+  {
+    "name": "LabXchange",
+    "url": "https://www.labxchange.org/",
+    "category": "Science",
+    "pricing": "Free / varies",
+    "description": "Curated destination. Check the website for current free-plan limits, account requirements and terms."
+  },
+  {
+    "name": "BioNinja",
+    "url": "https://ib.bioninja.com.au/",
+    "category": "Science",
+    "pricing": "Free / varies",
+    "description": "Curated destination. Check the website for current free-plan limits, account requirements and terms."
+  },
+  {
+    "name": "CK-12 Simulations",
+    "url": "https://interactives.ck12.org/",
+    "category": "Science",
+    "pricing": "Free / varies",
+    "description": "Curated destination. Check the website for current free-plan limits, account requirements and terms."
+  },
+  {
+    "name": "NASA Solar System Exploration",
+    "url": "https://science.nasa.gov/solar-system/",
+    "category": "Science",
+    "pricing": "Free / varies",
+    "description": "Curated destination. Check the website for current free-plan limits, account requirements and terms."
+  },
+  {
+    "name": "NASA Image and Video Library",
+    "url": "https://images.nasa.gov/",
+    "category": "Science",
+    "pricing": "Free / varies",
+    "description": "Curated destination. Check the website for current free-plan limits, account requirements and terms."
+  },
+  {
+    "name": "ESA Kids",
+    "url": "https://www.esa.int/kids",
+    "category": "Science",
+    "pricing": "Free / varies",
+    "description": "Curated destination. Check the website for current free-plan limits, account requirements and terms."
+  },
+  {
+    "name": "ESA Education",
+    "url": "https://www.esa.int/Education",
+    "category": "Science",
+    "pricing": "Free / varies",
+    "description": "Curated destination. Check the website for current free-plan limits, account requirements and terms."
+  },
+  {
+    "name": "European Space Agency",
+    "url": "https://www.esa.int/",
+    "category": "Science",
+    "pricing": "Free / varies",
+    "description": "Curated destination. Check the website for current free-plan limits, account requirements and terms."
+  },
+  {
+    "name": "JPL Education",
+    "url": "https://www.jpl.nasa.gov/edu/",
+    "category": "Science",
+    "pricing": "Free / varies",
+    "description": "Curated destination. Check the website for current free-plan limits, account requirements and terms."
+  },
+  {
+    "name": "Hubble Space Telescope",
+    "url": "https://science.nasa.gov/mission/hubble/",
+    "category": "Science",
+    "pricing": "Free / varies",
+    "description": "Curated destination. Check the website for current free-plan limits, account requirements and terms."
+  },
+  {
+    "name": "James Webb Space Telescope",
+    "url": "https://webb.nasa.gov/",
+    "category": "Science",
+    "pricing": "Free / varies",
+    "description": "Curated destination. Check the website for current free-plan limits, account requirements and terms."
+  },
+  {
+    "name": "NOIRLab",
+    "url": "https://noirlab.edu/public/",
+    "category": "Science",
+    "pricing": "Free / varies",
+    "description": "Curated destination. Check the website for current free-plan limits, account requirements and terms."
+  },
+  {
+    "name": "Sky & Telescope",
+    "url": "https://skyandtelescope.org/",
+    "category": "Science",
+    "pricing": "Free / varies",
+    "description": "Curated destination. Check the website for current free-plan limits, account requirements and terms."
+  },
+  {
+    "name": "Stellarium Web",
+    "url": "https://stellarium-web.org/",
+    "category": "Science",
+    "pricing": "Free / varies",
+    "description": "Curated destination. Check the website for current free-plan limits, account requirements and terms."
+  },
+  {
+    "name": "Heavens-Above",
+    "url": "https://www.heavens-above.com/",
+    "category": "Science",
+    "pricing": "Free / varies",
+    "description": "Curated destination. Check the website for current free-plan limits, account requirements and terms."
+  },
+  {
+    "name": "In-The-Sky.org",
+    "url": "https://in-the-sky.org/",
+    "category": "Science",
+    "pricing": "Free / varies",
+    "description": "Curated destination. Check the website for current free-plan limits, account requirements and terms."
+  },
+  {
+    "name": "Earth Nullschool",
+    "url": "https://earth.nullschool.net/",
+    "category": "Geography",
+    "pricing": "Free / varies",
+    "description": "Curated destination. Check the website for current free-plan limits, account requirements and terms."
+  },
+  {
+    "name": "Windy",
+    "url": "https://www.windy.com/",
+    "category": "Geography",
+    "pricing": "Free / varies",
+    "description": "Curated destination. Check the website for current free-plan limits, account requirements and terms."
+  },
+  {
+    "name": "Google Earth 3D Browser",
+    "url": "https://earth.google.com/web/",
+    "category": "Geography",
+    "pricing": "Free / varies",
+    "description": "Curated destination. Check the website for current free-plan limits, account requirements and terms."
+  },
+  {
+    "name": "Natural Earth",
+    "url": "https://www.naturalearthdata.com/",
+    "category": "Geography",
+    "pricing": "Free / varies",
+    "description": "Curated destination. Check the website for current free-plan limits, account requirements and terms."
+  },
+  {
+    "name": "World Bank Data",
+    "url": "https://data.worldbank.org/",
+    "category": "Social Studies",
+    "pricing": "Free / varies",
+    "description": "Curated destination. Check the website for current free-plan limits, account requirements and terms."
+  },
+  {
+    "name": "UN Data",
+    "url": "https://data.un.org/",
+    "category": "Social Studies",
+    "pricing": "Free / varies",
+    "description": "Curated destination. Check the website for current free-plan limits, account requirements and terms."
+  },
+  {
+    "name": "Britannica",
+    "url": "https://www.britannica.com/",
+    "category": "Study",
+    "pricing": "Free / varies",
+    "description": "Curated destination. Check the website for current free-plan limits, account requirements and terms."
+  },
+  {
+    "name": "History.com",
+    "url": "https://www.history.com/",
+    "category": "History",
+    "pricing": "Free / varies",
+    "description": "Curated destination. Check the website for current free-plan limits, account requirements and terms."
+  },
+  {
+    "name": "The Met Collection",
+    "url": "https://www.metmuseum.org/art/collection",
+    "category": "Social Studies",
+    "pricing": "Free / varies",
+    "description": "Curated destination. Check the website for current free-plan limits, account requirements and terms."
+  },
+  {
+    "name": "Google Scholar",
+    "url": "https://scholar.google.com/",
+    "category": "Study",
+    "pricing": "Free / varies",
+    "description": "Curated destination. Check the website for current free-plan limits, account requirements and terms."
+  },
+  {
+    "name": "Semantic Scholar",
+    "url": "https://www.semanticscholar.org/",
+    "category": "Study",
+    "pricing": "Free / varies",
+    "description": "Curated destination. Check the website for current free-plan limits, account requirements and terms."
+  },
+  {
+    "name": "arXiv",
+    "url": "https://arxiv.org/",
+    "category": "Study",
+    "pricing": "Free / varies",
+    "description": "Curated destination. Check the website for current free-plan limits, account requirements and terms."
+  },
+  {
+    "name": "DOAJ",
+    "url": "https://doaj.org/",
+    "category": "Books",
+    "pricing": "Free / varies",
+    "description": "Curated destination. Check the website for current free-plan limits, account requirements and terms."
+  },
+  {
+    "name": "CORE",
+    "url": "https://core.ac.uk/",
+    "category": "Books",
+    "pricing": "Free / varies",
+    "description": "Curated destination. Check the website for current free-plan limits, account requirements and terms."
+  },
+  {
+    "name": "JSTOR Open Content",
+    "url": "https://www.jstor.org/open/",
+    "category": "Books",
+    "pricing": "Free / varies",
+    "description": "Curated destination. Check the website for current free-plan limits, account requirements and terms."
+  },
+  {
+    "name": "Internet Encyclopedia of Philosophy",
+    "url": "https://iep.utm.edu/",
+    "category": "Study",
+    "pricing": "Free / varies",
+    "description": "Curated destination. Check the website for current free-plan limits, account requirements and terms."
+  },
+  {
+    "name": "Stanford Encyclopedia of Philosophy",
+    "url": "https://plato.stanford.edu/",
+    "category": "Study",
+    "pricing": "Free / varies",
+    "description": "Curated destination. Check the website for current free-plan limits, account requirements and terms."
+  },
+  {
+    "name": "WolframAlpha",
+    "url": "https://www.wolframalpha.com/",
+    "category": "Maths",
+    "pricing": "Free / varies",
+    "description": "Curated destination. Check the website for current free-plan limits, account requirements and terms."
+  },
+  {
+    "name": "Symbolab",
+    "url": "https://www.symbolab.com/",
+    "category": "Maths",
+    "pricing": "Free / varies",
+    "description": "Curated destination. Check the website for current free-plan limits, account requirements and terms."
+  },
+  {
+    "name": "Mathway",
+    "url": "https://www.mathway.com/",
+    "category": "Maths",
+    "pricing": "Free / varies",
+    "description": "Curated destination. Check the website for current free-plan limits, account requirements and terms."
+  },
+  {
+    "name": "Art of Problem Solving",
+    "url": "https://artofproblemsolving.com/",
+    "category": "Maths",
+    "pricing": "Free / varies",
+    "description": "Curated destination. Check the website for current free-plan limits, account requirements and terms."
+  },
+  {
+    "name": "Brilliant Maths",
+    "url": "https://brilliant.org/courses/math/",
+    "category": "Maths",
+    "pricing": "Free / varies",
+    "description": "Curated destination. Check the website for current free-plan limits, account requirements and terms."
+  },
+  {
+    "name": "NRICH Enrichment",
+    "url": "https://nrich.maths.org/secondary",
+    "category": "Maths",
+    "pricing": "Free / varies",
+    "description": "Curated destination. Check the website for current free-plan limits, account requirements and terms."
+  },
+  {
+    "name": "Cut The Knot",
+    "url": "https://www.cut-the-knot.org/",
+    "category": "Maths",
+    "pricing": "Free / varies",
+    "description": "Curated destination. Check the website for current free-plan limits, account requirements and terms."
+  },
+  {
+    "name": "Purplemath",
+    "url": "https://www.purplemath.com/",
+    "category": "Maths",
+    "pricing": "Free / varies",
+    "description": "Curated destination. Check the website for current free-plan limits, account requirements and terms."
+  },
+  {
+    "name": "CK-12 Math",
+    "url": "https://www.ck12.org/student/",
+    "category": "Maths",
+    "pricing": "Free / varies",
+    "description": "Curated destination. Check the website for current free-plan limits, account requirements and terms."
+  },
+  {
+    "name": "MathsIsFun Worksheets",
+    "url": "https://www.mathsisfun.com/worksheets/",
+    "category": "Maths",
+    "pricing": "Free / varies",
+    "description": "Curated destination. Check the website for current free-plan limits, account requirements and terms."
+  },
+  {
+    "name": "Mathigon Courses",
+    "url": "https://mathigon.org/course",
+    "category": "Maths",
+    "pricing": "Free / varies",
+    "description": "Curated destination. Check the website for current free-plan limits, account requirements and terms."
+  },
+  {
+    "name": "GeoGebra Classroom",
+    "url": "https://www.geogebra.org/classroom",
+    "category": "Maths",
+    "pricing": "Free / varies",
+    "description": "Curated destination. Check the website for current free-plan limits, account requirements and terms."
+  },
+  {
+    "name": "Desmos Classroom",
+    "url": "https://teacher.desmos.com/",
+    "category": "Maths",
+    "pricing": "Free / varies",
+    "description": "Curated destination. Check the website for current free-plan limits, account requirements and terms."
+  },
+  {
+    "name": "Numbas",
+    "url": "https://numbas.org.uk/",
+    "category": "Maths",
+    "pricing": "Free / varies",
+    "description": "Curated destination. Check the website for current free-plan limits, account requirements and terms."
+  },
+  {
+    "name": "Socratic by Google",
+    "url": "https://socratic.org/",
+    "category": "Study",
+    "pricing": "Free / varies",
+    "description": "Curated destination. Check the website for current free-plan limits, account requirements and terms."
+  },
+  {
+    "name": "MathsBot",
+    "url": "https://mathsbot.com/",
+    "category": "Maths",
+    "pricing": "Free / varies",
+    "description": "Curated destination. Check the website for current free-plan limits, account requirements and terms."
+  },
+  {
+    "name": "Transum",
+    "url": "https://www.transum.org/",
+    "category": "Maths",
+    "pricing": "Free / varies",
+    "description": "Curated destination. Check the website for current free-plan limits, account requirements and terms."
+  },
+  {
+    "name": "Stack Exchange",
+    "url": "https://stackexchange.com/",
+    "category": "Coding",
+    "pricing": "Free / varies",
+    "description": "Curated destination. Check the website for current free-plan limits, account requirements and terms."
+  },
+  {
+    "name": "GitLab",
+    "url": "https://gitlab.com/",
+    "category": "Coding",
+    "pricing": "Free / varies",
+    "description": "Curated destination. Check the website for current free-plan limits, account requirements and terms."
+  },
+  {
+    "name": "Bitbucket",
+    "url": "https://bitbucket.org/",
+    "category": "Coding",
+    "pricing": "Free / varies",
+    "description": "Curated destination. Check the website for current free-plan limits, account requirements and terms."
+  },
+  {
+    "name": "JSFiddle",
+    "url": "https://jsfiddle.net/",
+    "category": "Coding",
+    "pricing": "Free / varies",
+    "description": "Curated destination. Check the website for current free-plan limits, account requirements and terms."
+  },
+  {
+    "name": "StackBlitz",
+    "url": "https://stackblitz.com/",
+    "category": "Coding",
+    "pricing": "Free / varies",
+    "description": "Curated destination. Check the website for current free-plan limits, account requirements and terms."
+  },
+  {
+    "name": "Glitch",
+    "url": "https://glitch.com/",
+    "category": "Coding",
+    "pricing": "Free / varies",
+    "description": "Curated destination. Check the website for current free-plan limits, account requirements and terms."
+  },
+  {
+    "name": "CodeSandbox",
+    "url": "https://codesandbox.io/",
+    "category": "Coding",
+    "pricing": "Free / varies",
+    "description": "Curated destination. Check the website for current free-plan limits, account requirements and terms."
+  },
+  {
+    "name": "PlayCode",
+    "url": "https://playcode.io/",
+    "category": "Coding",
+    "pricing": "Free / varies",
+    "description": "Curated destination. Check the website for current free-plan limits, account requirements and terms."
+  },
+  {
+    "name": "Codewars",
+    "url": "https://www.codewars.com/",
+    "category": "Coding",
+    "pricing": "Free / varies",
+    "description": "Curated destination. Check the website for current free-plan limits, account requirements and terms."
+  },
+  {
+    "name": "Exercism",
+    "url": "https://exercism.org/",
+    "category": "Coding",
+    "pricing": "Free / varies",
+    "description": "Curated destination. Check the website for current free-plan limits, account requirements and terms."
+  },
+  {
+    "name": "HackerRank",
+    "url": "https://www.hackerrank.com/",
+    "category": "Coding",
+    "pricing": "Free / varies",
+    "description": "Curated destination. Check the website for current free-plan limits, account requirements and terms."
+  },
+  {
+    "name": "LeetCode",
+    "url": "https://leetcode.com/",
+    "category": "Coding",
+    "pricing": "Free / varies",
+    "description": "Curated destination. Check the website for current free-plan limits, account requirements and terms."
+  },
+  {
+    "name": "CodeChef",
+    "url": "https://www.codechef.com/",
+    "category": "Coding",
+    "pricing": "Free / varies",
+    "description": "Curated destination. Check the website for current free-plan limits, account requirements and terms."
+  },
+  {
+    "name": "Project Euler",
+    "url": "https://projecteuler.net/",
+    "category": "Coding",
+    "pricing": "Free / varies",
+    "description": "Curated destination. Check the website for current free-plan limits, account requirements and terms."
+  },
+  {
+    "name": "Rosetta Code",
+    "url": "https://rosettacode.org/",
+    "category": "Coding",
+    "pricing": "Free / varies",
+    "description": "Curated destination. Check the website for current free-plan limits, account requirements and terms."
+  },
+  {
+    "name": "Dev.to",
+    "url": "https://dev.to/",
+    "category": "Coding",
+    "pricing": "Free / varies",
+    "description": "Curated destination. Check the website for current free-plan limits, account requirements and terms."
+  },
+  {
+    "name": "Hashnode",
+    "url": "https://hashnode.com/",
+    "category": "Coding",
+    "pricing": "Free / varies",
+    "description": "Curated destination. Check the website for current free-plan limits, account requirements and terms."
+  },
+  {
+    "name": "freeCodeCamp Forum",
+    "url": "https://forum.freecodecamp.org/",
+    "category": "Coding",
+    "pricing": "Free / varies",
+    "description": "Curated destination. Check the website for current free-plan limits, account requirements and terms."
+  },
+  {
+    "name": "GitHub Gist",
+    "url": "https://gist.github.com/",
+    "category": "Coding",
+    "pricing": "Free / varies",
+    "description": "Curated destination. Check the website for current free-plan limits, account requirements and terms."
+  },
+  {
+    "name": "GitHub Pages",
+    "url": "https://pages.github.com/",
+    "category": "Coding",
+    "pricing": "Free / varies",
+    "description": "Curated destination. Check the website for current free-plan limits, account requirements and terms."
+  },
+  {
+    "name": "GitHub Copilot Docs",
+    "url": "https://docs.github.com/en/copilot",
+    "category": "Coding",
+    "pricing": "Free / varies",
+    "description": "Curated destination. Check the website for current free-plan limits, account requirements and terms."
+  },
+  {
+    "name": "Kotlin Playground",
+    "url": "https://play.kotlinlang.org/",
+    "category": "Coding",
+    "pricing": "Free / varies",
+    "description": "Curated destination. Check the website for current free-plan limits, account requirements and terms."
+  },
+  {
+    "name": "Java Playground",
+    "url": "https://www.programiz.com/java-programming/online-compiler/",
+    "category": "Coding",
+    "pricing": "Free / varies",
+    "description": "Curated destination. Check the website for current free-plan limits, account requirements and terms."
+  },
+  {
+    "name": "Python Tutor",
+    "url": "https://pythontutor.com/",
+    "category": "Coding",
+    "pricing": "Free / varies",
+    "description": "Curated destination. Check the website for current free-plan limits, account requirements and terms."
+  },
+  {
+    "name": "OnlineGDB",
+    "url": "https://www.onlinegdb.com/",
+    "category": "Coding",
+    "pricing": "Free / varies",
+    "description": "Curated destination. Check the website for current free-plan limits, account requirements and terms."
+  },
+  {
+    "name": "OneCompiler",
+    "url": "https://onecompiler.com/",
+    "category": "Coding",
+    "pricing": "Free / varies",
+    "description": "Curated destination. Check the website for current free-plan limits, account requirements and terms."
+  },
+  {
+    "name": "Programiz",
+    "url": "https://www.programiz.com/",
+    "category": "Coding",
+    "pricing": "Free / varies",
+    "description": "Curated destination. Check the website for current free-plan limits, account requirements and terms."
+  },
+  {
+    "name": "Learn Git Branching",
+    "url": "https://learngitbranching.js.org/",
+    "category": "Coding",
+    "pricing": "Free / varies",
+    "description": "Curated destination. Check the website for current free-plan limits, account requirements and terms."
+  },
+  {
+    "name": "Git Immersion",
+    "url": "https://gitimmersion.com/",
+    "category": "Coding",
+    "pricing": "Free / varies",
+    "description": "Curated destination. Check the website for current free-plan limits, account requirements and terms."
+  },
+  {
+    "name": "Regex101",
+    "url": "https://regex101.com/",
+    "category": "Coding",
+    "pricing": "Free / varies",
+    "description": "Curated destination. Check the website for current free-plan limits, account requirements and terms."
+  },
+  {
+    "name": "Can I Use",
+    "url": "https://caniuse.com/",
+    "category": "Coding",
+    "pricing": "Free / varies",
+    "description": "Curated destination. Check the website for current free-plan limits, account requirements and terms."
+  },
+  {
+    "name": "Roadmap.sh",
+    "url": "https://roadmap.sh/",
+    "category": "Coding",
+    "pricing": "Free / varies",
+    "description": "Curated destination. Check the website for current free-plan limits, account requirements and terms."
+  },
+  {
+    "name": "Frontend Mentor",
+    "url": "https://www.frontendmentor.io/",
+    "category": "Coding",
+    "pricing": "Free / varies",
+    "description": "Curated destination. Check the website for current free-plan limits, account requirements and terms."
+  },
+  {
+    "name": "The A11Y Project",
+    "url": "https://www.a11yproject.com/",
+    "category": "Coding",
+    "pricing": "Free / varies",
+    "description": "Curated destination. Check the website for current free-plan limits, account requirements and terms."
+  },
+  {
+    "name": "Web.dev",
+    "url": "https://web.dev/",
+    "category": "Coding",
+    "pricing": "Free / varies",
+    "description": "Curated destination. Check the website for current free-plan limits, account requirements and terms."
+  },
+  {
+    "name": "Chrome for Developers",
+    "url": "https://developer.chrome.com/",
+    "category": "Coding",
+    "pricing": "Free / varies",
+    "description": "Curated destination. Check the website for current free-plan limits, account requirements and terms."
+  },
+  {
+    "name": "Microsoft Learn",
+    "url": "https://learn.microsoft.com/",
+    "category": "Coding",
+    "pricing": "Free / varies",
+    "description": "Curated destination. Check the website for current free-plan limits, account requirements and terms."
+  },
+  {
+    "name": "AWS Skill Builder",
+    "url": "https://skillbuilder.aws/",
+    "category": "Coding",
+    "pricing": "Free / varies",
+    "description": "Curated destination. Check the website for current free-plan limits, account requirements and terms."
+  },
+  {
+    "name": "Google Cloud Skills Boost",
+    "url": "https://www.cloudskillsboost.google/",
+    "category": "Coding",
+    "pricing": "Free / varies",
+    "description": "Curated destination. Check the website for current free-plan limits, account requirements and terms."
+  },
+  {
+    "name": "Hugging Face",
+    "url": "https://huggingface.co/",
+    "category": "Coding",
+    "pricing": "Free / varies",
+    "description": "Curated destination. Check the website for current free-plan limits, account requirements and terms."
+  },
+  {
+    "name": "Kaggle",
+    "url": "https://www.kaggle.com/",
+    "category": "Coding",
+    "pricing": "Free / varies",
+    "description": "Curated destination. Check the website for current free-plan limits, account requirements and terms."
+  },
+  {
+    "name": "Papers with Code",
+    "url": "https://paperswithcode.com/",
+    "category": "Coding",
+    "pricing": "Free / varies",
+    "description": "Curated destination. Check the website for current free-plan limits, account requirements and terms."
+  },
+  {
+    "name": "Google AI for Developers",
+    "url": "https://ai.google.dev/",
+    "category": "Coding",
+    "pricing": "Free / varies",
+    "description": "Curated destination. Check the website for current free-plan limits, account requirements and terms."
+  },
+  {
+    "name": "OpenCV Docs",
+    "url": "https://docs.opencv.org/",
+    "category": "Coding",
+    "pricing": "Free / varies",
+    "description": "Curated destination. Check the website for current free-plan limits, account requirements and terms."
+  },
+  {
+    "name": "MediaPipe",
+    "url": "https://mediapipe.dev/",
+    "category": "Coding",
+    "pricing": "Free / varies",
+    "description": "Curated destination. Check the website for current free-plan limits, account requirements and terms."
+  },
+  {
+    "name": "Arduino Project Hub",
+    "url": "https://projecthub.arduino.cc/",
+    "category": "Coding",
+    "pricing": "Free / varies",
+    "description": "Curated destination. Check the website for current free-plan limits, account requirements and terms."
+  },
+  {
+    "name": "Raspberry Pi Projects",
+    "url": "https://projects.raspberrypi.org/",
+    "category": "Coding",
+    "pricing": "Free / varies",
+    "description": "Curated destination. Check the website for current free-plan limits, account requirements and terms."
+  },
+  {
+    "name": "Espressif Docs",
+    "url": "https://docs.espressif.com/",
+    "category": "Coding",
+    "pricing": "Free / varies",
+    "description": "Curated destination. Check the website for current free-plan limits, account requirements and terms."
+  },
+  {
+    "name": "PlatformIO",
+    "url": "https://platformio.org/",
+    "category": "Coding",
+    "pricing": "Free / varies",
+    "description": "Curated destination. Check the website for current free-plan limits, account requirements and terms."
+  },
+  {
+    "name": "Godot Asset Library",
+    "url": "https://godotengine.org/asset-library/",
+    "category": "Coding",
+    "pricing": "Free / varies",
+    "description": "Curated destination. Check the website for current free-plan limits, account requirements and terms."
+  },
+  {
+    "name": "Unity Learn",
+    "url": "https://learn.unity.com/",
+    "category": "Coding",
+    "pricing": "Free / varies",
+    "description": "Curated destination. Check the website for current free-plan limits, account requirements and terms."
+  },
+  {
+    "name": "Unreal Online Learning",
+    "url": "https://dev.epicgames.com/community/learning",
+    "category": "Coding",
+    "pricing": "Free / varies",
+    "description": "Curated destination. Check the website for current free-plan limits, account requirements and terms."
+  },
+  {
+    "name": "Roblox Creator Hub",
+    "url": "https://create.roblox.com/",
+    "category": "Coding",
+    "pricing": "Free / varies",
+    "description": "Curated destination. Check the website for current free-plan limits, account requirements and terms."
+  },
+  {
+    "name": "Roblox DevForum",
+    "url": "https://devforum.roblox.com/",
+    "category": "Coding",
+    "pricing": "Free / varies",
+    "description": "Curated destination. Check the website for current free-plan limits, account requirements and terms."
+  },
+  {
+    "name": "Scratch Wiki",
+    "url": "https://en.scratch-wiki.info/",
+    "category": "Coding",
+    "pricing": "Free / varies",
+    "description": "Curated destination. Check the website for current free-plan limits, account requirements and terms."
+  },
+  {
+    "name": "MakeCode",
+    "url": "https://www.microsoft.com/en-us/makecode",
+    "category": "Coding",
+    "pricing": "Free / varies",
+    "description": "Curated destination. Check the website for current free-plan limits, account requirements and terms."
+  },
+  {
+    "name": "MIT App Inventor",
+    "url": "https://appinventor.mit.edu/",
+    "category": "Coding",
+    "pricing": "Free / varies",
+    "description": "Curated destination. Check the website for current free-plan limits, account requirements and terms."
+  },
+  {
+    "name": "Thunkable",
+    "url": "https://thunkable.com/",
+    "category": "Coding",
+    "pricing": "Free / varies",
+    "description": "Curated destination. Check the website for current free-plan limits, account requirements and terms."
+  },
+  {
+    "name": "Flutter Docs",
+    "url": "https://docs.flutter.dev/",
+    "category": "Coding",
+    "pricing": "Free / varies",
+    "description": "Curated destination. Check the website for current free-plan limits, account requirements and terms."
+  },
+  {
+    "name": "React Docs",
+    "url": "https://react.dev/",
+    "category": "Coding",
+    "pricing": "Free / varies",
+    "description": "Curated destination. Check the website for current free-plan limits, account requirements and terms."
+  },
+  {
+    "name": "Vue.js",
+    "url": "https://vuejs.org/",
+    "category": "Coding",
+    "pricing": "Free / varies",
+    "description": "Curated destination. Check the website for current free-plan limits, account requirements and terms."
+  },
+  {
+    "name": "Svelte",
+    "url": "https://svelte.dev/",
+    "category": "Coding",
+    "pricing": "Free / varies",
+    "description": "Curated destination. Check the website for current free-plan limits, account requirements and terms."
+  },
+  {
+    "name": "Next.js",
+    "url": "https://nextjs.org/",
+    "category": "Coding",
+    "pricing": "Free / varies",
+    "description": "Curated destination. Check the website for current free-plan limits, account requirements and terms."
+  },
+  {
+    "name": "Vite",
+    "url": "https://vite.dev/",
+    "category": "Coding",
+    "pricing": "Free / varies",
+    "description": "Curated destination. Check the website for current free-plan limits, account requirements and terms."
+  },
+  {
+    "name": "Node.js",
+    "url": "https://nodejs.org/",
+    "category": "Coding",
+    "pricing": "Free / varies",
+    "description": "Curated destination. Check the website for current free-plan limits, account requirements and terms."
+  },
+  {
+    "name": "Deno",
+    "url": "https://deno.com/",
+    "category": "Coding",
+    "pricing": "Free / varies",
+    "description": "Curated destination. Check the website for current free-plan limits, account requirements and terms."
+  },
+  {
+    "name": "Bun",
+    "url": "https://bun.sh/",
+    "category": "Coding",
+    "pricing": "Free / varies",
+    "description": "Curated destination. Check the website for current free-plan limits, account requirements and terms."
+  },
+  {
+    "name": "Rust Learn",
+    "url": "https://www.rust-lang.org/learn",
+    "category": "Coding",
+    "pricing": "Free / varies",
+    "description": "Curated destination. Check the website for current free-plan limits, account requirements and terms."
+  },
+  {
+    "name": "Go Tour",
+    "url": "https://go.dev/tour/",
+    "category": "Coding",
+    "pricing": "Free / varies",
+    "description": "Curated destination. Check the website for current free-plan limits, account requirements and terms."
+  },
+  {
+    "name": "MDN JavaScript Guide",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide",
+    "category": "Coding",
+    "pricing": "Free / varies",
+    "description": "Curated destination. Check the website for current free-plan limits, account requirements and terms."
+  },
+  {
+    "name": "CSS-Tricks",
+    "url": "https://css-tricks.com/",
+    "category": "Coding",
+    "pricing": "Free / varies",
+    "description": "Curated destination. Check the website for current free-plan limits, account requirements and terms."
+  },
+  {
+    "name": "Smashing Magazine",
+    "url": "https://www.smashingmagazine.com/",
+    "category": "Coding",
+    "pricing": "Free / varies",
+    "description": "Curated destination. Check the website for current free-plan limits, account requirements and terms."
+  },
+  {
+    "name": "Canva",
+    "url": "https://www.canva.com/",
+    "category": "Design",
+    "pricing": "Free / varies",
+    "description": "Curated destination. Check the website for current free-plan limits, account requirements and terms."
+  },
+  {
+    "name": "Adobe Express",
+    "url": "https://www.adobe.com/express/",
+    "category": "Design",
+    "pricing": "Free / varies",
+    "description": "Curated destination. Check the website for current free-plan limits, account requirements and terms."
+  },
+  {
+    "name": "Pixlr",
+    "url": "https://pixlr.com/",
+    "category": "Design",
+    "pricing": "Free / varies",
+    "description": "Curated destination. Check the website for current free-plan limits, account requirements and terms."
+  },
+  {
+    "name": "Fotor",
+    "url": "https://www.fotor.com/",
+    "category": "Design",
+    "pricing": "Free / varies",
+    "description": "Curated destination. Check the website for current free-plan limits, account requirements and terms."
+  },
+  {
+    "name": "BeFunky",
+    "url": "https://www.befunky.com/",
+    "category": "Design",
+    "pricing": "Free / varies",
+    "description": "Curated destination. Check the website for current free-plan limits, account requirements and terms."
+  },
+  {
+    "name": "Lunapic",
+    "url": "https://www.lunapic.com/",
+    "category": "Design",
+    "pricing": "Free / varies",
+    "description": "Curated destination. Check the website for current free-plan limits, account requirements and terms."
+  },
+  {
+    "name": "Sumo Paint",
+    "url": "https://sumo.app/paint/",
+    "category": "Design",
+    "pricing": "Free / varies",
+    "description": "Curated destination. Check the website for current free-plan limits, account requirements and terms."
+  },
+  {
+    "name": "Vectr",
+    "url": "https://vectr.com/",
+    "category": "Design",
+    "pricing": "Free / varies",
+    "description": "Curated destination. Check the website for current free-plan limits, account requirements and terms."
+  },
+  {
+    "name": "Boxy SVG",
+    "url": "https://boxy-svg.com/",
+    "category": "Design",
+    "pricing": "Free / varies",
+    "description": "Curated destination. Check the website for current free-plan limits, account requirements and terms."
+  },
+  {
+    "name": "SVG Repo",
+    "url": "https://www.svgrepo.com/",
+    "category": "Design",
+    "pricing": "Free / varies",
+    "description": "Curated destination. Check the website for current free-plan limits, account requirements and terms."
+  },
+  {
+    "name": "Iconfinder",
+    "url": "https://www.iconfinder.com/",
+    "category": "Design",
+    "pricing": "Free / varies",
+    "description": "Curated destination. Check the website for current free-plan limits, account requirements and terms."
+  },
+  {
+    "name": "Flaticon",
+    "url": "https://www.flaticon.com/",
+    "category": "Design",
+    "pricing": "Free / varies",
+    "description": "Curated destination. Check the website for current free-plan limits, account requirements and terms."
+  },
+  {
+    "name": "Icons8",
+    "url": "https://icons8.com/",
+    "category": "Design",
+    "pricing": "Free / varies",
+    "description": "Curated destination. Check the website for current free-plan limits, account requirements and terms."
+  },
+  {
+    "name": "The Noun Project",
+    "url": "https://thenounproject.com/",
+    "category": "Design",
+    "pricing": "Free / varies",
+    "description": "Curated destination. Check the website for current free-plan limits, account requirements and terms."
+  },
+  {
+    "name": "Font Squirrel",
+    "url": "https://www.fontsquirrel.com/",
+    "category": "Design",
+    "pricing": "Free / varies",
+    "description": "Curated destination. Check the website for current free-plan limits, account requirements and terms."
+  },
+  {
+    "name": "Fontshare",
+    "url": "https://www.fontshare.com/",
+    "category": "Design",
+    "pricing": "Free / varies",
+    "description": "Curated destination. Check the website for current free-plan limits, account requirements and terms."
+  },
+  {
+    "name": "Adobe Color",
+    "url": "https://color.adobe.com/",
+    "category": "Design",
+    "pricing": "Free / varies",
+    "description": "Curated destination. Check the website for current free-plan limits, account requirements and terms."
+  },
+  {
+    "name": "Color Hunt",
+    "url": "https://colorhunt.co/",
+    "category": "Design",
+    "pricing": "Free / varies",
+    "description": "Curated destination. Check the website for current free-plan limits, account requirements and terms."
+  },
+  {
+    "name": "Happy Hues",
+    "url": "https://www.happyhues.co/",
+    "category": "Design",
+    "pricing": "Free / varies",
+    "description": "Curated destination. Check the website for current free-plan limits, account requirements and terms."
+  },
+  {
+    "name": "Huetone",
+    "url": "https://huetone.ardov.me/",
+    "category": "Design",
+    "pricing": "Free / varies",
+    "description": "Curated destination. Check the website for current free-plan limits, account requirements and terms."
+  },
+  {
+    "name": "Remove.bg",
+    "url": "https://www.remove.bg/",
+    "category": "Design",
+    "pricing": "Free / varies",
+    "description": "Curated destination. Check the website for current free-plan limits, account requirements and terms."
+  },
+  {
+    "name": "Cleanup.pictures",
+    "url": "https://cleanup.pictures/",
+    "category": "Design",
+    "pricing": "Free / varies",
+    "description": "Curated destination. Check the website for current free-plan limits, account requirements and terms."
+  },
+  {
+    "name": "Upscale.media",
+    "url": "https://www.upscale.media/",
+    "category": "Design",
+    "pricing": "Free / varies",
+    "description": "Curated destination. Check the website for current free-plan limits, account requirements and terms."
+  },
+  {
+    "name": "TinyPNG",
+    "url": "https://tinypng.com/",
+    "category": "Design",
+    "pricing": "Free / varies",
+    "description": "Curated destination. Check the website for current free-plan limits, account requirements and terms."
+  },
+  {
+    "name": "Squoosh",
+    "url": "https://squoosh.app/",
+    "category": "Design",
+    "pricing": "Free / varies",
+    "description": "Curated destination. Check the website for current free-plan limits, account requirements and terms."
+  },
+  {
+    "name": "Photopea Learn",
+    "url": "https://www.photopea.com/learn/",
+    "category": "Design",
+    "pricing": "Free / varies",
+    "description": "Curated destination. Check the website for current free-plan limits, account requirements and terms."
+  },
+  {
+    "name": "Krita Manual",
+    "url": "https://docs.krita.org/",
+    "category": "Design",
+    "pricing": "Free / varies",
+    "description": "Curated destination. Check the website for current free-plan limits, account requirements and terms."
+  },
+  {
+    "name": "Inkscape Manual",
+    "url": "https://inkscape-manuals.readthedocs.io/",
+    "category": "Design",
+    "pricing": "Free / varies",
+    "description": "Curated destination. Check the website for current free-plan limits, account requirements and terms."
+  },
+  {
+    "name": "Darktable",
+    "url": "https://www.darktable.org/",
+    "category": "Design",
+    "pricing": "Free / varies",
+    "description": "Curated destination. Check the website for current free-plan limits, account requirements and terms."
+  },
+  {
+    "name": "RawTherapee",
+    "url": "https://rawtherapee.com/",
+    "category": "Design",
+    "pricing": "Free / varies",
+    "description": "Curated destination. Check the website for current free-plan limits, account requirements and terms."
+  },
+  {
+    "name": "Aseprite",
+    "url": "https://www.aseprite.org/",
+    "category": "Design",
+    "pricing": "Free / varies",
+    "description": "Curated destination. Check the website for current free-plan limits, account requirements and terms."
+  },
+  {
+    "name": "Lospec",
+    "url": "https://lospec.com/",
+    "category": "Design",
+    "pricing": "Free / varies",
+    "description": "Curated destination. Check the website for current free-plan limits, account requirements and terms."
+  },
+  {
+    "name": "Kenney Assets",
+    "url": "https://kenney.nl/assets",
+    "category": "Design",
+    "pricing": "Free / varies",
+    "description": "Curated destination. Check the website for current free-plan limits, account requirements and terms."
+  },
+  {
+    "name": "OpenGameArt",
+    "url": "https://opengameart.org/",
+    "category": "Design",
+    "pricing": "Free / varies",
+    "description": "Curated destination. Check the website for current free-plan limits, account requirements and terms."
+  },
+  {
+    "name": "Poly Haven",
+    "url": "https://polyhaven.com/",
+    "category": "Design",
+    "pricing": "Free / varies",
+    "description": "Curated destination. Check the website for current free-plan limits, account requirements and terms."
+  },
+  {
+    "name": "ambientCG",
+    "url": "https://ambientcg.com/",
+    "category": "Design",
+    "pricing": "Free / varies",
+    "description": "Curated destination. Check the website for current free-plan limits, account requirements and terms."
+  },
+  {
+    "name": "Sketchfab",
+    "url": "https://sketchfab.com/",
+    "category": "Design",
+    "pricing": "Free / varies",
+    "description": "Curated destination. Check the website for current free-plan limits, account requirements and terms."
+  },
+  {
+    "name": "Meshy",
+    "url": "https://www.meshy.ai/",
+    "category": "Design",
+    "pricing": "Free / varies",
+    "description": "Curated destination. Check the website for current free-plan limits, account requirements and terms."
+  },
+  {
+    "name": "Spline",
+    "url": "https://spline.design/",
+    "category": "Design",
+    "pricing": "Free / varies",
+    "description": "Curated destination. Check the website for current free-plan limits, account requirements and terms."
+  },
+  {
+    "name": "Vecteezy",
+    "url": "https://www.vecteezy.com/",
+    "category": "Design",
+    "pricing": "Free / varies",
+    "description": "Curated destination. Check the website for current free-plan limits, account requirements and terms."
+  },
+  {
+    "name": "Burst by Shopify",
+    "url": "https://burst.shopify.com/",
+    "category": "Design",
+    "pricing": "Free / varies",
+    "description": "Curated destination. Check the website for current free-plan limits, account requirements and terms."
+  },
+  {
+    "name": "Openverse",
+    "url": "https://openverse.org/",
+    "category": "Design",
+    "pricing": "Free / varies",
+    "description": "Curated destination. Check the website for current free-plan limits, account requirements and terms."
+  },
+  {
+    "name": "DaVinci Resolve",
+    "url": "https://www.blackmagicdesign.com/products/davinciresolve",
+    "category": "Creator Tools",
+    "pricing": "Free / varies",
+    "description": "Curated destination. Check the website for current free-plan limits, account requirements and terms."
+  },
+  {
+    "name": "CapCut",
+    "url": "https://www.capcut.com/",
+    "category": "Creator Tools",
+    "pricing": "Free / varies",
+    "description": "Curated destination. Check the website for current free-plan limits, account requirements and terms."
+  },
+  {
+    "name": "Clipchamp",
+    "url": "https://clipchamp.com/",
+    "category": "Creator Tools",
+    "pricing": "Free / varies",
+    "description": "Curated destination. Check the website for current free-plan limits, account requirements and terms."
+  },
+  {
+    "name": "Olive Video Editor",
+    "url": "https://www.olivevideoeditor.org/",
+    "category": "Creator Tools",
+    "pricing": "Free / varies",
+    "description": "Curated destination. Check the website for current free-plan limits, account requirements and terms."
+  },
+  {
+    "name": "Kdenlive Editing Suite",
+    "url": "https://kdenlive.org/",
+    "category": "Creator Tools",
+    "pricing": "Free / varies",
+    "description": "Curated destination. Check the website for current free-plan limits, account requirements and terms."
+  },
+  {
+    "name": "Blender Video Sequencer",
+    "url": "https://www.blender.org/features/video-editing/",
+    "category": "Creator Tools",
+    "pricing": "Free / varies",
+    "description": "Curated destination. Check the website for current free-plan limits, account requirements and terms."
+  },
+  {
+    "name": "Streamlabs",
+    "url": "https://streamlabs.com/",
+    "category": "Creator Tools",
+    "pricing": "Free / varies",
+    "description": "Curated destination. Check the website for current free-plan limits, account requirements and terms."
+  },
+  {
+    "name": "Canva Video",
+    "url": "https://www.canva.com/video-editor/",
+    "category": "Creator Tools",
+    "pricing": "Free / varies",
+    "description": "Curated destination. Check the website for current free-plan limits, account requirements and terms."
+  },
+  {
+    "name": "Kapwing",
+    "url": "https://www.kapwing.com/",
+    "category": "Creator Tools",
+    "pricing": "Free / varies",
+    "description": "Curated destination. Check the website for current free-plan limits, account requirements and terms."
+  },
+  {
+    "name": "VEED",
+    "url": "https://www.veed.io/",
+    "category": "Creator Tools",
+    "pricing": "Free / varies",
+    "description": "Curated destination. Check the website for current free-plan limits, account requirements and terms."
+  },
+  {
+    "name": "FlexClip",
+    "url": "https://www.flexclip.com/",
+    "category": "Creator Tools",
+    "pricing": "Free / varies",
+    "description": "Curated destination. Check the website for current free-plan limits, account requirements and terms."
+  },
+  {
+    "name": "Animaker",
+    "url": "https://www.animaker.com/",
+    "category": "Creator Tools",
+    "pricing": "Free / varies",
+    "description": "Curated destination. Check the website for current free-plan limits, account requirements and terms."
+  },
+  {
+    "name": "Renderforest",
+    "url": "https://www.renderforest.com/",
+    "category": "Creator Tools",
+    "pricing": "Free / varies",
+    "description": "Curated destination. Check the website for current free-plan limits, account requirements and terms."
+  },
+  {
+    "name": "Powtoon",
+    "url": "https://www.powtoon.com/",
+    "category": "Creator Tools",
+    "pricing": "Free / varies",
+    "description": "Curated destination. Check the website for current free-plan limits, account requirements and terms."
+  },
+  {
+    "name": "OpenToonz",
+    "url": "https://opentoonz.github.io/e/",
+    "category": "Creator Tools",
+    "pricing": "Free / varies",
+    "description": "Curated destination. Check the website for current free-plan limits, account requirements and terms."
+  },
+  {
+    "name": "Synfig Studio",
+    "url": "https://www.synfig.org/",
+    "category": "Creator Tools",
+    "pricing": "Free / varies",
+    "description": "Curated destination. Check the website for current free-plan limits, account requirements and terms."
+  },
+  {
+    "name": "Pencil2D",
+    "url": "https://www.pencil2d.org/",
+    "category": "Creator Tools",
+    "pricing": "Free / varies",
+    "description": "Curated destination. Check the website for current free-plan limits, account requirements and terms."
+  },
+  {
+    "name": "TupiTube",
+    "url": "https://www.tupitube.com/",
+    "category": "Creator Tools",
+    "pricing": "Free / varies",
+    "description": "Curated destination. Check the website for current free-plan limits, account requirements and terms."
+  },
+  {
+    "name": "Cascadeur",
+    "url": "https://cascadeur.com/",
+    "category": "Creator Tools",
+    "pricing": "Free / varies",
+    "description": "Curated destination. Check the website for current free-plan limits, account requirements and terms."
+  },
+  {
+    "name": "Mixamo",
+    "url": "https://www.mixamo.com/",
+    "category": "Creator Tools",
+    "pricing": "Free / varies",
+    "description": "Curated destination. Check the website for current free-plan limits, account requirements and terms."
+  },
+  {
+    "name": "Sketchfab Store",
+    "url": "https://sketchfab.com/3d-models",
+    "category": "Creator Tools",
+    "pricing": "Free / varies",
+    "description": "Curated destination. Check the website for current free-plan limits, account requirements and terms."
+  },
+  {
+    "name": "YouTube Studio",
+    "url": "https://studio.youtube.com/",
+    "category": "Creator Tools",
+    "pricing": "Free / varies",
+    "description": "Curated destination. Check the website for current free-plan limits, account requirements and terms."
+  },
+  {
+    "name": "TikTok Creative Center",
+    "url": "https://ads.tiktok.com/business/creativecenter/",
+    "category": "Creator Tools",
+    "pricing": "Free / varies",
+    "description": "Curated destination. Check the website for current free-plan limits, account requirements and terms."
+  },
+  {
+    "name": "Twitch Creator Camp",
+    "url": "https://www.twitch.tv/creatorcamp/",
+    "category": "Creator Tools",
+    "pricing": "Free / varies",
+    "description": "Curated destination. Check the website for current free-plan limits, account requirements and terms."
+  },
+  {
+    "name": "StreamElements",
+    "url": "https://streamelements.com/",
+    "category": "Creator Tools",
+    "pricing": "Free / varies",
+    "description": "Curated destination. Check the website for current free-plan limits, account requirements and terms."
+  },
+  {
+    "name": "Thumbnail Test",
+    "url": "https://thumbsup.tv/",
+    "category": "Creator Tools",
+    "pricing": "Free / varies",
+    "description": "Curated destination. Check the website for current free-plan limits, account requirements and terms."
+  },
+  {
+    "name": "Social Blade",
+    "url": "https://socialblade.com/",
+    "category": "Creator Tools",
+    "pricing": "Free / varies",
+    "description": "Curated destination. Check the website for current free-plan limits, account requirements and terms."
+  },
+  {
+    "name": "vidIQ",
+    "url": "https://vidiq.com/",
+    "category": "Creator Tools",
+    "pricing": "Free / varies",
+    "description": "Curated destination. Check the website for current free-plan limits, account requirements and terms."
+  },
+  {
+    "name": "TubeBuddy",
+    "url": "https://www.tubebuddy.com/",
+    "category": "Creator Tools",
+    "pricing": "Free / varies",
+    "description": "Curated destination. Check the website for current free-plan limits, account requirements and terms."
+  },
+  {
+    "name": "AnswerThePublic",
+    "url": "https://answerthepublic.com/",
+    "category": "Creator Tools",
+    "pricing": "Free / varies",
+    "description": "Curated destination. Check the website for current free-plan limits, account requirements and terms."
+  },
+  {
+    "name": "Google Trends",
+    "url": "https://trends.google.com/",
+    "category": "Creator Tools",
+    "pricing": "Free / varies",
+    "description": "Curated destination. Check the website for current free-plan limits, account requirements and terms."
+  },
+  {
+    "name": "Exploding Topics",
+    "url": "https://explodingtopics.com/",
+    "category": "Creator Tools",
+    "pricing": "Free / varies",
+    "description": "Curated destination. Check the website for current free-plan limits, account requirements and terms."
+  },
+  {
+    "name": "Keyword Tool",
+    "url": "https://keywordtool.io/",
+    "category": "Creator Tools",
+    "pricing": "Free / varies",
+    "description": "Curated destination. Check the website for current free-plan limits, account requirements and terms."
+  },
+  {
+    "name": "Ubersuggest",
+    "url": "https://neilpatel.com/ubersuggest/",
+    "category": "Creator Tools",
+    "pricing": "Free / varies",
+    "description": "Curated destination. Check the website for current free-plan limits, account requirements and terms."
+  },
+  {
+    "name": "Buffer",
+    "url": "https://buffer.com/",
+    "category": "Creator Tools",
+    "pricing": "Free / varies",
+    "description": "Curated destination. Check the website for current free-plan limits, account requirements and terms."
+  },
+  {
+    "name": "Later",
+    "url": "https://later.com/",
+    "category": "Creator Tools",
+    "pricing": "Free / varies",
+    "description": "Curated destination. Check the website for current free-plan limits, account requirements and terms."
+  },
+  {
+    "name": "Metricool",
+    "url": "https://metricool.com/",
+    "category": "Creator Tools",
+    "pricing": "Free / varies",
+    "description": "Curated destination. Check the website for current free-plan limits, account requirements and terms."
+  },
+  {
+    "name": "Hootsuite",
+    "url": "https://www.hootsuite.com/",
+    "category": "Creator Tools",
+    "pricing": "Free / varies",
+    "description": "Curated destination. Check the website for current free-plan limits, account requirements and terms."
   }
 ]
