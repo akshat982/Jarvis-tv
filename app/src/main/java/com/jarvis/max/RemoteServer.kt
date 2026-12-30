@@ -186,7 +186,9 @@ button{border:1px solid #28627d;border-radius:13px;background:linear-gradient(13
 <script>
 let lastX=.5,lastY=.5,dragging=false,pointerActive=false,lastMove=0;
 const msg=document.getElementById('msg');
-document.getElementById('device').textContent='Connected controller: '+navigator.userAgent.slice(0,90);\nasync function checkConnection(){const badge=document.getElementById('connection');try{const response=await fetch('/health',{cache:'no-store'});const data=await response.json();badge.textContent=response.ok&&data.ok?'TV LINK ACTIVE • LOCAL WI-FI':'TV LINK CHECK FAILED';}catch(e){badge.textContent='TV LINK LOST • CHECK WI-FI';}}\ncheckConnection();setInterval(checkConnection,10000);
+document.getElementById('device').textContent='Connected controller: '+navigator.userAgent.slice(0,90);
+async function checkConnection(){const badge=document.getElementById('connection');try{const response=await fetch('/health',{cache:'no-store'});const data=await response.json();badge.textContent=response.ok&&data.ok?'TV LINK ACTIVE • LOCAL WI-FI':'TV LINK CHECK FAILED';}catch(e){badge.textContent='TV LINK LOST • CHECK WI-FI';}}
+checkConnection();setInterval(checkConnection,10000);
 async function send(action,x,y){
  const code=document.getElementById('code').value.trim();
  if(!/^\d{6}$/.test(code)){msg.textContent='Enter the six-digit pairing code shown on the TV.';return;}
