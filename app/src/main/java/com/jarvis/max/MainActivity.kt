@@ -509,6 +509,8 @@ class MainActivity:Activity(){
  private fun games(){
   clear("GAMES ARENA  /  GAME ON","A bigger browser-game hub with puzzle, strategy, arcade, word, geography and creative game destinations.")
   card("YOUR PLAY ARENA","Explore the expanded game directory. Search titles and genres, save favourites and launch games in your browser. Online games need internet; some sites show ads or offer optional purchases.","LIBRARY GUIDE")
+  card("NATIVE OFFLINE GAMES","Three mini-games are built into this APK. They need no browser, internet connection, account or purchase.","BUILT IN")
+  content.addView(button("OPEN NATIVE MINI-GAMES  →"){startActivity(Intent(this,MiniGamesActivity::class.java))},LinearLayout.LayoutParams(-1,52).apply{bottomMargin=12})
   val search=searchField("Search games — e.g. chess, space puzzle, geography quiz")
   content.addView(search,LinearLayout.LayoutParams(-1,48).apply{bottomMargin=9})
    if(pendingGamesQuery.isNotBlank()){search.setText(pendingGamesQuery);search.setSelection(search.text.length);pendingGamesQuery=""}
@@ -743,11 +745,35 @@ private fun webverse(){
   card("VOICE TROUBLESHOOTING","If LISTENING never appears, check microphone permission and connect a supported microphone. If it listens but hears nothing, check the TV microphone mute/input and Android speech-recognition service. Some TV remotes have no microphone.","DEVICE CHECK")
   content.addView(button(if(voiceEnabled)"PAUSE AUTOMATIC LISTENING" else "RESUME AUTOMATIC LISTENING"){toggleVoice()})
   content.addView(button("START LISTENING NOW"){if(android.os.Build.VERSION.SDK_INT>=23&&!hasMicPermission())requestPermissions(arrayOf(android.Manifest.permission.RECORD_AUDIO),90)else{voiceEnabled=true;prefs.edit().putBoolean("voice_enabled",true).apply();setVoiceStatus("VOICE STARTING • Speak a command after the listening indicator appears.");startVoiceLoop()}})
+  section("TEXT COMMAND FALLBACK  /  WORKS WITHOUT SPEECH SERVICE")
+  val typed=searchField("Type a command, e.g. open games or search Webverse for science")
+  content.addView(typed,LinearLayout.LayoutParams(-1,48).apply{topMargin=6;bottomMargin=6})
+  content.addView(button("RUN TEXT COMMAND"){val phrase=typed.text.toString().trim();if(phrase.isBlank())Toast.makeText(this,"Type a command first.",Toast.LENGTH_SHORT).show() else handleVoicePhrase(phrase)},LinearLayout.LayoutParams(-1,46))
+  card("SPEECH SERVICE NOTE","Android speech recognition is still required for microphone input. Text commands work without it. Spoken replies use Android TextToSpeech when available.","HONEST LIMITATION")
+
   if(!voiceEnabled)setVoiceStatus("VOICE PAUSED • Microphone listening is off.")
   else if(!hasMicPermission())setVoiceStatus("MICROPHONE PERMISSION NEEDED • Allow microphone access when Android asks.")
   else if(!SpeechRecognizer.isRecognitionAvailable(this))setVoiceStatus("VOICE SERVICE UNAVAILABLE • Enable a compatible speech-recognition service on this TV.")
   else if(voiceListening)setVoiceStatus("● LISTENING • Say a section name or command.")
   else setVoiceStatus("VOICE READY • Waiting for the speech service.")
+ }
+
+ private fun assistantChat(){
+  clear("J.A.R.V.I.S. CHAT  /  OFFLINE HELPER","Ask about the app, its features, voice commands or basic study topics.")
+  card("ABOUT THIS MODE","This is a built-in offline help assistant, not a general-purpose generative AI model. It answers a curated set of topics and explains J.A.R.V.I.S. MAX features.","LOCAL MODE")
+  val transcript=LinearLayout(this).apply{orientation=1}
+  val scroll=ScrollView(this).apply{addView(transcript)}
+  content.addView(scroll,LinearLayout.LayoutParams(-1,0,1f).apply{bottomMargin=8})
+  fun addLine(who:String,message:String){
+   transcript.addView(label(who,10f,cyan,true))
+   transcript.addView(label(message,13f,Color.WHITE),LinearLayout.LayoutParams(-1,-2).apply{bottomMargin=10})
+   scroll.post{scroll.fullScroll(android.view.View.FOCUS_DOWN)}
+  }
+  addLine("J.A.R.V.I.S.","Hello. I can explain the app, help find sections, and answer a few common science and computing questions. Try: What can you do? How do I use Webverse? What is gravity?")
+  val input=searchField("Ask J.A.R.V.I.S. a question…")
+  content.addView(input,LinearLayout.LayoutParams(-1,48).apply{bottomMargin=6})
+  content.addView(button("SEND MESSAGE"){val q=input.text.toString().trim();if(q.isNotBlank()){addLine("YOU",q);val answer=AssistantEngine.reply(q);addLine("J.A.R.V.I.S.",answer);speakResponse(answer);input.setText("")}},LinearLayout.LayoutParams(-1,46))
+  content.addView(button("CLEAR CHAT"){assistantChat()},LinearLayout.LayoutParams(-1,42).apply{topMargin=6})
  }
  private fun command(){
   clear("COMMAND CENTRE","A live overview of app features, local library activity and connection status, with useful shortcuts.")
@@ -757,6 +783,10 @@ private fun webverse(){
   card("RECENT DESTINATIONS",recentUrls().size.toString()+" recently opened websites stored locally.","HISTORY")
   card("DEVICE REMOTE",if(server!=null)"ACTIVE • local server on port 8765 • address http://"+RemoteServer.ip()+":8765/" else "STOPPED • open Device Remote to start the local browser controller.","NETWORK")
   card("VOICE ASSISTANT",when{!voiceEnabled->"PAUSED • press Resume in Voice to enable listening.";!hasMicPermission()->"WAITING FOR MICROPHONE PERMISSION.";!SpeechRecognizer.isRecognitionAvailable(this)->"NO COMPATIBLE SPEECH SERVICE DETECTED ON THIS DEVICE.";voiceListening->"LISTENING • foreground voice navigation is active.";else->"ENABLED • waiting for speech service."},"VOICE")
+  card("NATIVE MINI-GAMES","Three built-in offline games: Tic-Tac-Toe, Memory Match and Science Quiz.","GAMES")
+  content.addView(button("OPEN OFFLINE MINI-GAMES"){startActivity(Intent(this,MiniGamesActivity::class.java))},LinearLayout.LayoutParams(-1,46))
+  content.addView(button("OPEN OFFLINE ASSISTANT CHAT"){assistantChat()},LinearLayout.LayoutParams(-1,46).apply{topMargin=6})
+
   card("TV INPUT","D-pad navigation and OK/Back are supported. Touchpad pointer injection depends on the TV firmware and may not work on every model.","REMOTE INPUT")
   card("WHAT IS NOT INCLUDED","No cloud AI provider is configured. No universal TV power / volume / channel control, camera gesture recognition or native game installation is claimed.","SCOPE")
   section("QUICK ACTIONS")
