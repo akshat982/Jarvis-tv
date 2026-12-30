@@ -13,6 +13,7 @@ class MiniGamesActivity:Activity(){
  private val bg=Color.rgb(10,7,13)
  private val accent=Color.rgb(255,55,78)
  private lateinit var root:LinearLayout
+ private lateinit var memoryTiles:Array<Button>
  override fun onCreate(savedInstanceState:Bundle?){super.onCreate(savedInstanceState);showMenu()}
  private fun text(s:String,size:Float=16f,color:Int=Color.WHITE,bold:Boolean=false)=TextView(this).apply{text=s;textSize=size;setTextColor(color);gravity=Gravity.CENTER;setPadding(10,8,10,8);if(bold)typeface=Typeface.DEFAULT_BOLD}
  private fun button(s:String,fn:()->Unit)=Button(this).apply{text=s;isFocusable=true;isAllCaps=false;setOnClickListener{fn()}}
@@ -56,17 +57,16 @@ class MiniGamesActivity:Activity(){
   val opened=mutableSetOf<Int>();val matched=mutableSetOf<Int>();var moves=0;var busy=false
   val status=text("PAIRS FOUND: 0 / 8   •   MOVES: 0",15f,accent,true);host.addView(status)
   val grid=GridLayout(this).apply{columnCount=4;rowCount=4}
-  lateinit var tiles:Array<Button>
-  tiles=Array(16){i->Button(this).apply{
+  memoryTiles=Array(16){i->Button(this).apply{
    text="?";textSize=23f;minHeight=68;isAllCaps=false;isFocusable=true
    setOnClickListener{if(!busy&&i !in opened&&i !in matched){
     opened.add(i);text=deck[i]
     if(opened.size==2){moves++;val pair=opened.toList();if(deck[pair[0]]==deck[pair[1]]){matched.addAll(pair);opened.clear();status.text="PAIRS FOUND: "+(matched.size/2)+" / 8   •   MOVES: "+moves;if(matched.size==16)status.text="YOU WON! • MOVES: "+moves}
-    else{busy=true;status.text="NOT A MATCH — TRY AGAIN";android.os.Handler(mainLooper).postDelayed({pair.forEach{tiles[it].text="?";opened.remove(it)};busy=false;status.text="PAIRS FOUND: "+(matched.size/2)+" / 8   •   MOVES: "+moves},850)}
+    else{busy=true;status.text="NOT A MATCH — TRY AGAIN";android.os.Handler(mainLooper).postDelayed({pair.forEach{memoryTiles[it].text="?";opened.remove(it)};busy=false;status.text="PAIRS FOUND: "+(matched.size/2)+" / 8   •   MOVES: "+moves},850)}
     }
    }}
   }}
-  tiles.forEach{grid.addView(it,GridLayout.LayoutParams().apply{width=0;height=72;columnSpec=GridLayout.spec(GridLayout.UNDEFINED,1f);setMargins(3,3,3,3)})}
+  memoryTiles.forEach{grid.addView(it,GridLayout.LayoutParams().apply{width=0;height=72;columnSpec=GridLayout.spec(GridLayout.UNDEFINED,1f);setMargins(3,3,3,3)})}
   host.addView(grid);host.addView(button("SHUFFLE & RESTART"){memory()});host.addView(button("GAME MENU"){showMenu()})
  }
  private fun quiz(){
