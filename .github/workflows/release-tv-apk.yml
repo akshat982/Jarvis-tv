@@ -44,7 +44,12 @@ jobs:
           echo "major=$MAJOR" >> "$GITHUB_OUTPUT"
           echo "tag=v$VERSION" >> "$GITHUB_OUTPUT"
           echo "release_notes=V${MAJOR}.0_RELEASE_NOTES.md" >> "$GITHUB_OUTPUT"
-          echo "Building release v$VERSION"
+          VERSION_CODE=$(sed -nE 's/.*versionCode = ([0-9]+).*/\1/p' app/build.gradle.kts | head -n1)
+          MARKER=$(find release -maxdepth 1 -type f -name 'V*.0.0' -printf '%f\n' | sort -V | tail -n1)
+          MARKER_MAJOR=$(echo "$MARKER" | sed -nE 's/^V([0-9]+)\.0\.0$/\1/p')
+          test "$MAJOR" = "$MARKER_MAJOR"
+          test "$VERSION_CODE" = "$MAJOR"
+          echo "Building release v$VERSION with matching marker and versionCode $VERSION_CODE"
 
       - name: Validate bundled directory
         run: |
