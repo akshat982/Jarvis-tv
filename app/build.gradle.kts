@@ -13,3 +13,5 @@ dependencies {
     implementation("org.bouncycastle:bcprov-jdk18on:1.80")
     implementation("org.bouncycastle:bcpkix-jdk18on:1.80")
 }
+
+// V32 HUD edition: version metadata and Android build target verified by CI.
