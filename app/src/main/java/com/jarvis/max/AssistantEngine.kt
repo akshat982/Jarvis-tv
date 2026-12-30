@@ -42,7 +42,9 @@ internal object AssistantEngine {
    val left=math.groupValues[1].toDoubleOrNull()?:0.0
    val right=math.groupValues[3].toDoubleOrNull()?:0.0
    val result:Double?=when(math.groupValues[2]){"+"->left+right;"-"->left-right;"*" ,"×"->left*right;"/","÷"->if(right==0.0)null else left/right;else->null}
-   return if(result==null)"Division by zero is undefined. Please use a non-zero divisor." else "The answer is "+if(result%1.0==0.0)result.toLong().toString() else result.toString()
+   if(result==null)return "Division by zero is undefined. Please use a non-zero divisor."
+   val formatted=if(result%1.0==0.0)result.toLong().toString() else result.toString()
+   return "The answer is "+formatted
   }
   return when {
    q.isBlank()->"Please type a question."
