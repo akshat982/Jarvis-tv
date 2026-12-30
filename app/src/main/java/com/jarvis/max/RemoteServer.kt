@@ -227,7 +227,7 @@ pad.addEventListener('pointerup',e=>{if(pointerActive&&dragging)send('POINTER_UP
 pad.addEventListener('pointercancel',e=>{if(pointerActive&&dragging)send('POINTER_UP',lastX,lastY);pointerActive=false;});
 function toggleDrag(){dragging=!dragging;document.getElementById('drag').textContent=dragging?'DRAG ENABLED • TAP TO STOP':'ENABLE DRAG';if(!dragging&&pointerActive)send('POINTER_UP',lastX,lastY);}
 document.addEventListener('keydown',e=>{const map={ArrowUp:'UP',ArrowDown:'DOWN',ArrowLeft:'LEFT',ArrowRight:'RIGHT',Enter:'SELECT',Escape:'BACK'};if(map[e.key]){e.preventDefault();send(map[e.key]);}});
-let gestureCamera=null,gestureStream=null,gestureActive=false,lastGestureAt=0,lastPalmX=null,lastPalmY=null,palmStartAt=0;
+let gestureCamera=null,gestureStream=null,gestureActive=false,lastGestureAt=0,lastPalmX=null,lastPalmY=null,palmStartAt=0,lastShape=null;
 const gestureStatus=document.getElementById('gestureStatus'),gestureVideo=document.getElementById('gestureVideo');
 function gestureSay(s){gestureStatus.textContent=s;}
 function gestureCooldown(){const now=Date.now();if(now-lastGestureAt<700)return false;lastGestureAt=now;return true;}
